@@ -1,0 +1,18 @@
+__pycache__/
+*.asc
+source/mask_20480.png
+source/mask_25600.png
+source/satellite_*.png
+preview/player_map_8192.jpg
+models.txt
+source/model_fixes.json
+dist/
+keys/
+data/mapitem/
+mapitem/data/*.paa
+# Work-in-progress food labels may be brand artwork: keep them out of the public repo.
+wip/food/labels/*
+!wip/food/labels/.gitkeep
+wip/food/textures/
+wip/food/preview.png
+wip/food/*.paa

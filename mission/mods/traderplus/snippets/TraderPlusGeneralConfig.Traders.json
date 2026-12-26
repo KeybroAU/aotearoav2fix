@@ -1,0 +1,442 @@
+[
+    {
+        "Id": 0,
+        "Name": "SurvivorM_Mirek",
+        "GivenName": "Waikato Trading Post Weapons",
+        "Role": "Weapons",
+        "Position": [
+            17683.24,
+            13.373,
+            19274.96
+        ],
+        "Orientation": [
+            220,
+            0.0,
+            0.0
+        ],
+        "Clothes": [
+            "TShirt_Green",
+            "Jeans_Blue",
+            "AthleticShoes_Black",
+            "BaseballCap_Black"
+        ]
+    },
+    {
+        "Id": 1,
+        "Name": "SurvivorM_Mirek",
+        "GivenName": "Waikato Trading Post Clothing",
+        "Role": "Clothing",
+        "Position": [
+            17669.45,
+            14.803,
+            19286.53
+        ],
+        "Orientation": [
+            220,
+            0.0,
+            0.0
+        ],
+        "Clothes": [
+            "TShirt_Green",
+            "Jeans_Blue",
+            "AthleticShoes_Black",
+            "BaseballCap_Black"
+        ]
+    },
+    {
+        "Id": 2,
+        "Name": "SurvivorM_Mirek",
+        "GivenName": "Waikato Trading Post Medic",
+        "Role": "Medic",
+        "Position": [
+            17655.66,
+            15.99,
+            19298.1
+        ],
+        "Orientation": [
+            220,
+            0.0,
+            0.0
+        ],
+        "Clothes": [
+            "TShirt_Green",
+            "Jeans_Blue",
+            "AthleticShoes_Black",
+            "BaseballCap_Black"
+        ]
+    },
+    {
+        "Id": 3,
+        "Name": "SurvivorM_Mirek",
+        "GivenName": "Waikato Trading Post Building",
+        "Role": "Building",
+        "Position": [
+            17694.81,
+            12.885,
+            19288.75
+        ],
+        "Orientation": [
+            220,
+            0.0,
+            0.0
+        ],
+        "Clothes": [
+            "TShirt_Green",
+            "Jeans_Blue",
+            "AthleticShoes_Black",
+            "BaseballCap_Black"
+        ]
+    },
+    {
+        "Id": 4,
+        "Name": "SurvivorM_Mirek",
+        "GivenName": "Waikato Trading Post Vehicles",
+        "Role": "Vehicles",
+        "Position": [
+            17668.51,
+            15.187,
+            19313.42
+        ],
+        "Orientation": [
+            220,
+            0.0,
+            0.0
+        ],
+        "Clothes": [
+            "TShirt_Green",
+            "Jeans_Blue",
+            "AthleticShoes_Black",
+            "BaseballCap_Black"
+        ]
+    },
+    {
+        "Id": 5,
+        "Name": "SurvivorM_Mirek",
+        "GivenName": "Waikato Trading Post Navigation",
+        "Role": "Navigation",
+        "Position": [
+            17682.3,
+            14.069,
+            19301.85
+        ],
+        "Orientation": [
+            220,
+            0.0,
+            0.0
+        ],
+        "Clothes": [
+            "TShirt_Green",
+            "Jeans_Blue",
+            "AthleticShoes_Black",
+            "BaseballCap_Black"
+        ]
+    },
+    {
+        "Id": 6,
+        "Name": "SurvivorM_Mirek",
+        "GivenName": "Central Plateau Trading Post Weapons",
+        "Role": "Weapons",
+        "Position": [
+            20506.74,
+            147.544,
+            16914.87
+        ],
+        "Orientation": [
+            305,
+            0.0,
+            0.0
+        ],
+        "Clothes": [
+            "TShirt_Green",
+            "Jeans_Blue",
+            "AthleticShoes_Black",
+            "BaseballCap_Black"
+        ]
+    },
+    {
+        "Id": 7,
+        "Name": "SurvivorM_Mirek",
+        "GivenName": "Central Plateau Trading Post Clothing",
+        "Role": "Clothing",
+        "Position": [
+            20517.07,
+            146.426,
+            16929.62
+        ],
+        "Orientation": [
+            305,
+            0.0,
+            0.0
+        ],
+        "Clothes": [
+            "TShirt_Green",
+            "Jeans_Blue",
+            "AthleticShoes_Black",
+            "BaseballCap_Black"
+        ]
+    },
+    {
+        "Id": 8,
+        "Name": "SurvivorM_Mirek",
+        "GivenName": "Central Plateau Trading Post Medic",
+        "Role": "Medic",
+        "Position": [
+            20527.39,
+            145.478,
+            16944.36
+        ],
+        "Orientation": [
+            305,
+            0.0,
+            0.0
+        ],
+        "Clothes": [
+            "TShirt_Green",
+            "Jeans_Blue",
+            "AthleticShoes_Black",
+            "BaseballCap_Black"
+        ]
+    },
+    {
+        "Id": 9,
+        "Name": "SurvivorM_Mirek",
+        "GivenName": "Central Plateau Trading Post Building",
+        "Role": "Building",
+        "Position": [
+            20521.49,
+            147.813,
+            16904.55
+        ],
+        "Orientation": [
+            305,
+            0.0,
+            0.0
+        ],
+        "Clothes": [
+            "TShirt_Green",
+            "Jeans_Blue",
+            "AthleticShoes_Black",
+            "BaseballCap_Black"
+        ]
+    },
+    {
+        "Id": 10,
+        "Name": "SurvivorM_Mirek",
+        "GivenName": "Central Plateau Trading Post Vehicles",
+        "Role": "Vehicles",
+        "Position": [
+            20543.77,
+            145.545,
+            16932.89
+        ],
+        "Orientation": [
+            305,
+            0.0,
+            0.0
+        ],
+        "Clothes": [
+            "TShirt_Green",
+            "Jeans_Blue",
+            "AthleticShoes_Black",
+            "BaseballCap_Black"
+        ]
+    },
+    {
+        "Id": 11,
+        "Name": "SurvivorM_Mirek",
+        "GivenName": "Central Plateau Trading Post Navigation",
+        "Role": "Navigation",
+        "Position": [
+            20533.45,
+            146.633,
+            16918.15
+        ],
+        "Orientation": [
+            305,
+            0.0,
+            0.0
+        ],
+        "Clothes": [
+            "TShirt_Green",
+            "Jeans_Blue",
+            "AthleticShoes_Black",
+            "BaseballCap_Black"
+        ]
+    },
+    {
+        "Id": 12,
+        "Name": "SurvivorM_Mirek",
+        "GivenName": "Rakaia Trading Post Weapons",
+        "Role": "Weapons",
+        "Position": [
+            11275.4,
+            63.114,
+            7675.06
+        ],
+        "Orientation": [
+            135,
+            0.0,
+            0.0
+        ],
+        "Clothes": [
+            "TShirt_Green",
+            "Jeans_Blue",
+            "AthleticShoes_Black",
+            "BaseballCap_Black"
+        ]
+    },
+    {
+        "Id": 13,
+        "Name": "SurvivorM_Mirek",
+        "GivenName": "Rakaia Trading Post Clothing",
+        "Role": "Clothing",
+        "Position": [
+            11262.67,
+            62.241,
+            7662.33
+        ],
+        "Orientation": [
+            135,
+            0.0,
+            0.0
+        ],
+        "Clothes": [
+            "TShirt_Green",
+            "Jeans_Blue",
+            "AthleticShoes_Black",
+            "BaseballCap_Black"
+        ]
+    },
+    {
+        "Id": 14,
+        "Name": "SurvivorM_Mirek",
+        "GivenName": "Rakaia Trading Post Medic",
+        "Role": "Medic",
+        "Position": [
+            11249.94,
+            61.33,
+            7649.6
+        ],
+        "Orientation": [
+            135,
+            0.0,
+            0.0
+        ],
+        "Clothes": [
+            "TShirt_Green",
+            "Jeans_Blue",
+            "AthleticShoes_Black",
+            "BaseballCap_Black"
+        ]
+    },
+    {
+        "Id": 15,
+        "Name": "SurvivorM_Mirek",
+        "GivenName": "Rakaia Trading Post Building",
+        "Role": "Building",
+        "Position": [
+            11262.67,
+            64.083,
+            7687.78
+        ],
+        "Orientation": [
+            135,
+            0.0,
+            0.0
+        ],
+        "Clothes": [
+            "TShirt_Green",
+            "Jeans_Blue",
+            "AthleticShoes_Black",
+            "BaseballCap_Black"
+        ]
+    },
+    {
+        "Id": 16,
+        "Name": "SurvivorM_Mirek",
+        "GivenName": "Rakaia Trading Post Vehicles",
+        "Role": "Vehicles",
+        "Position": [
+            11235.8,
+            62.334,
+            7663.74
+        ],
+        "Orientation": [
+            135,
+            0.0,
+            0.0
+        ],
+        "Clothes": [
+            "TShirt_Green",
+            "Jeans_Blue",
+            "AthleticShoes_Black",
+            "BaseballCap_Black"
+        ]
+    },
+    {
+        "Id": 17,
+        "Name": "SurvivorM_Mirek",
+        "GivenName": "Rakaia Trading Post Navigation",
+        "Role": "Navigation",
+        "Position": [
+            11248.53,
+            63.252,
+            7676.47
+        ],
+        "Orientation": [
+            135,
+            0.0,
+            0.0
+        ],
+        "Clothes": [
+            "TShirt_Green",
+            "Jeans_Blue",
+            "AthleticShoes_Black",
+            "BaseballCap_Black"
+        ]
+    },
+    {
+        "Id": 18,
+        "Name": "SurvivorM_Mirek",
+        "GivenName": "Mackenzie Black Market BlackMarket",
+        "Role": "BlackMarket",
+        "Position": [
+            7012.92,
+            223.113,
+            4347.94
+        ],
+        "Orientation": [
+            315,
+            0.0,
+            0.0
+        ],
+        "Clothes": [
+            "TShirt_Green",
+            "Jeans_Blue",
+            "AthleticShoes_Black",
+            "BaseballCap_Black"
+        ]
+    },
+    {
+        "Id": 19,
+        "Name": "SurvivorM_Mirek",
+        "GivenName": "Mackenzie Black Market Weapons",
+        "Role": "Weapons",
+        "Position": [
+            7027.06,
+            222.462,
+            4362.08
+        ],
+        "Orientation": [
+            315,
+            0.0,
+            0.0
+        ],
+        "Clothes": [
+            "TShirt_Green",
+            "Jeans_Blue",
+            "AthleticShoes_Black",
+            "BaseballCap_Black"
+        ]
+    }
+]
