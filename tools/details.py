@@ -76,8 +76,12 @@ def _side_points(points: np.ndarray, step: float, offset: float):
     return dense + left * offset, heading
 
 
-def bridges(roads, h, grid) -> list[tuple]:
-    """Deck pieces laid across each crossing, lifted to the level of the road on the banks."""
+def bridges(roads, h, grid, quarter_turn: bool = False) -> list[tuple]:
+    """Deck pieces laid across each crossing, lifted to the level of the road on the banks.
+
+    Road bridges use bridge_wood_25, whose deck runs along model X, so those pieces
+    take a quarter turn from the road heading. Rail bridges keep the rail heading.
+    """
     cls, length = OBJECTS["bridge"]
     out = []
     for road in roads:
@@ -88,11 +92,12 @@ def bridges(roads, h, grid) -> list[tuple]:
             ends = grid.sample(h, [x - ux * (total / 2 + 4), x + ux * (total / 2 + 4)],
                                [y - uy * (total / 2 + 4), y + uy * (total / 2 + 4)])
             deck = float(np.mean(ends))
+            yaw = (hd + 90.0) % 360.0 if quarter_turn else hd
             for k in range(n):
                 along = (k - (n - 1) / 2) * length
                 px, py = x + ux * along, y + uy * along
                 ground = float(grid.sample(h, px, py)[0])
-                out.append((template(cls), px, py, hd, 1.0, max(0.0, deck - ground)))
+                out.append((template(cls), px, py, yaw, 1.0, max(0.0, deck - ground)))
     return out
 
 
@@ -325,7 +330,7 @@ def build_details(h, idx, land, lake_mask, river_mask, road_footprint, towns, ro
     town_zone = towns_mod.town_mask(towns, grid)
     blocked = ~land | lake_mask | river_mask | roads_zone | town_zone | site_mask
     return {
-        "bridges": bridges(roads, h, grid),
+        "bridges": bridges(roads, h, grid, quarter_turn=True),
         "lakes": water_surfaces(lakes, grid),
         "powerlines": power_lines(roads, towns, sites, blocked, grid),
         "guardrails": guardrails(roads, towns, h, land, grid),
