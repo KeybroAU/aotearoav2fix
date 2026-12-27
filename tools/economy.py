@@ -2,8 +2,9 @@
 
 Called from build_mission.py. Writes into mission/dayzOffline.aotearoa/:
 
-  mapgrouppos.xml               every town and site building, so loot spawns before the first
-                                ExportProxyData run (that run replaces it with exact positions)
+  mapgrouppos.xml               every town, site and wreck that has loot points, so loot spawns
+                                before the first ExportProxyData run (that run replaces it with
+                                exact positions)
   aotearoa_ce/types.xml         New Zealand loot changes, loaded after vanilla db/types.xml
   cfgeconomycore.aotearoa.xml   the <ce> block that loads aotearoa_ce
   loot_tiers.json               the loot tier of every town and site
@@ -170,24 +171,146 @@ def tier_at(tier, x, y) -> int:
     return int(tier[r, c])
 
 
+# These are in the world, but they have no loot points. Leaving them in mapgrouppos makes
+# the central economy reject the group.
+NO_LOOT_GROUPS = {
+    "Land_Power_Pole_Wood1_Amp",
+    "Land_Tank_Big",
+    "Land_Tank_Medium_Stairs",
+    "Land_Tower_TC2_Mid",
+    "Land_Tower_TC2_Top",
+    "StaticObj_Bridge_Metal_25",
+    "StaticObj_Wreck_Ship_Big_Lifeboat",
+}
+WRECK_TB = ("wrecks_tb.txt", "townwrecks_tb.txt")
+
+
+def _height_at(x: float, y: float) -> float:
+    """Terrain height in metres at a map position, from the 4096 heightmap."""
+    from PIL import Image
+
+    meta = json.loads((g.SOURCE_DIR / "heightmap.json").read_text(encoding="utf-8"))
+    img = np.asarray(Image.open(g.SOURCE_DIR / "heightmap_4096.png"))
+    grid = int(meta["grid"])
+    cell = float(meta["cell_size_m"])
+    row = int(np.clip((float(meta["terrain_size_m"]) - y) / cell, 0, grid - 1))
+    col = int(np.clip(x / cell, 0, grid - 1))
+    sample = float(img[row, col])
+    peak = 65535.0 if img.dtype == np.uint16 else 255.0
+    return float(meta["png_black_m"]) + (sample / peak) * (float(meta["png_white_m"]) - float(meta["png_black_m"]))
+
+
+def _wreck_groups() -> list[tuple[str, float, float, float, float]]:
+    """Road and town wrecks from the Terrain Builder files, as class, x, height, z, yaw."""
+    known = {
+        "wreck_volha_blue": "Land_Wreck_Volha_Blue",
+        "wreck_lada_red": "Land_Wreck_Lada_Red",
+        "wreck_s1023_blue": "Land_Wreck_S1023_Blue",
+        "wreck_sed01_aban1_white": "Land_Wreck_sed01_aban1_white",
+        "wreck_hb01_aban1_blue": "Land_Wreck_hb01_aban1_blue",
+        "wreck_v3s": "Land_Wreck_V3S",
+    }
+    out = []
+    for name in WRECK_TB:
+        src = g.SOURCE_DIR / "objects" / name
+        if not src.exists():
+            continue
+        for line in src.read_text(encoding="utf-8").splitlines():
+            parts = [p.strip().strip('"') for p in line.split(";") if p.strip()]
+            if len(parts) < 4 or parts[0] not in known:
+                continue
+            x = float(parts[1]) - g.EASTING
+            z = float(parts[2]) - g.NORTHING
+            yaw = float(parts[3])
+            out.append((known[parts[0]], x, _height_at(x, z), z, yaw))
+    return out
+
+
+def _model_stem(name: str) -> str:
+    stem = name[5:] if name.lower().startswith("land_") else name
+    return stem.lower()
+
+
+def _wrp_objects() -> dict[str, list[tuple[float, float, float]]]:
+    """World object origins from aotearoa.wrp, keyed by model stem.
+
+    mapgrouppos height has to be the building origin, the same value Chernarus stores.
+    Loot points sit a few metres below that origin, so a terrain height puts them underground.
+    """
+    import struct
+
+    wrp = g.MAP_DIR / "world" / "aotearoa.wrp"
+    if not wrp.exists():
+        return {}
+    raw = wrp.read_bytes()
+    found: dict[str, list[tuple[float, float, float]]] = {}
+    start = 0
+    while True:
+        i = raw.find(b".p3d", start)
+        if i < 0:
+            break
+        s = i
+        while s > 0 and 32 <= raw[s - 1] < 127:
+            s -= 1
+        if s >= 24:
+            x, y, z = struct.unpack_from("<fff", raw, s - 24)
+            if 0 <= x <= g.SIZE_M and 0 <= z <= g.SIZE_M and -120 <= y <= 900:
+                path = raw[s:i + 4].decode("ascii", "replace")
+                stem = Path(path.replace("\\", "/")).stem.lower()
+                found.setdefault(stem, []).append((x, y, z))
+        start = i + 4
+    return found
+
+
+def _snap_to_world(name: str, x: float, height: float, z: float, world: dict) -> tuple[float, float, float]:
+    cands = world.get(_model_stem(name))
+    if not cands:
+        return x, height, z
+    best = min(cands, key=lambda o: (o[0] - x) ** 2 + (o[2] - z) ** 2)
+    if (best[0] - x) ** 2 + (best[2] - z) ** 2 > 1.0:
+        return x, height, z
+    return best
+
+
 def write_mapgrouppos(path: Path) -> int:
     objs = []
     for name in ("towns_spawner.json", "pois_spawner.json", "setpieces_spawner.json"):
         src = g.SOURCE_DIR / "objects" / name
         if src.exists():
             objs += json.loads(src.read_text())["Objects"]
+    world = _wrp_objects()
     lines = ['<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>',
-             "<!-- Building positions for Aotearoa, generated by tools/economy.py. Replace with the output of",
-             "     ExportProxyData once the world is built (see init.c). -->", "<map>"]
+             "<!-- Building positions for Aotearoa, generated by tools/economy.py.",
+             "     Height is the world object origin from aotearoa.wrp, so loot sits on the floors. -->",
+             "<map>"]
+    written = 0
+    snapped = 0
     for o in objs:
-        x, z, y = o["pos"]
+        if o["name"] in NO_LOOT_GROUPS:
+            continue
+        x, height, north = o["pos"]
+        nx, nh, nz = _snap_to_world(o["name"], x, height, north, world)
+        if (nx, nh, nz) != (x, height, north):
+            snapped += 1
         # Vanilla writes the spawner yaw as the roll-pitch-yaw z and a = 90 - yaw.
         yaw = o["ypr"][0]
         a = (90.0 - yaw + 180.0) % 360.0 - 180.0
-        lines.append(f'    <group name="{o["name"]}" pos="{x:.3f} {z:.3f} {y:.3f}" rpy="0 0 {yaw:.3f}" a="{a:.3f}" />')
+        lines.append(f'    <group name="{o["name"]}" pos="{nx:.3f} {nh:.3f} {nz:.3f}" rpy="0 0 {yaw:.3f}" a="{a:.3f}" />')
+        written += 1
+    for cls, x, height, z, yaw in _wreck_groups():
+        nx, nh, nz = _snap_to_world(cls, x, height, z, world)
+        if (nx, nh, nz) != (x, height, z):
+            snapped += 1
+        a = (90.0 - yaw + 180.0) % 360.0 - 180.0
+        lines.append(f'    <group name="{cls}" pos="{nx:.3f} {nh:.3f} {nz:.3f}" rpy="0 0 {yaw:.3f}" a="{a:.3f}" />')
+        written += 1
     lines += ["</map>", ""]
     path.write_text("\n".join(lines), encoding="utf-8")
-    return len(objs)
+    if world:
+        print(f"Loot positions snapped to the world: {snapped} of {written}")
+    else:
+        print("No aotearoa.wrp, so loot heights stay on the terrain and will sit too low.")
+    return written
 
 
 def _entry(src, name: str, nominal: int, mn: int, usages, values):

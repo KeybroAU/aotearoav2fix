@@ -20,3 +20,33 @@ class Land_Aotearoa_Dairy: HouseNoDestruct
 	scope = 1;
 	model = "\maps\aotearoa\structures\dairy\dairy.p3d";
 };
+class Land_Aotearoa_Water_50: HouseNoDestruct
+{
+	scope = 1;
+	model = "\maps\aotearoa\structures\aotearoa_water_50\aotearoa_water_50.p3d";
+};
+class Land_Aotearoa_HobbitHole: HouseNoDestruct
+{
+	scope = 1;
+	model = "\maps\aotearoa\structures\hobbit_hole\hobbit_hole.p3d";
+};
+class Land_Aotearoa_Ferry: HouseNoDestruct
+{
+	scope = 1;
+	model = "\maps\aotearoa\structures\ferry\ferry.p3d";
+};
+class Land_Aotearoa_SkyTower: HouseNoDestruct
+{
+	scope = 1;
+	model = "\maps\aotearoa\structures\sky_tower\sky_tower.p3d";
+};
+class Land_Aotearoa_Beehive: HouseNoDestruct
+{
+	scope = 1;
+	model = "\maps\aotearoa\structures\beehive\beehive.p3d";
+};
+class Land_Aotearoa_Chateau: HouseNoDestruct
+{
+	scope = 1;
+	model = "\maps\aotearoa\structures\chateau\chateau.p3d";
+};

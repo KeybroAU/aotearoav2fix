@@ -1,0 +1,15 @@
+newmtl aotearoa_ferry_blue
+Kd 1 1 1
+map_Kd ../../data/models/aotearoa_ferry_blue.png
+newmtl aotearoa_ferry_red
+Kd 1 1 1
+map_Kd ../../data/models/aotearoa_ferry_red.png
+newmtl aotearoa_ferry_white
+Kd 1 1 1
+map_Kd ../../data/models/aotearoa_ferry_white.png
+newmtl aotearoa_iron_grey
+Kd 1 1 1
+map_Kd ../../data/models/aotearoa_iron_grey.png
+newmtl aotearoa_window
+Kd 1 1 1
+map_Kd ../../data/models/aotearoa_window.png

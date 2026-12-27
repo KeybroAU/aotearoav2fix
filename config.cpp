@@ -21,9 +21,14 @@ class CfgMods
 		name = "Aotearoa";
 		author = "KeybroAU";
 		type = "mod";
-		dependencies[] = {"World", "Mission"};
+		dependencies[] = {"Game", "World", "Mission"};
 		class defs
 		{
+			class gameScriptModule
+			{
+				value = "";
+				files[] = {"maps/aotearoa/scripts/3_Game"};
+			};
 			class worldScriptModule
 			{
 				value = "";
@@ -69,7 +74,7 @@ class CfgWorlds
 		pictureShot = "maps\aotearoa\data\branding\loading_1_co.paa";
 		worldName = "maps\aotearoa\world\aotearoa.wrp";
 		mapSize = 25600;
-		centerPosition[] = {12800, 12800, 0};
+		centerPosition[] = {12800, 12800, 142};
 		newRoadsShape = "\maps\aotearoa\data\roads\roads.shp";
 
 		// The engine counts northern latitudes as negative, so a southern one is positive.
@@ -259,5 +264,44 @@ class CfgWorlds
 		};
 
 		#include "config\names.hpp"
+	};
+};
+
+// Main-menu character scenes. Without this class the menu looks up cfgCharacterScenes aotearoa,
+// finds nothing, and the camera sits inside the character.
+class cfgCharacterScenes
+{
+	class aotearoa
+	{
+		class loc1
+		{
+			target[] = {17006, 19500, 5.1};
+			position[] = {17000, 19494, 1.5};
+			fov = 0.5236;
+			date[] = {2027, 1, 15, 10, 0};
+			overcast = 0.25;
+			rain = 0;
+			fog = 0.15;
+		};
+		class loc2
+		{
+			target[] = {16256, 21750, 18.8};
+			position[] = {16250, 21744, 1.5};
+			fov = 0.5236;
+			date[] = {2027, 1, 15, 8, 0};
+			overcast = 0.35;
+			rain = 0;
+			fog = 0.2;
+		};
+		class loc3
+		{
+			target[] = {15756, 21250, 4.7};
+			position[] = {15750, 21244, 1.5};
+			fov = 0.5236;
+			date[] = {2027, 1, 15, 17, 30};
+			overcast = 0.45;
+			rain = 0;
+			fog = 0.25;
+		};
 	};
 };

@@ -45,13 +45,16 @@ class Aotearoa_SodaCan_LP: SodaCan_Cola
 class Aotearoa_LP_Bottle: SodaCan_Cola
 {
 	scope = 2;
+	model = "\maps\aotearoa\structures\food\lp_bottle\lp_bottle.p3d";
+	hiddenSelections[] = {"camo"};
+	hiddenSelectionsMaterials[] = {"maps\aotearoa\data\food\models\lp_bottle.rvmat"};
 	displayName = "L&P 1.5 L";
 	descriptionShort = "Lemon & Paeroa in a 1.5 litre bottle. A 355 ml can. One to share, or not.";
 	varQuantityInit = 1500;
 	varQuantityMax = 1500;
 	weight = 80;
 	itemSize[] = {2, 3};
-	hiddenSelectionsTextures[] = {"maps\aotearoa\data\food\lp_bottle_co.paa"};
+	hiddenSelectionsTextures[] = {"maps\aotearoa\data\food\models\lp_bottle_co.paa"};
 };
 class Aotearoa_SodaCan_FreshUp: SodaCan_Fronta
 {
@@ -77,12 +80,15 @@ class Aotearoa_SodaCan_FoxtonRaspberry: SodaCan_Pipsi
 class Aotearoa_SodaCan_V: SodaCan_Cola
 {
 	scope = 2;
+	model = "\maps\aotearoa\structures\food\v_can\v_can.p3d";
+	hiddenSelections[] = {"camo"};
+	hiddenSelectionsMaterials[] = {"maps\aotearoa\data\food\models\v_can.rvmat"};
 	displayName = "V Energy";
 	descriptionShort = "A 500 ml can of V, the original Kiwi guarana energy drink. Sweet, fizzy and full of caffeine.";
 	varQuantityInit = 500;
 	varQuantityMax = 500;
 	weight = 30;
-	hiddenSelectionsTextures[] = {"maps\aotearoa\data\food\v_energy_co.paa"};
+	hiddenSelectionsTextures[] = {"maps\aotearoa\data\food\models\v_energy_co.paa"};
 };
 class Aotearoa_SodaCan_LiftPlus: SodaCan_Kvass
 {
@@ -150,26 +156,35 @@ class Aotearoa_Lollies_PineappleLumps: Crackers
 class Aotearoa_Whittakers_CreamyMilk: Zagorky
 {
 	scope = 2;
+	model = "\maps\aotearoa\structures\food\whittakers_block\whittakers_block.p3d";
+	hiddenSelections[] = {"camo"};
+	hiddenSelectionsMaterials[] = {"maps\aotearoa\data\food\models\whittakers_block.rvmat"};
 	displayName = "Whittaker's Creamy Milk";
 	descriptionShort = "Whittaker's Creamy Milk chocolate, made in Porirua.";
 	itemSize[] = {2, 1};
-	hiddenSelectionsTextures[] = {"maps\aotearoa\data\food\whittakers_milk_ca.paa"};
+	hiddenSelectionsTextures[] = {"maps\aotearoa\data\food\models\whittakers_milk_co.paa"};
 };
 class Aotearoa_Whittakers_DarkGhana: ZagorkyChocolate
 {
 	scope = 2;
+	model = "\maps\aotearoa\structures\food\whittakers_block\whittakers_block.p3d";
+	hiddenSelections[] = {"camo"};
+	hiddenSelectionsMaterials[] = {"maps\aotearoa\data\food\models\whittakers_block.rvmat"};
 	displayName = "Whittaker's Dark Ghana";
 	descriptionShort = "Whittaker's Dark Ghana 72% cocoa chocolate, made in Porirua.";
 	itemSize[] = {2, 1};
-	hiddenSelectionsTextures[] = {"maps\aotearoa\data\food\whittakers_dark_ca.paa"};
+	hiddenSelectionsTextures[] = {"maps\aotearoa\data\food\models\whittakers_dark_co.paa"};
 };
 class Aotearoa_Whittakers_PeanutSlab: ZagorkyPeanuts
 {
 	scope = 2;
+	model = "\maps\aotearoa\structures\food\whittakers_block\whittakers_block.p3d";
+	hiddenSelections[] = {"camo"};
+	hiddenSelectionsMaterials[] = {"maps\aotearoa\data\food\models\whittakers_block.rvmat"};
 	displayName = "Whittaker's Peanut Slab";
 	descriptionShort = "Whittaker's Peanut Slab: milk chocolate packed with peanuts.";
 	itemSize[] = {2, 1};
-	hiddenSelectionsTextures[] = {"maps\aotearoa\data\food\whittakers_peanut_ca.paa"};
+	hiddenSelectionsTextures[] = {"maps\aotearoa\data\food\models\whittakers_peanut_co.paa"};
 };
 class Aotearoa_RiceRisotto: Rice
 {
@@ -205,9 +220,12 @@ class Aotearoa_WeetBix: BoxCerealCrunchin
 class Aotearoa_Watties_BakedBeans: BakedBeansCan
 {
 	scope = 2;
+	model = "\maps\aotearoa\structures\food\watties_tin\watties_tin.p3d";
+	hiddenSelections[] = {"camo"};
+	hiddenSelectionsMaterials[] = {"maps\aotearoa\data\food\models\watties_tin.rvmat"};
 	displayName = "Wattie's Baked Beans";
 	descriptionShort = "Wattie's baked beans in tomato sauce. 420 g.";
-	hiddenSelectionsTextures[] = {"maps\aotearoa\data\food\watties_beans_co.paa"};
+	hiddenSelectionsTextures[] = {"maps\aotearoa\data\food\models\watties_beans_co.paa"};
 };
 class Aotearoa_Watties_BakedBeans_Opened: BakedBeansCan_Opened
 {
@@ -219,9 +237,12 @@ class Aotearoa_Watties_BakedBeans_Opened: BakedBeansCan_Opened
 class Aotearoa_Watties_Spaghetti: SpaghettiCan
 {
 	scope = 2;
+	model = "\maps\aotearoa\structures\food\watties_tin\watties_tin.p3d";
+	hiddenSelections[] = {"camo"};
+	hiddenSelectionsMaterials[] = {"maps\aotearoa\data\food\models\watties_tin.rvmat"};
 	displayName = "Wattie's Spaghetti";
 	descriptionShort = "Wattie's spaghetti in tomato sauce. 420 g.";
-	hiddenSelectionsTextures[] = {"maps\aotearoa\data\food\watties_spaghetti_co.paa"};
+	hiddenSelectionsTextures[] = {"maps\aotearoa\data\food\models\watties_spaghetti_co.paa"};
 };
 class Aotearoa_Watties_Spaghetti_Opened: SpaghettiCan_Opened
 {
@@ -233,9 +254,12 @@ class Aotearoa_Watties_Spaghetti_Opened: SpaghettiCan_Opened
 class Aotearoa_Watties_Peaches: PeachesCan
 {
 	scope = 2;
+	model = "\maps\aotearoa\structures\food\watties_tin\watties_tin.p3d";
+	hiddenSelections[] = {"camo"};
+	hiddenSelectionsMaterials[] = {"maps\aotearoa\data\food\models\watties_tin.rvmat"};
 	displayName = "Wattie's Peach Slices";
 	descriptionShort = "Wattie's Hawke's Bay peach slices in juice. 410 g.";
-	hiddenSelectionsTextures[] = {"maps\aotearoa\data\food\watties_peaches_co.paa"};
+	hiddenSelectionsTextures[] = {"maps\aotearoa\data\food\models\watties_peaches_co.paa"};
 };
 class Aotearoa_Watties_Peaches_Opened: PeachesCan_Opened
 {

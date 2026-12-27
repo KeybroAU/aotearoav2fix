@@ -689,6 +689,9 @@ def build_server(out: Path, mod_dir: Path, vanilla: Path | None, spawners: bool,
         drop_map_item(server)
     for line in apply_nz_events(server / "mpmissions" / MISSION) + apply_difficulty(server / "mpmissions" / MISSION, factors):
         print(f"  {line}")
+    import repair_mission
+    for line in repair_mission.repair(server / "mpmissions" / MISSION):
+        print(f"  {line}")
     if not mod_dir.exists():
         warnings.append("No dist/@Aotearoa yet, so the server folder has no mod. Run without --skip-pbo.")
     shutil.copy2(MAP_DIR / "mission" / "serverDZ.cfg", server / "serverDZ.cfg")

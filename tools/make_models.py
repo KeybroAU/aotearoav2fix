@@ -745,7 +745,9 @@ def dairy() -> Mesh:
 
 MODELS = {"sign_town": sign_town, "sign_post": sign_post, "bach": bach, "doc_hut": doc_hut, "woolshed": woolshed,
           "dairy": dairy}
-BUILDINGS = {"bach": "Bach", "doc_hut": "DocHut", "woolshed": "Woolshed", "dairy": "Dairy"}
+BUILDINGS = {"bach": "Bach", "doc_hut": "DocHut", "woolshed": "Woolshed", "dairy": "Dairy",
+             "hobbit_hole": "HobbitHole", "ferry": "Ferry", "sky_tower": "SkyTower",
+             "beehive": "Beehive", "chateau": "Chateau"}
 MAPGROUPPROTO = MAP_DIR / "mission" / "dayzOffline.aotearoa" / "mapgroupproto.aotearoa.xml"
 
 # Loot points in model coordinates (x, height, z), the same as the OBJ files. The Geometry LOD needs the
