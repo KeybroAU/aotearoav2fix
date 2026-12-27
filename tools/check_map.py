@@ -316,7 +316,7 @@ def main() -> None:
     groups = {g.get("name"): g for g in ET.parse(proto).getroot().iter("group")} if proto.exists() else {}
     bad = []
     for name, cls in make_models.BUILDINGS.items():
-        g = groups.get(f"Land_Aotearoa_{cls}")
+        g = groups.get(f"Land_{name}")
         if g is None:
             bad.append(f"{cls}: no group")
             continue

@@ -76,8 +76,8 @@ def add(name, x, y, z, yaw, loot_y):
     objs.append({"mat": yaw_matrix(x, y, z, yaw), "id": next_id, "midx": midx_for[PATHS[name]],
                  "path": PATHS[name], "x": x, "y": y, "z": z})
     next_id += 1
-    cls = {"sky_tower": "Land_Aotearoa_SkyTower", "beehive": "Land_Aotearoa_Beehive",
-           "ferry": "Land_Aotearoa_Ferry"}[name]
+    cls = {"sky_tower": "Land_sky_tower", "beehive": "Land_beehive",
+           "ferry": "Land_ferry"}[name]
     placed.append((cls, x, y + loot_y, z))
     print(name, round(x, 2), round(y, 2), round(z, 2), "yaw", yaw, "terr", round(terr(x, z), 2))
 
@@ -158,7 +158,7 @@ loot_paths = [
     Path(r"E:\aotearoa_seat_out\server\mpmissions\dayzOffline.aotearoa\mapgrouppos.xml"),
 ]
 drop_names = {
-    "Land_Aotearoa_SkyTower", "Land_Aotearoa_Beehive", "Land_Aotearoa_Ferry",
+    "Land_sky_tower", "Land_beehive", "Land_ferry",
     "Land_Tower_TC2_Base", "Land_Office_Municipal2",
 }
 pat = re.compile(r'\s*<group name="([^"]+)" pos="[^"]+"[^/]*/>')

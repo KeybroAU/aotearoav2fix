@@ -74,7 +74,7 @@ for obj in objs:
         obj["mat"] = bytes(mat)
         obj["y"] = ground
         hobbits += 1
-        placed.append(("Land_Aotearoa_HobbitHole", obj["x"], ground + 0.15, obj["z"]))
+        placed.append(("Land_hobbit_hole", obj["x"], ground + 0.15, obj["z"]))
 print("hobbit holes", hobbits)
 
 # Chateau replaces the hotel stand-in.
@@ -90,7 +90,7 @@ for obj in objs:
         obj["mat"] = bytes(mat)
         obj["y"] = ground
         chateau += 1
-        placed.append(("Land_Aotearoa_Chateau", obj["x"], ground + 0.25, obj["z"]))
+        placed.append(("Land_chateau", obj["x"], ground + 0.25, obj["z"]))
 print("chateau", chateau)
 
 def clear_spot(cx, cz, radius, need=18.0):
@@ -118,8 +118,8 @@ def add(name, x, y, z, yaw, loot_y):
     objs.append({"mat": yaw_matrix(x, y, z, yaw), "id": next_id, "midx": midx_for[PATHS[name]],
                  "path": PATHS[name], "x": x, "y": y, "z": z})
     next_id += 1
-    cls = {"sky_tower": "Land_Aotearoa_SkyTower", "beehive": "Land_Aotearoa_Beehive",
-           "ferry": "Land_Aotearoa_Ferry"}[name]
+    cls = {"sky_tower": "Land_sky_tower", "beehive": "Land_beehive",
+           "ferry": "Land_ferry"}[name]
     placed.append((cls, x, y + loot_y, z))
     print(name, round(x, 1), round(y, 2), round(z, 1), "yaw", yaw)
 

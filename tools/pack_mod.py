@@ -519,19 +519,19 @@ def merge_mapgroupproto(gen: Path, dest: Path) -> list[str]:
     target = dest / "mapgroupproto.xml"
     if not src.exists():
         return []
-    groups = re.findall(r'(    <group name="Land_Aotearoa_(\w+)".*?</group>)', src.read_text(encoding="utf-8"), flags=re.S)
+    groups = re.findall(r'(    <group name="Land_(\w+)".*?</group>)', src.read_text(encoding="utf-8"), flags=re.S)
     import make_models
 
-    folder = {cls: name for name, cls in make_models.BUILDINGS.items()}
-    ready = [(g, cls) for g, cls in groups if (MAP_DIR / "structures" / folder[cls] / f"{folder[cls]}.p3d").exists()]
+    ready = [(g, name) for g, name in groups if name in make_models.BUILDINGS
+             and (MAP_DIR / "structures" / name / f"{name}.p3d").exists()]
     if not ready:
         return []
     if not target.exists() or "</prototype>" not in target.read_text(encoding="utf-8"):
         return ["No mapgroupproto.xml with a </prototype> in the mission; add the groups in "
                 "mission/dayzOffline.aotearoa/mapgroupproto.aotearoa.xml by hand."]
     text = target.read_text(encoding="utf-8")
-    for g, cls in ready:
-        if f'name="Land_Aotearoa_{cls}"' not in text:
+    for g, name in ready:
+        if f'name="Land_{name}"' not in text:
             text = text.replace("</prototype>", g + "\n</prototype>", 1)
     target.write_text(text, encoding="utf-8")
     return []

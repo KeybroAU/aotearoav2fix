@@ -166,7 +166,7 @@ print("wrote wrp", WRP, "size", len(out), "objects", len(objs))
 
 # Retarget loot groups for the swapped buildings.
 FLOORS = {"bach": 0.450, "doc_hut": 0.300, "woolshed": 1.200, "dairy": 0.150}
-CLASS = {"bach": "Land_Aotearoa_Bach", "doc_hut": "Land_Aotearoa_DocHut", "woolshed": "Land_Aotearoa_Woolshed", "dairy": "Land_Aotearoa_Dairy"}
+CLASS = {"bach": "Land_bach", "doc_hut": "Land_doc_hut", "woolshed": "Land_woolshed", "dairy": "Land_dairy"}
 OLD = {
     "bach": re.compile(r"Land_House_1W0[1-6]"),
     "doc_hut": re.compile(r"Land_House_1W01"),
