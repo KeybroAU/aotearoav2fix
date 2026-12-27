@@ -316,11 +316,18 @@ def build_pois(h, land, lake_mask, river_mask, road_footprint, towns, grid,
         print(f"  {label}: runway heading {hd:.0f}")
 
     dist_sea = ndimage.distance_transform_edt(land) * grid.cell
+    land_labels, _ = ndimage.label(land)
     for town_name in PORTS:
         t = by_name[town_name]
         label = PORT_NAMES.get(town_name, f"Port of {town_name}")
         near_coast = (dist_sea > 25.0) & (dist_sea < 45.0)
-        port_ok = land & ~blocked
+        # Keep a port on the same island as its town. Wellington's nearest flat coast
+        # otherwise falls across Cook Strait, on the South Island beside Picton.
+        tr, tc = grid.to_cell(t.x, t.y)
+        tr, tc = int(round(float(tr))), int(round(float(tc)))
+        town_label = int(land_labels[tr, tc]) if 0 <= tr < grid.n and 0 <= tc < grid.n else 0
+        same_island = land_labels == town_label if town_label else land
+        port_ok = land & ~blocked & same_island
         spot = None
         for search in (t.radius + 500.0, t.radius + 1200.0, t.radius + 2200.0):
             spot = find_port(port_ok, near_coast, h, dist_sea, grid, t, search)

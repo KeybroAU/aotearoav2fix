@@ -192,7 +192,7 @@
  {
   "kind": "airfield",
   "class": "OhakeaAirfield",
-  "label": "Ōhakea Airfield",
+  "label": "\u014chakea Airfield",
   "x": 18648.4,
   "y": 14978.8,
   "tb": [
@@ -315,33 +315,33 @@
   "kind": "port",
   "class": "PortofWellington",
   "label": "Port of Wellington",
-  "x": 16406.9,
-  "y": 12238.1,
+  "x": 17466.9,
+  "y": 11768.1,
   "tb": [
-   216406.9,
-   12238.1
+   217466.9,
+   11768.1
   ],
-  "heading": 45.0,
+  "heading": 90.0,
   "radius": 65.0,
   "surfaces": [
    {
     "kind": "concrete",
     "points": [
      [
-      16336.2,
-      12216.9
+      17401.9,
+      11803.1
      ],
      [
-      16428.1,
-      12308.8
+      17531.9,
+      11803.1
      ],
      [
-      16477.6,
-      12259.3
+      17531.9,
+      11733.1
      ],
      [
-      16385.7,
-      12167.4
+      17401.9,
+      11733.1
      ]
     ]
    }
@@ -2689,7 +2689,7 @@
  {
   "kind": "surfclub",
   "class": "SurfClubWhangarei",
-  "label": "Whangārei Surf Life Saving Club",
+  "label": "Whang\u0101rei Surf Life Saving Club",
   "x": 16615.6,
   "y": 22241.9,
   "tb": [
@@ -2725,7 +2725,7 @@
  {
   "kind": "campground",
   "class": "HolidayParkTaupo",
-  "label": "Lake Taupō Holiday Park",
+  "label": "Lake Taup\u014d Holiday Park",
   "x": 19596.9,
   "y": 16939.4,
   "tb": [
@@ -2797,7 +2797,7 @@
  {
   "kind": "campground",
   "class": "HolidayParkWanaka",
-  "label": "Wānaka Lakeview Holiday Park",
+  "label": "W\u0101naka Lakeview Holiday Park",
   "x": 6109.4,
   "y": 5455.6,
   "tb": [

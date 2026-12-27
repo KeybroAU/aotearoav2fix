@@ -131,6 +131,7 @@ def find_ferry(tx, tz):
                     best = (score, x, z, yaw, hull_worst(x, z, yaw))
     return best
 
+# Stern-to berths: Wellington ramp faces the terminal from the north, Picton from the south.
 for label, tx, tz in (("wellington", 18116.9, 11998.1), ("picton", 15888.1, 11959.4)):
     spot = find_ferry(tx, tz)
     if not spot:
