@@ -13,7 +13,7 @@ These are the 26 and 27 December 2026 fixes for the Aotearoa DayZ map. Town spaw
 - The server mission is the full packed `dayzOffline.aotearoa` with `cfgeconomycore.xml`.
 - Custom hobbit holes, ferries, Sky Tower, Beehive, and Chateau replace the vanilla stand-ins. Their loot groups are in `mapgrouppos.xml` and `mapgroupproto.aotearoa.xml`.
 - `areaflags.map` is painted for this map. The 80 MB file stays with the mission on disk and is not stored in this repo.
-- Lake water tiles that spilled onto dry banks were removed, and coastal ground under the Christchurch and Timaru stations was lifted out of the sea. `tools/fix_water.py` records that pass. Loot heights in `mapgrouppos.xml` follow the lifted ground.
+- Lake water tiles that spilled onto dry banks were removed, and coastal ground under the Christchurch and Timaru stations was lifted out of the sea. `tools/fix_water.py` records that pass. Loot heights in `mapgrouppos.xml` follow the lifted ground. Wood bridges were turned a quarter turn so the deck follows the road, and building pads were flattened to the model footprint where slope ground still entered the walls.
 
 ## What this repo leaves out
 
