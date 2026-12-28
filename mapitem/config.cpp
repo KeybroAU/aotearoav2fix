@@ -33,6 +33,8 @@ class CfgMods
 	};
 };
 
+class MapDefaults;
+
 class CfgVehicles
 {
 	class ChernarusMap;

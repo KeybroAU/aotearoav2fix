@@ -21,6 +21,7 @@ These are the 26 and 27 December 2026 fixes for the Aotearoa DayZ map. Town spaw
 - The ferry now has a bow, passenger windows, seats, side rails and a funnel. The chateau openings have glass and frames.
 - The paper map can zoom out to the whole 25.6 km terrain. The pack copies the 4096 satellite tiles from the work drive, because the repo does not store them.
 - The pack also copies `navmesh/aotearoa.nm` from the work drive. The repo does not store that file either, and infected need it to path.
+- The paper map item declares `MapDefaults` before it sets the zoom range. Without that declaration the server crashes while reading `aotearoa_map.pbo`.
 
 ## What this repo leaves out
 
