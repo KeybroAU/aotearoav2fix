@@ -20,6 +20,7 @@ These are the 26 and 27 December 2026 fixes for the Aotearoa DayZ map. Town spaw
 - House shelf points that sat under the floor were lifted back up. The Beehive is a round tiered building and the Sky Tower shaft and pods are round.
 - The ferry now has a bow, passenger windows, seats, side rails and a funnel. The chateau openings have glass and frames.
 - The paper map can zoom out to the whole 25.6 km terrain. The pack copies the 4096 satellite tiles from the work drive, because the repo does not store them.
+- The pack also copies `navmesh/aotearoa.nm` from the work drive. The repo does not store that file either, and infected need it to path.
 
 ## What this repo leaves out
 

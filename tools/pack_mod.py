@@ -379,6 +379,7 @@ def stage_and_pack(tools: Path, out_addons: Path) -> Path:
             elif src.exists():
                 shutil.copy2(src, stage / name)
         copy_layer_tiles(stage / "data" / "layers")
+        copy_navmesh(stage / "navmesh")
         out_addons.mkdir(parents=True, exist_ok=True)
         (ADDON_ROOT / "include.txt").write_text(COPY_DIRECT)
         binarize_structures(tools, stage)
@@ -389,6 +390,16 @@ def stage_and_pack(tools: Path, out_addons: Path) -> Path:
         assert_packed(tools, out_addons / "aotearoa.pbo")
         clear_addon_root()
     return out_addons / "aotearoa.pbo"
+
+
+def copy_navmesh(dest: Path) -> None:
+    """The navmesh is too big for git. Pack it from the work drive."""
+    source = Path(r"P:\maps\aotearoa\navmesh\aotearoa.nm")
+    if not source.exists():
+        sys.exit(f"Missing {source}. Infected cannot path without the navmesh.")
+    dest.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, dest / "aotearoa.nm")
+    print(f"  navmesh: {source.stat().st_size} bytes")
 
 
 def copy_layer_tiles(dest: Path) -> None:
