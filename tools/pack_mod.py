@@ -378,6 +378,7 @@ def stage_and_pack(tools: Path, out_addons: Path) -> Path:
                                 ignore=lambda d, names: [n for n in names if _skipped(Path(d) / n)])
             elif src.exists():
                 shutil.copy2(src, stage / name)
+        copy_layer_tiles(stage / "data" / "layers")
         out_addons.mkdir(parents=True, exist_ok=True)
         (ADDON_ROOT / "include.txt").write_text(COPY_DIRECT)
         binarize_structures(tools, stage)
@@ -390,8 +391,27 @@ def stage_and_pack(tools: Path, out_addons: Path) -> Path:
     return out_addons / "aotearoa.pbo"
 
 
+def copy_layer_tiles(dest: Path) -> None:
+    """The satellite and mask tiles are too big for git. Pack them from the work drive."""
+    source = Path(r"P:\maps\aotearoa\data\layers")
+    dest.mkdir(parents=True, exist_ok=True)
+    copied = 0
+    for pattern in ("S_*.paa", "M_*.paa", "P_*.rvmat"):
+        for src in source.glob(pattern):
+            target = dest / src.name
+            if not target.exists() or target.stat().st_size != src.stat().st_size:
+                shutil.copy2(src, target)
+                copied += 1
+    tiles = len(list(dest.glob("S_*.paa")))
+    print(f"  layer tiles: {tiles} satellite, copied {copied}")
+    if tiles < 4096:
+        sys.exit(f"Only {tiles} satellite tiles in {dest}. The in-game map needs all 4096.")
+
+
 def _skipped(path: Path) -> bool:
     rel = path.relative_to(MAP_DIR).as_posix()
+    if rel.startswith("data/layers/") and rel.endswith(".png"):
+        return True
     return any(rel == "data/" + s or rel.startswith("data/" + s + "/") for s in SKIP_IN_DATA)
 
 

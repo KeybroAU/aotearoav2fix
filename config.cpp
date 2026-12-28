@@ -43,6 +43,8 @@ class CfgMods
 	};
 };
 
+class MapDefaults;
+
 class CfgVehicles
 {
 	class HouseNoDestruct;
@@ -50,6 +52,17 @@ class CfgVehicles
 	#include "config\structures.hpp"
 	#include "config\food.hpp"
 	#include "config\gear.hpp"
+
+	// Chernarus caps the paper map at 0.347, which opens this 25.6 km terrain already zoomed in.
+	// scaleMax 1 lets the wheel pull back far enough to see the country.
+	class ChernarusMap
+	{
+		class MapProperties: MapDefaults
+		{
+			scaleMin = 0.08;
+			scaleMax = 1;
+		};
+	};
 };
 
 class CfgWorldList
@@ -264,6 +277,30 @@ class CfgWorlds
 		};
 
 		#include "config\names.hpp"
+
+		// Ground cover comes from the surface characters. Town gravel stays bare on purpose.
+		clutterGrid = 1.0;
+		clutterDist = 125.0;
+		noDetailDist = 40.0;
+		fullDetailDist = 15.0;
+		class UsedTerrainMaterials
+		{
+			material0 = "DZ\surfaces\data\terrain\cp_broadleaf_dense1.rvmat";
+			material1 = "DZ\surfaces\data\terrain\cp_broadleaf_dense2.rvmat";
+			material2 = "DZ\surfaces\data\terrain\cp_broadleaf_sparse1.rvmat";
+			material3 = "DZ\surfaces\data\terrain\cp_broadleaf_sparse2.rvmat";
+			material4 = "DZ\surfaces\data\terrain\cp_concrete1.rvmat";
+			material5 = "DZ\surfaces\data\terrain\cp_concrete2.rvmat";
+			material6 = "DZ\surfaces\data\terrain\cp_conifer_common1.rvmat";
+			material7 = "DZ\surfaces\data\terrain\cp_conifer_common2.rvmat";
+			material8 = "DZ\surfaces\data\terrain\cp_conifer_moss1.rvmat";
+			material9 = "DZ\surfaces\data\terrain\cp_conifer_moss2.rvmat";
+			material10 = "DZ\surfaces\data\terrain\cp_dirt.rvmat";
+			material11 = "DZ\surfaces\data\terrain\cp_grass.rvmat";
+			material12 = "DZ\surfaces\data\terrain\cp_grass_tall.rvmat";
+			material13 = "DZ\surfaces\data\terrain\cp_gravel.rvmat";
+			material14 = "DZ\surfaces\data\terrain\cp_rock.rvmat";
+		};
 	};
 };
 

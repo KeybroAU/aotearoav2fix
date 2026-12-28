@@ -11,6 +11,9 @@ modded class MapMenu
 		worldName.ToLower();
 		if (root && worldName == "aotearoa")
 		{
+			MapWidget mapWidget = MapWidget.Cast(root.FindAnyWidget("Map"));
+			if (mapWidget && mapWidget.GetScale() < 0.7)
+				mapWidget.SetScale(0.9);
 			m_AotearoaWatermark = g_Game.GetWorkspace().CreateWidgets("maps/aotearoa/gui/layouts/aotearoa_map_watermark.layout", root);
 			TextWidget credit = TextWidget.Cast(root.FindAnyWidget("AotearoaMapCredit"));
 			if (credit)

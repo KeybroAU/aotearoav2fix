@@ -21,7 +21,11 @@ def save_tex(name: str, tile: float, img: Image.Image) -> None:
 
 
 def solid(name, tile, colour):
-    rng = np.random.default_rng(abs(hash(name)) % 10_000)
+    existing = TEX / f"{name}.png"
+    if existing.exists():
+        mm.TEXTURES[name] = (tile, lambda path=existing: Image.open(path).convert("RGB"))
+        return
+    rng = np.random.default_rng(sum(ord(ch) for ch in name) % 10_000)
     noise = (rng.random((512, 512)) * 18 - 9).astype(np.int16)
     arr = np.clip(np.array(colour, dtype=np.int16) + noise[..., None], 0, 255).astype(np.uint8)
     save_tex(name, tile, Image.fromarray(arr))
@@ -82,6 +86,9 @@ def ferry() -> mm.Mesh:
     m = mm.Mesh("ferry")
     # 100 x 18 m hull, origin at the centre of the car deck.
     m.box(-9.0, 9.0, -2.4, 0.0, -50.0, 50.0, "aotearoa_ferry_white", "hull")
+    # Bow, narrower than the hull so the front is not a flat wall.
+    m.box(-6.5, 6.5, -2.2, 0.2, -56.0, -50.0, "aotearoa_ferry_white", "hull")
+    m.box(-3.2, 3.2, -1.6, 0.4, -60.0, -56.0, "aotearoa_ferry_white", "hull")
     for x0, x1 in ((-9.08, -8.92), (8.92, 9.08)):
         m.box(x0, x1, -0.55, -0.15, -50.0, 50.0, "aotearoa_ferry_blue", "stripe", solid=False)
         m.box(x0, x1, -0.15, 0.25, -50.0, 50.0, "aotearoa_ferry_red", "stripe", solid=False)
@@ -93,16 +100,29 @@ def ferry() -> mm.Mesh:
     m.box(-8.0, -7.7, 4.35, 7.2, -36.0, 28.0, "aotearoa_ferry_white", "walls")
     m.box(7.7, 8.0, 4.35, 7.2, -36.0, 28.0, "aotearoa_ferry_white", "walls")
     m.box(-8.0, 8.0, 4.35, 7.2, -36.0, -35.7, "aotearoa_ferry_white", "walls")
+    m.box(-8.0, 8.0, 4.35, 7.2, 27.7, 28.0, "aotearoa_ferry_white", "walls")
     m.box(-8.0, 8.0, 7.2, 7.4, -36.0, 28.0, "aotearoa_ferry_white", "roof")
     m.box(-4.0, 4.0, 7.4, 10.6, -8.0, 6.0, "aotearoa_ferry_white", "bridge")
     m.stretched([(-3.6, 8.2, 6.05), (3.6, 8.2, 6.05), (3.6, 10.2, 6.05), (-3.6, 10.2, 6.05)],
                 "aotearoa_window", "glass")
+    m.stretched([(3.6, 8.2, 6.05), (-3.6, 8.2, 6.05), (-3.6, 10.2, 6.05), (3.6, 10.2, 6.05)],
+                "aotearoa_window", "glass")
+    # Passenger windows down both sides, and seats along the cabin.
+    for z in np.arange(-32.0, 24.0, 4.0):
+        mm.window(m, float(z), float(z) + 2.2, 5.0, 6.6, -8.0, along_x=False)
+        mm.window(m, float(z), float(z) + 2.2, 5.0, 6.6, 8.0, along_x=False)
+    for z in np.arange(-30.0, 22.0, 3.0):
+        m.box(-6.6, -5.4, 4.35, 4.85, float(z), float(z) + 0.7, "aotearoa_vinyl", "seats", solid=False)
+        m.box(5.4, 6.6, 4.35, 4.85, float(z), float(z) + 0.7, "aotearoa_vinyl", "seats", solid=False)
+    m.box(-1.1, 1.1, 7.4, 12.2, -26.0, -22.0, "aotearoa_ferry_red", "funnel")
     # Stairs from the car deck to the passenger deck.
     for i in range(8):
         y = 0.15 + i * 0.5
         m.box(6.2, 7.6, y, y + 0.12, -20.0 + i * 0.4, -19.2 + i * 0.4, "aotearoa_iron_grey", "stairs", walk=True)
     m.box(-9.0, 9.0, 0.15, 1.1, -50.0, -49.7, "aotearoa_ferry_white", "rail", solid=False)
     m.box(-9.0, 9.0, 0.15, 1.1, 49.7, 50.0, "aotearoa_ferry_white", "rail", solid=False)
+    m.box(-9.0, -8.85, 0.15, 1.1, -50.0, 50.0, "aotearoa_ferry_white", "rail", solid=False)
+    m.box(8.85, 9.0, 0.15, 1.1, -50.0, 50.0, "aotearoa_ferry_white", "rail", solid=False)
     return m
 
 
@@ -117,10 +137,12 @@ def sky_tower() -> mm.Mesh:
     m.box(-4.5, 4.5, 0.0, 0.15, -4.5, 4.5, "aotearoa_concrete", "floor", walk=True)
     m.stretched([(-1.6, 0.0, 6.05), (1.6, 0.0, 6.05), (1.6, 4.0, 6.05), (-1.6, 4.0, 6.05)],
                 "aotearoa_window", "door")
-    m.box(-2.2, 2.2, 8.0, 96.0, -2.2, 2.2, "aotearoa_tower_grey", "shaft")
-    # Three pods.
+    _ring(m, 2.2, 8.0, 96.0, "aotearoa_tower_grey", "shaft", sides=16)
+    m.box(-1.6, 1.6, 8.0, 96.0, -1.6, 1.6, "aotearoa_tower_grey", "shaft")
+    # Three round pods.
     for y0, rad in ((78.0, 7.5), (88.0, 9.0), (98.0, 7.0)):
-        m.box(-rad, rad, y0, y0 + 6.0, -rad, rad, "aotearoa_tower_grey", "pod")
+        _ring(m, rad, y0, y0 + 6.0, "aotearoa_tower_grey", "pod", sides=16)
+        m.box(-rad * 0.7, rad * 0.7, y0, y0 + 6.0, -rad * 0.7, rad * 0.7, "aotearoa_tower_grey", "pod")
     m.box(-7.5, 7.5, 88.0, 88.15, -7.5, 7.5, "aotearoa_concrete", "deck", walk=True)
     m.box(-1.2, 1.2, 8.0, 88.0, -1.2, 1.2, "aotearoa_iron_grey", "shaftcore", solid=False)
     for i in range(40):
@@ -130,25 +152,51 @@ def sky_tower() -> mm.Mesh:
     return m
 
 
+def _ring(m: mm.Mesh, radius: float, y0: float, y1: float, mat: str, group: str, sides: int = 20,
+          skip_door: bool = False) -> None:
+    """A round tier. The front opening is left out of the two lowest tiers."""
+    for i in range(sides):
+        a0 = 2.0 * math.pi * i / sides
+        a1 = 2.0 * math.pi * (i + 1) / sides
+        mid = (a0 + a1) / 2.0
+        # Front faces +z.
+        if skip_door and math.sin(mid) > 0.92 and abs(math.cos(mid)) < 0.28:
+            continue
+        x0, z0 = radius * math.cos(a0), radius * math.sin(a0)
+        x1, z1 = radius * math.cos(a1), radius * math.sin(a1)
+        m.quad([(x0, y0, z0), (x1, y0, z1), (x1, y1, z1), (x0, y1, z0)], mat, group)
+        m.quad([(x0, y1, z0), (x1, y1, z1), (x1 * 0.86, y1, z1 * 0.86), (x0 * 0.86, y1, z0 * 0.86)],
+               "aotearoa_concrete", group)
+
+
 def beehive() -> mm.Mesh:
     m = mm.Mesh("beehive")
     m.box(-12.0, 12.0, 0.0, 1.2, -12.0, 12.0, "aotearoa_concrete", "plinth", walk=True)
-    radii = [11.0, 10.2, 9.3, 8.3, 7.2, 6.0, 4.7, 3.3]
+    radii = [11.0, 10.3, 9.5, 8.7, 7.8, 6.9, 5.9, 4.9, 3.8, 2.6]
     for i, rad in enumerate(radii):
-        y0 = 1.2 + i * 2.8
-        # Ground and first floors stay hollow so players can walk in.
-        m.box(-rad, rad, y0, y0 + 2.8, -rad, rad, "aotearoa_beehive", "tiers", solid=i >= 2)
-    m.wall_x(-11.0, 11.0, 11.0, 0.4, 1.2, 6.8, "aotearoa_beehive", "walls", openings=[(-1.4, 1.4, 1.2, 3.6)])
-    m.wall_x(-10.2, 10.2, -10.2, 0.4, 1.2, 6.8, "aotearoa_beehive", "walls")
-    m.wall_z(-11.0, 11.0, -11.0, 0.4, 1.2, 6.8, "aotearoa_beehive", "walls")
-    m.wall_z(-10.2, 10.2, 10.2, 0.4, 1.2, 6.8, "aotearoa_beehive", "walls")
-    # Enterable ground and first floors.
+        y0 = 1.2 + i * 2.3
+        y1 = y0 + 2.3
+        hollow = i < 2
+        _ring(m, rad, y0, y1, "aotearoa_beehive", "tiers", skip_door=hollow)
+        # Window band around each occupied tier.
+        _ring(m, rad + 0.04, y0 + 0.7, y0 + 1.7, "aotearoa_window", "glass", sides=20, skip_door=hollow)
+        if not hollow:
+            m.box(-rad * 0.7, rad * 0.7, y0, y1, -rad * 0.7, rad * 0.7, "aotearoa_beehive", "tiers")
+        else:
+            # Collision stays outside the rooms, without drawing the old square shell.
+            m.components.append([(-rad, y0, rad), (-rad + 0.45, y0, rad), (-rad + 0.45, y0, -rad), (-rad, y0, -rad),
+                                 (-rad, y1, rad), (-rad + 0.45, y1, rad), (-rad + 0.45, y1, -rad), (-rad, y1, -rad)])
+            m.components.append([(rad - 0.45, y0, rad), (rad, y0, rad), (rad, y0, -rad), (rad - 0.45, y0, -rad),
+                                 (rad - 0.45, y1, rad), (rad, y1, rad), (rad, y1, -rad), (rad - 0.45, y1, -rad)])
+            m.components.append([(-rad, y0, -rad + 0.45), (rad, y0, -rad + 0.45), (rad, y0, -rad), (-rad, y0, -rad),
+                                 (-rad, y1, -rad + 0.45), (rad, y1, -rad + 0.45), (rad, y1, -rad), (-rad, y1, -rad)])
     m.box(-6.0, 6.0, 1.2, 1.35, -6.0, 6.0, "aotearoa_timber", "floor", walk=True)
-    m.box(-5.0, 5.0, 4.0, 4.15, -5.0, 5.0, "aotearoa_timber", "floor", walk=True)
-    m.box(-1.4, 1.4, 1.2, 3.6, 10.6, 11.1, "aotearoa_window", "door", solid=False)
+    m.box(-5.0, 5.0, 3.5, 3.65, -5.0, 5.0, "aotearoa_timber", "floor", walk=True)
+    m.box(-1.3, 1.3, 1.2, 3.5, 10.4, 11.15, "aotearoa_window", "door", solid=False)
     for i in range(6):
-        y = 1.35 + i * 0.45
-        m.box(4.2, 5.4, y, y + 0.1, -1.0 + i * 0.35, -0.3 + i * 0.35, "aotearoa_timber", "stairs", walk=True)
+        y = 1.35 + i * 0.36
+        m.box(3.6, 4.8, y, y + 0.1, -0.8 + i * 0.32, -0.15 + i * 0.32, "aotearoa_timber", "stairs", walk=True)
+    m.box(-0.25, 0.25, 24.2, 27.4, -0.25, 0.25, "aotearoa_iron_grey", "mast")
     return m
 
 
@@ -173,6 +221,21 @@ def chateau() -> mm.Mesh:
         m.box(x - 0.25, x + 0.25, 0.2, 4.2, 9.0, 9.5, "aotearoa_trim_white", "portico")
     m.box(-4.0, 4.0, 4.2, 4.5, 8.6, 11.2, "aotearoa_trim_white", "portico")
     m.box(-3.6, 3.6, 0.2, 0.35, 9.0, 11.0, "aotearoa_concrete", "steps", walk=True)
+    # Window glass and frames in the openings cut above. The doorway stays open.
+    for x0, x1, y0, y1 in (
+        (-18.0, -14.0, 1.2, 3.4), (-10.0, -6.0, 1.2, 3.4), (6.0, 10.0, 1.2, 3.4), (14.0, 18.0, 1.2, 3.4),
+        (-18.0, -14.0, 4.6, 6.8), (-10.0, -6.0, 4.6, 6.8), (6.0, 10.0, 4.6, 6.8), (14.0, 18.0, 4.6, 6.8),
+        (-18.0, -14.0, 7.8, 9.8), (14.0, 18.0, 7.8, 9.8),
+    ):
+        mm.window(m, x0, x1, y0, y1, 9.0)
+        mm.frame(m, x0, x1, y0, y1, 9.0, 0.4)
+    for x in (-16.0, -8.0, 8.0, 16.0):
+        for y0, y1 in ((1.4, 3.2), (4.8, 6.6), (8.0, 9.6)):
+            mm.window(m, x - 1.4, x + 1.4, y0, y1, -9.0)
+            mm.frame(m, x - 1.4, x + 1.4, y0, y1, -9.0, 0.4)
+    for z in (-4.0, 4.0):
+        mm.window(m, z - 1.2, z + 1.2, 1.4, 3.2, -25.0, along_x=False)
+        mm.window(m, z - 1.2, z + 1.2, 1.4, 3.2, 25.0, along_x=False)
     return m
 
 

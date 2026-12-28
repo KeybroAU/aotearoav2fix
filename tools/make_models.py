@@ -403,11 +403,13 @@ def sign_town() -> Mesh:
     m = Mesh("sign_town")
     board = [(-1.2, 1.1, 0.03), (1.2, 1.1, 0.03), (1.2, 2.3, 0.03), (-1.2, 2.3, 0.03)]
     start = len(m.verts)
-    for p, uv in zip(board, [(0, 0.5), (1, 0.5), (1, 1), (0, 1)]):
+    # build_models flips V, and the packed front was landing on the grey half.
+    # These source UVs put the town name on the road face and grey on the back.
+    for p, uv in zip(board, [(0, 0.0), (1, 0.0), (1, 0.5), (0, 0.5)]):
         m.verts.append(np.array(p))
         m.uvs.append(uv)
     m.faces.append(("camo", "sign_Wellington", [(start + i + 1, start + i + 1) for i in range(4)]))
-    grey = [(0.1, 0.1), (0.4, 0.1), (0.4, 0.4), (0.1, 0.4)]
+    grey = [(0.1, 0.6), (0.4, 0.6), (0.4, 0.9), (0.1, 0.9)]
 
     def grey_box(x0, x1, y0, y1, z0, z1, group, skip_front=False):
         c = [(x0, y0, z1), (x1, y0, z1), (x1, y0, z0), (x0, y0, z0), (x0, y1, z1), (x1, y1, z1), (x1, y1, z0), (x0, y1, z0)]
@@ -433,15 +435,15 @@ def sign_post() -> Mesh:
     """A 1 m square cut-out sign: two faces 4 mm apart (no edges, so the alpha outline shows) on one post."""
     m = Mesh("sign_post")
     y0, y1, s = 1.6, 2.6, 0.5
-    for z, uvs, order in ((0.002, [(0, 0.5), (1, 0.5), (1, 1), (0, 1)], (0, 1, 2, 3)),
-                          (-0.002, [(1, 0), (0, 0), (0, 0.5), (1, 0.5)], (1, 0, 3, 2))):
+    for z, uvs, order in ((0.002, [(0, 0.0), (1, 0.0), (1, 0.5), (0, 0.5)], (0, 1, 2, 3)),
+                          (-0.002, [(1, 0.5), (0, 0.5), (0, 1.0), (1, 1.0)], (1, 0, 3, 2))):
         corners = [(-s, y0, z), (s, y0, z), (s, y1, z), (-s, y1, z)]
         start = len(m.verts)
         for i in order:
             m.verts.append(np.array(corners[i]))
             m.uvs.append(uvs[i])
         m.faces.append(("camo", "post_SH1", [(start + i + 1, start + i + 1) for i in range(4)]))
-    post_uv = [(0.47, 0.23), (0.53, 0.23), (0.53, 0.27), (0.47, 0.27)]
+    post_uv = [(0.47, 0.73), (0.53, 0.73), (0.53, 0.77), (0.47, 0.77)]
     x0, x1, z0, z1 = -0.03, 0.03, -0.10, -0.04
     c = [(x0, -0.5, z1), (x1, -0.5, z1), (x1, -0.5, z0), (x0, -0.5, z0),
          (x0, 2.3, z1), (x1, 2.3, z1), (x1, 2.3, z0), (x0, 2.3, z0)]

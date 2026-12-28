@@ -46,5 +46,10 @@ class CfgVehicles
 		mapTextureOpened = "aotearoa_map\data\aotearoa_map_opened_co.paa";
 		mapTextureLegend = "aotearoa_map\data\aotearoa_map_legend_co.paa";
 		hiddenSelectionsTextures[] = {"aotearoa_map\data\aotearoa_map_closed_co.paa", "aotearoa_map\data\aotearoa_map_opened_co.paa", "aotearoa_map\data\aotearoa_map_legend_co.paa"};
+		class MapProperties: MapDefaults
+		{
+			scaleMin = 0.08;
+			scaleMax = 1;
+		};
 	};
 };

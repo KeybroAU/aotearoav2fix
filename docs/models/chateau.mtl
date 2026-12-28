@@ -13,3 +13,6 @@ map_Kd ../../data/models/aotearoa_timber.png
 newmtl aotearoa_trim_white
 Kd 1 1 1
 map_Kd ../../data/models/aotearoa_trim_white.png
+newmtl aotearoa_window
+Kd 1 1 1
+map_Kd ../../data/models/aotearoa_window.png

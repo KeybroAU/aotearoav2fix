@@ -10,6 +10,9 @@ map_Kd ../../data/models/aotearoa_ferry_white.png
 newmtl aotearoa_iron_grey
 Kd 1 1 1
 map_Kd ../../data/models/aotearoa_iron_grey.png
+newmtl aotearoa_vinyl
+Kd 1 1 1
+map_Kd ../../data/models/aotearoa_vinyl.png
 newmtl aotearoa_window
 Kd 1 1 1
 map_Kd ../../data/models/aotearoa_window.png

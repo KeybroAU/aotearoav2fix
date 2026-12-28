@@ -15,6 +15,11 @@ These are the 26 and 27 December 2026 fixes for the Aotearoa DayZ map. Town spaw
 - `areaflags.map` is painted for this map. The 80 MB file stays with the mission on disk and is not stored in this repo.
 - Lake water tiles that spilled onto dry banks were removed, and coastal ground under the Christchurch and Timaru stations was lifted out of the sea. `tools/fix_water.py` records that pass. Loot heights in `mapgrouppos.xml` follow the lifted ground. Wood bridges were turned a quarter turn so the deck follows the road, and building pads were flattened to the model footprint where slope ground still entered the walls.
 - Port of Wellington and its containers now stand on the North Island harbour south of Wellington. Both Interislander ferries sit stern-to in dredged berths, and dry shore and road beds that sat in the wave band were lifted clear of the sea.
+- Town and road signs now show the name on the road face. The packed UVs had landed on the grey half, so the writing sat on the back.
+- Trees and bushes are seated on the terrain. Most of them had been several metres above the ground.
+- House shelf points that sat under the floor were lifted back up. The Beehive is a round tiered building and the Sky Tower shaft and pods are round.
+- The ferry now has a bow, passenger windows, seats, side rails and a funnel. The chateau openings have glass and frames.
+- The paper map can zoom out to the whole 25.6 km terrain. The pack copies the 4096 satellite tiles from the work drive, because the repo does not store them.
 
 ## What this repo leaves out
 
