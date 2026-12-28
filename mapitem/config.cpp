@@ -37,7 +37,17 @@ class MapDefaults;
 
 class CfgVehicles
 {
-	class ChernarusMap;
+	// The world config used to redefine ChernarusMap without its ItemMap parent. Restate the
+	// parent here so the paper map stays a real item even if an older world PBO is loaded.
+	class ItemMap;
+	class ChernarusMap: ItemMap
+	{
+		class MapProperties: MapDefaults
+		{
+			scaleMin = 0.08;
+			scaleMax = 1;
+		};
+	};
 	class AotearoaMap: ChernarusMap
 	{
 		scope = 2;

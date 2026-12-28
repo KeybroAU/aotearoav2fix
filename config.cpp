@@ -8,7 +8,7 @@ class CfgPatches
 		units[] = {"aotearoa"};
 		weapons[] = {};
 		requiredVersion = 0.1;
-		requiredAddons[] = {"DZ_Data", "DZ_Scripts", "DZ_Structures", "DZ_Gear_Food", "DZ_Gear_Drinks", "DZ_Characters_Tops", "DZ_Characters_Pants", "DZ_Characters_Shoes", "DZ_Worlds_Chernarusplus_World"};
+		requiredAddons[] = {"DZ_Data", "DZ_Scripts", "DZ_Structures", "DZ_Gear_Food", "DZ_Gear_Drinks", "DZ_Gear_Navigation", "DZ_Characters_Tops", "DZ_Characters_Pants", "DZ_Characters_Shoes", "DZ_Worlds_Chernarusplus_World"};
 	};
 };
 
@@ -55,7 +55,10 @@ class CfgVehicles
 
 	// Chernarus caps the paper map at 0.347, which opens this 25.6 km terrain already zoomed in.
 	// scaleMax 1 lets the wheel pull back far enough to see the country.
-	class ChernarusMap
+	// Keep the ItemMap parent. Redefining ChernarusMap without it drops the class, and the
+	// economy then ignores both ChernarusMap and AotearoaMap.
+	class ItemMap;
+	class ChernarusMap: ItemMap
 	{
 		class MapProperties: MapDefaults
 		{
