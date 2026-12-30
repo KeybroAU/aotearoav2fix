@@ -15,8 +15,11 @@ Versions follow `MAJOR.MINOR.PATCH`. `VERSION` holds the current one, and `mod/m
 - The landmark, bach, hut, woolshed and dairy models had no collision in game, so players and bullets went straight through. The faces were wound inside out and the walkable floors upside down. The town and road signs had the name on the back
 - The hobbit hole can be entered, and the Beehive has steps, a ceiling and stairs between its floors
 - Loot spots at the hobbit holes, ferries, Chateau, Beehive and 20 Wellington containers were turned the wrong way, and two spots belonged to a plane wreck that isn't there
-- 3,009 vanilla buildings stand at the height the official maps use, measured in game (`tools/seat_buildings.py`). About 940 houses were 2 to 5 m in the ground, guard towers nearly 10 m, and the wrecked ship hung in the air in five pieces. The 13 loot points an earlier pass had lifted in the 2B03 house, police station and hospital are back at their vanilla heights, because the buildings were too low, not the points
+- 3,009 vanilla buildings stand at the height the official maps use, measured in game (`tools/seat_buildings.py`). About 940 houses were 2 to 5 m in the ground, and the wrecked ship hung in the air in five pieces. The 13 loot points an earlier pass had lifted in the 2B03 house, police station and hospital are back at their vanilla heights, because the buildings were too low, not the points
 - Trees, bushes, street lamps, fences, power poles and signs sit on the ground. 369,281 plants had been seated half a cell off the true ground, 44,222 of them by over 2 m; 2,254 plants standing in the sea are gone (`tools/seat_plants.py`, `tools/seat_signs.py`)
+- The 18 guard and control towers stood on steep mounds that an earlier pass had raised to meet them. The ground is back to its natural height with a level pad under each (`tools/level_towers.py`)
+- Wooden bridges join deck to deck and their ramps reach the ground at both ends. Doubled bridges where two roads share a crossing are down to one, and a bridge that ran down a hillside is gone (`tools/seat_bridges.py`)
+- `structures/model.cfg` lists the part of the signs and food models that changes texture. Without it every town sign read Wellington in game
 
 ## 0.6.11 - 2026-11-26
 
