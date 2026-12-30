@@ -17,12 +17,13 @@ These are the 26 and 27 December 2026 fixes for the Aotearoa DayZ map. Town spaw
 - Port of Wellington and its containers now stand on the North Island harbour south of Wellington. Both Interislander ferries sit stern-to in dredged berths, and dry shore and road beds that sat in the wave band were lifted clear of the sea.
 - Town and road signs now show the name on the road face. The packed UVs had landed on the grey half, so the writing sat on the back.
 - Trees and bushes are seated on the terrain. Most of them had been several metres above the ground.
-- House shelf points that sat under the floor were lifted back up. The Beehive is a round tiered building and the Sky Tower shaft and pods are round.
+- The Beehive is a round tiered building and the Sky Tower shaft and pods are round.
 - The ferry now has a bow, passenger windows, seats, side rails and a funnel. The chateau openings have glass and frames.
 - The paper map can zoom out to the whole 25.6 km terrain. The pack copies the 4096 satellite tiles from the work drive, because the repo does not store them.
 - The pack also copies `navmesh/aotearoa.nm` from the work drive. The repo does not store that file either, and infected need it to path.
 - The paper map item declares `MapDefaults` before it sets the zoom range. Without that declaration the server crashes while reading `aotearoa_map.pbo`.
 - The world config keeps `ChernarusMap` parented to `ItemMap` while it widens the zoom range. Redefining the class without that parent made the economy ignore `ChernarusMap` and `AotearoaMap`.
+- 30 December 2026: the finished NZ buildings and the full-size Sky Tower are placed, the set pieces no longer spawn twice, and the landmark models, signs and loot angles are repaired (see CHANGELOG.md, Unreleased). The NZ models come from two packs of their own, `KeybroNZBuildings.pbo` and `KeybroNZSkyTower.pbo`, which `tools/pack_mod.py` copies into `@Aotearoa/addons`. The world needs both.
 
 ## What this repo leaves out
 

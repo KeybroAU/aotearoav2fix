@@ -31,6 +31,7 @@ FOOD = {
     "lp_bottle": ("lp_bottle_co.paa", "lp_bottle.rvmat", 1.6),
     "whittakers_block": ("whittakers_milk_co.paa", "whittakers_block.rvmat", 0.25),
 }
+ROADWAY = {"hobbit_hole": "wood_planks_int", "chateau": "wood_planks_int", "ferry": "metal_thick_ext", "beehive": "concrete_int"}
 FOOD_TEX = MAP_DIR / "data" / "food" / "models"
 
 RVMAT = """ambient[]={1,1,1,1};
@@ -143,8 +144,20 @@ def texture_for(material: str, sign: str | bool) -> tuple[str, str]:
     return (rf"maps\aotearoa\data\models\{paa_name}", rf"maps\aotearoa\data\models\{material}.rvmat")
 
 
-def orient_outward(obj: dict) -> None:
-    """Flip geometry faces so each convex component points away from its centre."""
+def to_dayz(obj: dict, mirror: bool) -> dict:
+    """The OBJ files are wound for a right-handed viewer. DayZ is left-handed, and an MLOD face shows from the
+    side its first-two-edge cross product points away from. Mirroring x turns the winding round and keeps
+    lettering readable, so signs and food use that. Buildings keep their layout and only reverse the corners."""
+    if mirror:
+        obj["verts"] = [(-x, y, z) for x, y, z in obj["verts"]]
+    else:
+        for face in obj["faces"]:
+            face["corners"] = list(reversed(face["corners"]))
+    return obj
+
+
+def orient_inward(obj: dict) -> None:
+    """Flip geometry faces so each convex component points at its centre, as DayZ collision needs."""
     groups: dict[str, list[dict]] = {}
     for face in obj["faces"]:
         groups.setdefault(face["group"], []).append(face)
@@ -160,7 +173,7 @@ def orient_outward(obj: dict) -> None:
             pts = [obj["verts"][vi] for vi, _ in corners]
             normal = np.array(face_normal(pts))
             mid = np.mean(pts, axis=0)
-            if float(np.dot(normal, mid - centre)) < 0:
+            if float(np.dot(normal, mid - centre)) > 0:
                 face["corners"] = list(reversed(corners))
 
 
@@ -260,7 +273,7 @@ def build_geometry(obj: dict, mass: float, house: bool, material: str = ""):
 
 
 def fix_lod_winding(lod) -> None:
-    """Reverse any geometry face whose normal points into its component."""
+    """Reverse any geometry face whose normal points out of its component."""
     groups: dict[str, list] = {}
     for name, sel in lod.selections.items():
         if not name.lower().startswith("component"):
@@ -279,7 +292,7 @@ def fix_lod_winding(lod) -> None:
                 continue
             normal = np.cross(pts[1] - pts[0], pts[2] - pts[0])
             mid = np.mean(pts, axis=0)
-            if float(np.dot(normal, mid - centre)) < 0:
+            if float(np.dot(normal, mid - centre)) > 0:
                 face.vertices.reverse()
                 pts = [np.array(lod.points[vertex.point_index].coords) for vertex in face.vertices]
                 normal = np.cross(pts[1] - pts[0], pts[2] - pts[0])
@@ -320,8 +333,11 @@ def copy_lod(src, resolution: float):
     return lod
 
 
-def build_roadway(obj: dict):
+def build_roadway(obj: dict, name: str):
+    """Walkable faces. Their texture picks the footstep sound."""
     lod = py3d.LOD()
+    lod.properties["autocenter"] = "0"
+    surface = ROADWAY.get(name, "concrete_ext")
     lod.resolution = 3.0e15
     for coords in obj["verts"]:
         point = py3d.Point()
@@ -336,11 +352,12 @@ def build_roadway(obj: dict):
         normal_index = len(lod.facenormals)
         lod.facenormals.append(normal)
         built = py3d.Face(lod.points, lod.facenormals)
-        for vi, _ in corners:
+        built.texture = rf"dz\surfaces\data\roadway\{surface}.paa"
+        for k, (vi, _) in enumerate(corners):
             vertex = py3d.Vertex(lod.points, lod.facenormals)
             vertex.point_index = vi
             vertex.normal_index = normal_index
-            vertex.uv = (0.0, 0.0)
+            vertex.uv = ((0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0))[k % 4]
             built.vertices.append(vertex)
         lod.faces.append(built)
     return lod
@@ -392,9 +409,10 @@ def build_landcontact(obj: dict):
 
 
 def write_model(name: str, sign: str | bool, mass: float, house: bool = True, folder: Path | None = None) -> Path:
-    visual = parse_obj(MODEL_DIR / f"{name}.obj")
-    geometry = parse_obj(MODEL_DIR / f"{name}_geometry.obj")
-    orient_outward(geometry)
+    mirror = bool(sign) or name in FOOD
+    visual = to_dayz(parse_obj(MODEL_DIR / f"{name}.obj"), mirror)
+    geometry = to_dayz(parse_obj(MODEL_DIR / f"{name}_geometry.obj"), mirror)
+    orient_inward(geometry)
     if name in FOOD:
         for face in visual["faces"]:
             face["material"] = name
@@ -403,7 +421,7 @@ def write_model(name: str, sign: str | bool, mass: float, house: bool = True, fo
     for lod_name in ("_lod1", "_lod2"):
         lod_path = MODEL_DIR / f"{name}{lod_name}.obj"
         if lod_path.exists():
-            lod_obj = parse_obj(lod_path)
+            lod_obj = to_dayz(parse_obj(lod_path), mirror)
             if name in FOOD:
                 for face in lod_obj["faces"]:
                     face["material"] = name
@@ -418,7 +436,7 @@ def write_model(name: str, sign: str | bool, mass: float, house: bool = True, fo
     model.lods.append(copy_lod(geo, 1.0e4))
     roadway_path = MODEL_DIR / f"{name}_roadway.obj"
     if roadway_path.exists():
-        model.lods.append(build_roadway(parse_obj(roadway_path)))
+        model.lods.append(build_roadway(to_dayz(parse_obj(roadway_path), mirror), name))
     model.lods.append(build_memory(visual))
     model.lods.append(build_landcontact(geometry))
     out_dir = folder or (MAP_DIR / "structures" / name)

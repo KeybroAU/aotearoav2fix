@@ -4,7 +4,7 @@
    "name": "Land_Aotearoa_Sign_Kaitaia",
    "pos": [
     14362.43,
-    6.962,
+    6.37,
     23427.9
    ],
    "ypr": [
@@ -19,7 +19,7 @@
    "name": "Land_Aotearoa_Sign_Paihia",
    "pos": [
     15736.74,
-    3.178,
+    2.86,
     23137.69
    ],
    "ypr": [
@@ -34,7 +34,7 @@
    "name": "Land_Aotearoa_Sign_Whangarei",
    "pos": [
     16179.86,
-    21.698,
+    21.96,
     22441.08
    ],
    "ypr": [
@@ -49,7 +49,7 @@
    "name": "Land_Aotearoa_Sign_Paihia",
    "pos": [
     15875.35,
-    5.002,
+    4.88,
     22880.05
    ],
    "ypr": [
@@ -124,7 +124,7 @@
    "name": "Land_Aotearoa_Sign_Hamilton",
    "pos": [
     18476.86,
-    5.794,
+    5.58,
     18218.3
    ],
    "ypr": [
@@ -139,7 +139,7 @@
    "name": "Land_Aotearoa_Sign_Cambridge",
    "pos": [
     18458.62,
-    4.711,
+    4.57,
     18247.71
    ],
    "ypr": [
@@ -184,7 +184,7 @@
    "name": "Land_Aotearoa_Sign_TeAwamutu",
    "pos": [
     18503.08,
-    15.06,
+    14.88,
     17861.77
    ],
    "ypr": [
@@ -199,7 +199,7 @@
    "name": "Land_Aotearoa_Sign_Taupo",
    "pos": [
     19550.76,
-    115.744,
+    116.51,
     16842.15
    ],
    "ypr": [
@@ -214,7 +214,7 @@
    "name": "Land_Aotearoa_Sign_Taupo",
    "pos": [
     19958.35,
-    112.032,
+    111.87,
     16758.1
    ],
    "ypr": [
@@ -229,7 +229,7 @@
    "name": "Land_Aotearoa_Sign_WaiouruArmyCamp",
    "pos": [
     19097.42,
-    239.341,
+    239.96,
     15470.78
    ],
    "ypr": [
@@ -244,7 +244,7 @@
    "name": "Land_Aotearoa_Sign_PalmerstonNorth",
    "pos": [
     19060.86,
-    20.618,
+    21.26,
     13825.25
    ],
    "ypr": [
@@ -259,7 +259,7 @@
    "name": "Land_Aotearoa_Sign_WaiouruArmyCamp",
    "pos": [
     19038.04,
-    213.809,
+    215.44,
     15101.75
    ],
    "ypr": [
@@ -289,7 +289,7 @@
    "name": "Land_Aotearoa_Sign_PalmerstonNorth",
    "pos": [
     18585.1,
-    4.048,
+    3.9,
     13665.55
    ],
    "ypr": [
@@ -304,7 +304,7 @@
    "name": "Land_Aotearoa_Sign_Blenheim",
    "pos": [
     15728.09,
-    1.201,
+    1.41,
     11721.85
    ],
    "ypr": [
@@ -334,7 +334,7 @@
    "name": "Land_Aotearoa_Sign_Kaikoura",
    "pos": [
     15134.17,
-    4.573,
+    3.38,
     10041.92
    ],
    "ypr": [
@@ -349,7 +349,7 @@
    "name": "Land_Aotearoa_Sign_Kaikoura",
    "pos": [
     14885.59,
-    5.226,
+    5.65,
     9895.29
    ],
    "ypr": [
@@ -364,7 +364,7 @@
    "name": "Land_Aotearoa_Sign_Christchurch",
    "pos": [
     13087.83,
-    0.856,
+    1.2,
     8182.14
    ],
    "ypr": [
@@ -394,7 +394,7 @@
    "name": "Land_Aotearoa_Sign_BurnhamMilitaryCamp",
    "pos": [
     12545.0,
-    5.982,
+    6.56,
     7676.9
    ],
    "ypr": [
@@ -424,7 +424,7 @@
    "name": "Land_Aotearoa_Sign_Rakaia",
    "pos": [
     11778.48,
-    34.904,
+    35.05,
     7541.9
    ],
    "ypr": [
@@ -439,7 +439,7 @@
    "name": "Land_Aotearoa_Sign_Ashburton",
    "pos": [
     11394.77,
-    27.853,
+    28.88,
     7290.4
    ],
    "ypr": [
@@ -469,7 +469,7 @@
    "name": "Land_Aotearoa_Sign_Ashburton",
    "pos": [
     11101.53,
-    9.887,
+    10.25,
     6989.86
    ],
    "ypr": [
@@ -484,7 +484,7 @@
    "name": "Land_Aotearoa_Sign_Timaru",
    "pos": [
     10162.12,
-    3.499,
+    3.86,
     6047.39
    ],
    "ypr": [
@@ -499,7 +499,7 @@
    "name": "Land_Aotearoa_Sign_Oamaru",
    "pos": [
     9818.23,
-    4.97,
+    5.13,
     5123.47
    ],
    "ypr": [
@@ -514,7 +514,7 @@
    "name": "Land_Aotearoa_Sign_Dunedin",
    "pos": [
     8966.85,
-    9.78,
+    9.56,
     3699.94
    ],
    "ypr": [
@@ -544,7 +544,7 @@
    "name": "Land_Aotearoa_Sign_Dunedin",
    "pos": [
     8553.76,
-    4.387,
+    4.98,
     3454.4
    ],
    "ypr": [
@@ -559,7 +559,7 @@
    "name": "Land_Aotearoa_Sign_Invercargill",
    "pos": [
     4821.9,
-    3.67,
+    3.87,
     2583.1
    ],
    "ypr": [
@@ -619,7 +619,7 @@
    "name": "Land_Aotearoa_Sign_Tauranga",
    "pos": [
     19760.4,
-    0.946,
+    1.07,
     18791.41
    ],
    "ypr": [
@@ -634,7 +634,7 @@
    "name": "Land_Aotearoa_Sign_Tauranga",
    "pos": [
     20172.79,
-    4.763,
+    4.54,
     18501.9
    ],
    "ypr": [
@@ -694,7 +694,7 @@
    "name": "Land_Aotearoa_Sign_Gisborne",
    "pos": [
     23396.41,
-    1.069,
+    1.2,
     16690.92
    ],
    "ypr": [
@@ -724,7 +724,7 @@
    "name": "Land_Aotearoa_Sign_Hastings",
    "pos": [
     21055.99,
-    14.423,
+    14.21,
     14772.82
    ],
    "ypr": [
@@ -739,7 +739,7 @@
    "name": "Land_Aotearoa_Sign_Masterton",
    "pos": [
     19125.8,
-    49.047,
+    49.86,
     12659.33
    ],
    "ypr": [
@@ -769,7 +769,7 @@
    "name": "Land_Aotearoa_Sign_Masterton",
    "pos": [
     18775.21,
-    30.027,
+    30.26,
     12428.17
    ],
    "ypr": [
@@ -799,7 +799,7 @@
    "name": "Land_Aotearoa_Sign_TeAwamutu",
    "pos": [
     18164.43,
-    12.962,
+    12.76,
     17756.59
    ],
    "ypr": [
@@ -814,7 +814,7 @@
    "name": "Land_Aotearoa_Sign_NewPlymouth",
    "pos": [
     16073.63,
-    8.601,
+    8.14,
     16126.4
    ],
    "ypr": [
@@ -829,7 +829,7 @@
    "name": "Land_Aotearoa_Sign_Stratford",
    "pos": [
     16355.99,
-    57.853,
+    57.34,
     15726.94
    ],
    "ypr": [
@@ -844,7 +844,7 @@
    "name": "Land_Aotearoa_Sign_Whanganui",
    "pos": [
     17541.93,
-    2.643,
+    2.88,
     14541.84
    ],
    "ypr": [
@@ -859,7 +859,7 @@
    "name": "Land_Aotearoa_Sign_Hawera",
    "pos": [
     16390.04,
-    1.038,
+    1.2,
     14948.58
    ],
    "ypr": [
@@ -874,7 +874,7 @@
    "name": "Land_Aotearoa_Sign_RnzafBaseOhakea",
    "pos": [
     18237.7,
-    4.969,
+    5.37,
     14034.99
    ],
    "ypr": [
@@ -889,7 +889,7 @@
    "name": "Land_Aotearoa_Sign_PalmerstonNorth",
    "pos": [
     18615.81,
-    1.874,
+    1.72,
     13814.03
    ],
    "ypr": [
@@ -919,7 +919,7 @@
    "name": "Land_Aotearoa_Sign_NewPlymouth",
    "pos": [
     15596.75,
-    11.925,
+    11.65,
     15953.71
    ],
    "ypr": [
@@ -934,7 +934,7 @@
    "name": "Land_Aotearoa_Sign_Opunake",
    "pos": [
     15336.61,
-    5.031,
+    5.56,
     15485.68
    ],
    "ypr": [
@@ -949,7 +949,7 @@
    "name": "Land_Aotearoa_Sign_Hawera",
    "pos": [
     16023.72,
-    1.859,
+    2.08,
     15116.9
    ],
    "ypr": [
@@ -964,7 +964,7 @@
    "name": "Land_Aotearoa_Sign_Opunake",
    "pos": [
     15533.92,
-    4.097,
+    4.24,
     15254.92
    ],
    "ypr": [
@@ -1009,7 +1009,7 @@
    "name": "Land_Aotearoa_Sign_Matamata",
    "pos": [
     19148.51,
-    14.831,
+    14.63,
     18159.91
    ],
    "ypr": [
@@ -1024,7 +1024,7 @@
    "name": "Land_Aotearoa_Sign_Eltham",
    "pos": [
     16438.23,
-    53.743,
+    53.53,
     15431.27
    ],
    "ypr": [
@@ -1039,7 +1039,7 @@
    "name": "Land_Aotearoa_Sign_Taumarunui",
    "pos": [
     18017.78,
-    75.953,
+    76.64,
     16335.53
    ],
    "ypr": [
@@ -1069,7 +1069,7 @@
    "name": "Land_Aotearoa_Sign_Taupo",
    "pos": [
     19944.5,
-    106.752,
+    106.05,
     16826.9
    ],
    "ypr": [
@@ -1084,7 +1084,7 @@
    "name": "Land_Aotearoa_Sign_Napier",
    "pos": [
     21109.28,
-    10.025,
+    9.51,
     15368.29
    ],
    "ypr": [
@@ -1099,7 +1099,7 @@
    "name": "Land_Aotearoa_Sign_Rotorua",
    "pos": [
     20310.81,
-    83.847,
+    82.65,
     17928.92
    ],
    "ypr": [
@@ -1114,7 +1114,7 @@
    "name": "Land_Aotearoa_Sign_Picton",
    "pos": [
     15705.72,
-    7.052,
+    8.28,
     11805.99
    ],
    "ypr": [
@@ -1129,7 +1129,7 @@
    "name": "Land_Aotearoa_Sign_Nelson",
    "pos": [
     14502.15,
-    7.5,
+    7.2,
     12116.55
    ],
    "ypr": [
@@ -1144,7 +1144,7 @@
    "name": "Land_Aotearoa_Sign_Picton",
    "pos": [
     15553.7,
-    16.409,
+    15.84,
     12050.6
    ],
    "ypr": [
@@ -1159,7 +1159,7 @@
    "name": "Land_Aotearoa_Sign_Nelson",
    "pos": [
     14025.38,
-    1.411,
+    1.18,
     11997.06
    ],
    "ypr": [
@@ -1174,7 +1174,7 @@
    "name": "Land_Aotearoa_Sign_Westport",
    "pos": [
     11124.36,
-    3.965,
+    3.42,
     11101.17
    ],
    "ypr": [
@@ -1189,7 +1189,7 @@
    "name": "Land_Aotearoa_Sign_Greymouth",
    "pos": [
     10306.14,
-    4.024,
+    3.27,
     9994.76
    ],
    "ypr": [
@@ -1234,7 +1234,7 @@
    "name": "Land_Aotearoa_Sign_Hokitika",
    "pos": [
     9863.1,
-    3.173,
+    2.91,
     9396.3
    ],
    "ypr": [
@@ -1249,7 +1249,7 @@
    "name": "Land_Aotearoa_Sign_Hokitika",
    "pos": [
     9637.27,
-    3.582,
+    3.7,
     9192.39
    ],
    "ypr": [
@@ -1264,7 +1264,7 @@
    "name": "Land_Aotearoa_Sign_FranzJosef",
    "pos": [
     8260.07,
-    92.133,
+    91.19,
     8221.12
    ],
    "ypr": [
@@ -1294,7 +1294,7 @@
    "name": "Land_Aotearoa_Sign_Wanaka",
    "pos": [
     5992.88,
-    133.597,
+    133.31,
     5769.6
    ],
    "ypr": [
@@ -1324,7 +1324,7 @@
    "name": "Land_Aotearoa_Sign_Wanaka",
    "pos": [
     6007.0,
-    156.085,
+    152.47,
     5549.42
    ],
    "ypr": [
@@ -1339,7 +1339,7 @@
    "name": "Land_Aotearoa_Sign_Queenstown",
    "pos": [
     5117.11,
-    209.927,
+    209.38,
     4816.91
    ],
    "ypr": [
@@ -1354,7 +1354,7 @@
    "name": "Land_Aotearoa_Sign_Invercargill",
    "pos": [
     4425.78,
-    2.737,
+    1.72,
     2723.59
    ],
    "ypr": [
@@ -1369,7 +1369,7 @@
    "name": "Land_Aotearoa_Sign_Greymouth",
    "pos": [
     10389.98,
-    24.172,
+    23.86,
     9702.59
    ],
    "ypr": [
@@ -1399,7 +1399,7 @@
    "name": "Land_Aotearoa_Sign_Timaru",
    "pos": [
     10121.69,
-    10.792,
+    10.25,
     6400.92
    ],
    "ypr": [
@@ -1414,7 +1414,7 @@
    "name": "Land_Aotearoa_Sign_Twizel",
    "pos": [
     8149.26,
-    133.293,
+    133.73,
     6563.65
    ],
    "ypr": [
@@ -1429,7 +1429,7 @@
    "name": "Land_Aotearoa_Sign_Wanaka",
    "pos": [
     6225.56,
-    127.121,
+    127.26,
     5766.86
    ],
    "ypr": [
@@ -1444,7 +1444,7 @@
    "name": "Land_Aotearoa_Sign_Twizel",
    "pos": [
     7880.87,
-    150.681,
+    150.57,
     6400.59
    ],
    "ypr": [
@@ -1459,7 +1459,7 @@
    "name": "Land_Aotearoa_Sign_Gore",
    "pos": [
     5892.27,
-    32.393,
+    32.95,
     3130.91
    ],
    "ypr": [
@@ -1489,7 +1489,7 @@
    "name": "Land_Aotearoa_Sign_Hamilton",
    "pos": [
     17855.46,
-    8.325,
+    8.16,
     18362.13
    ],
    "ypr": [
@@ -1504,7 +1504,7 @@
    "name": "Land_Aotearoa_Sign_PalmerstonNorth",
    "pos": [
     18990.29,
-    36.952,
+    35.2,
     13485.25
    ],
    "ypr": [
@@ -1519,7 +1519,7 @@
    "name": "Land_Aotearoa_Sign_Whangarei",
    "pos": [
     16056.39,
-    20.869,
+    21.01,
     22203.41
    ],
    "ypr": [
@@ -1534,7 +1534,7 @@
    "name": "Land_Aotearoa_Sign_Gisborne",
    "pos": [
     23412.34,
-    5.8,
+    5.55,
     16935.03
    ],
    "ypr": [
@@ -1549,7 +1549,7 @@
    "name": "Land_Aotearoa_Sign_Oamaru",
    "pos": [
     9634.05,
-    11.495,
+    11.97,
     5136.85
    ],
    "ypr": [
@@ -1564,7 +1564,7 @@
    "name": "Land_Aotearoa_Sign_BurnhamMilitaryCamp",
    "pos": [
     12312.85,
-    24.852,
+    25.92,
     7854.16
    ],
    "ypr": [
@@ -1579,7 +1579,7 @@
    "name": "Land_Aotearoa_Sign_Kaitaia",
    "pos": [
     14167.26,
-    1.902,
+    2.1,
     23492.69
    ],
    "ypr": [
@@ -1609,7 +1609,7 @@
    "name": "Land_Aotearoa_Sign_Whakatane",
    "pos": [
     21443.79,
-    15.849,
+    14.9,
     17915.48
    ],
    "ypr": [
@@ -1624,7 +1624,7 @@
    "name": "Land_Aotearoa_Sign_Cambridge",
    "pos": [
     18868.65,
-    25.626,
+    25.74,
     18172.92
    ],
    "ypr": [
@@ -1639,7 +1639,7 @@
    "name": "Land_Aotearoa_Sign_Matamata",
    "pos": [
     19024.94,
-    11.896,
+    11.09,
     18214.71
    ],
    "ypr": [
@@ -1654,7 +1654,7 @@
    "name": "Land_Aotearoa_Sign_Invercargill",
    "pos": [
     4566.4,
-    2.939,
+    3.2,
     2260.54
    ],
    "ypr": [
@@ -1669,7 +1669,7 @@
    "name": "Land_Aotearoa_Sign_BurnhamMilitaryCamp",
    "pos": [
     12297.6,
-    5.405,
+    5.69,
     7501.75
    ],
    "ypr": [
@@ -1684,7 +1684,7 @@
    "name": "Land_Aotearoa_Sign_Whangarei",
    "pos": [
     16572.18,
-    3.313,
+    3.43,
     22216.4
    ],
    "ypr": [
@@ -1699,7 +1699,7 @@
    "name": "Land_Aotearoa_Sign_TeAnau",
    "pos": [
     3396.1,
-    68.292,
+    68.13,
     4496.9
    ],
    "ypr": [
@@ -1714,7 +1714,7 @@
    "name": "Land_Aotearoa_Sign_Taupo",
    "pos": [
     19732.44,
-    113.046,
+    112.91,
     16552.71
    ],
    "ypr": [
@@ -1729,7 +1729,7 @@
    "name": "Land_Aotearoa_Sign_Queenstown",
    "pos": [
     5371.56,
-    193.139,
+    193.35,
     4898.53
    ],
    "ypr": [
@@ -1774,7 +1774,7 @@
    "name": "Land_Aotearoa_Sign_Gisborne",
    "pos": [
     23371.4,
-    2.132,
+    2.24,
     16771.1
    ],
    "ypr": [
@@ -1819,7 +1819,7 @@
    "name": "Land_Aotearoa_Sign_Taupo",
    "pos": [
     19617.42,
-    125.972,
+    126.51,
     16928.55
    ],
    "ypr": [
@@ -1849,7 +1849,7 @@
    "name": "Land_Aotearoa_Sign_TeAnau",
    "pos": [
     3256.2,
-    115.239,
+    117.04,
     4497.52
    ],
    "ypr": [
@@ -1864,7 +1864,7 @@
    "name": "Land_Aotearoa_Sign_Queenstown",
    "pos": [
     4929.14,
-    218.291,
+    218.08,
     5110.06
    ],
    "ypr": [
@@ -1879,7 +1879,7 @@
    "name": "Land_Aotearoa_Sign_HanmerSprings",
    "pos": [
     13296.09,
-    213.869,
+    215.28,
     9817.99
    ],
    "ypr": [
@@ -1894,7 +1894,7 @@
    "name": "Land_Aotearoa_Sign_FranzJosef",
    "pos": [
     8055.77,
-    79.427,
+    78.95,
     8195.53
    ],
    "ypr": [
@@ -1909,7 +1909,7 @@
    "name": "Land_Aotearoa_Sign_Paihia",
    "pos": [
     15698.69,
-    4.681,
+    4.86,
     23032.77
    ],
    "ypr": [
@@ -1924,7 +1924,7 @@
    "name": "Land_Aotearoa_Sign_LintonArmyCamp",
    "pos": [
     18808.35,
-    94.985,
+    94.07,
     13183.29
    ],
    "ypr": [
@@ -1939,7 +1939,7 @@
    "name": "Land_Aotearoa_Sign_Rakaia",
    "pos": [
     11810.52,
-    40.79,
+    41.36,
     7691.21
    ],
    "ypr": [
@@ -1954,7 +1954,7 @@
    "name": "Land_Aotearoa_Sign_Oamaru",
    "pos": [
     9525.17,
-    9.083,
+    9.31,
     5026.71
    ],
    "ypr": [
@@ -1969,7 +1969,7 @@
    "name": "Land_Aotearoa_Sign_Paihia",
    "pos": [
     15797.66,
-    4.338,
+    4.49,
     22887.81
    ],
    "ypr": [
@@ -1984,7 +1984,7 @@
    "name": "Land_Aotearoa_Sign_Rakaia",
    "pos": [
     11994.77,
-    21.062,
+    21.6,
     7491.17
    ],
    "ypr": [
@@ -1999,7 +1999,7 @@
    "name": "Land_Aotearoa_Sign_Kaitaia",
    "pos": [
     14197.6,
-    16.947,
+    15.64,
     23192.64
    ],
    "ypr": [
@@ -2029,7 +2029,7 @@
    "name": "Land_Aotearoa_Sign_RnzafBaseOhakea",
    "pos": [
     18596.72,
-    8.454,
+    8.56,
     13961.07
    ],
    "ypr": [

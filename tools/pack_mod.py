@@ -74,6 +74,9 @@ BRANDING = [("logo_512.png", "logo_512_ca.paa"), ("icon_128.png", "icon_128_ca.p
 MAPITEM = MAP_DIR / "mapitem"
 MAPITEM_PREFIX = "aotearoa_map"
 MAPITEM_MOD = "@AotearoaMap"
+# The full-detail NZ buildings and the walkable Sky Tower have their own projects and packs. The world places
+# their models, so their PBOs ship inside @Aotearoa. Override the folders with AOTEAROA_NZ_PACKS (; separated).
+NZ_PACKS = [Path(d) for d in os.environ.get("AOTEAROA_NZ_PACKS", r"E:\aotearoa_models;E:\aotearoa_skytower").split(";")]
 WIP_FOOD = MAP_DIR / "wip" / "food"
 WIP_PREFIX = "aotearoa_food_wip"
 WIP_MOD = "@AotearoaFoodWIP"
@@ -101,7 +104,11 @@ def loot_density() -> tuple[float, int, int]:
     """This map's loot points over Chernarus's, from mapgrouppos.xml and the vanilla per-building counts."""
     data = json.loads((MAP_DIR / "tools" / "loot_points.json").read_text(encoding="utf-8"))
     names = re.findall(r'<group name="([^"]+)"', (MAP_DIR / "mission" / MISSION / "mapgrouppos.xml").read_text(encoding="utf-8"))
-    points = sum(data["points"].get(n, 0) for n in names)
+    counts = dict(data["points"])
+    for src in (f for pack in NZ_PACKS for f in (pack / "server").glob("mapgroupproto_*.xml")):
+        for name, body in re.findall(r'<group name="(\w+)"(.*?)</group>', src.read_text(encoding="utf-8"), flags=re.S):
+            counts[name] = body.count("<point ")
+    points = sum(counts.get(n, 0) for n in names)
     return points / data["chernarus_points"], points, data["chernarus_points"]
 
 
@@ -521,6 +528,7 @@ def build_mission(dest: Path, vanilla: Path | None, spawners: bool, mods: set[st
     gameplay.write_text(json.dumps(merge_dicts(data, extra), indent=4) + "\n", encoding="utf-8")
 
     warnings += merge_mapgroupproto(gen, dest)
+    warnings += merge_nz_proto(dest / "mapgroupproto.xml")
     core = dest / "cfgeconomycore.xml"
     block = re.sub(r"<!--.*?-->\s*", "", (gen / "cfgeconomycore.aotearoa.xml").read_text(encoding="utf-8"), flags=re.S)
     blocks = [("aotearoa_ce", block)]
@@ -542,6 +550,56 @@ def build_mission(dest: Path, vanilla: Path | None, spawners: bool, mods: set[st
         warnings.append("No cfgeconomycore.xml in the mission; the New Zealand loot changes won't load until you "
                         "add the aotearoa_ce block from mission/dayzOffline.aotearoa/cfgeconomycore.aotearoa.xml.")
     return warnings
+
+
+def setpieces_in_world() -> bool:
+    """True when the world already holds the set pieces, so the spawner file would double every one."""
+    from wrp import World, stem
+
+    path = MAP_DIR / "source" / "objects" / SETPIECES
+    if not path.exists():
+        return False
+    placed = {(stem(o).replace("wreck_", ""), round(o["m"][9]), round(o["m"][11])) for o in World(MAP_DIR / "world" / "aotearoa.wrp").objs}
+    pieces = json.loads(path.read_text(encoding="utf-8"))["Objects"]
+    found = 0
+    for piece in pieces:
+        name = re.sub("^(land_|staticobj_)", "", piece["name"].lower()).replace("wreck_", "")
+        x, z = piece["pos"][0], piece["pos"][2]
+        found += any((name, round(x) + i, round(z) + j) in placed for i in (-1, 0, 1) for j in (-1, 0, 1))
+    return found > len(pieces) / 2
+
+
+def copy_nz_packs(out_addons: Path) -> list[Path]:
+    """Copy the NZ building PBOs beside aotearoa.pbo and check they hold every model the world places."""
+    from wrp import World
+
+    need = {o["path"].split("\\")[0] for o in World(MAP_DIR / "world" / "aotearoa.wrp").objs if o["path"].startswith("KeybroNZ")}
+    done = []
+    for pack in NZ_PACKS:
+        for pbo in pack.glob("build/@*/addons/*.pbo"):
+            shutil.copy2(pbo, out_addons / pbo.name)
+            done.append(out_addons / pbo.name)
+    missing = need - {p.stem for p in done}
+    if missing:
+        sys.exit(f"The world places models from {', '.join(sorted(missing))} but no such PBO was found under NZ_PACKS.")
+    print("  NZ building packs: " + ", ".join(p.name for p in done))
+    return done
+
+
+def merge_nz_proto(target: Path) -> list[str]:
+    """Loot groups for the NZ building packs."""
+    if not target.exists():
+        return []
+    text = target.read_text(encoding="utf-8")
+    added = 0
+    for pack in NZ_PACKS:
+        for src in sorted((pack / "server").glob("mapgroupproto_*.xml")):
+            for g, name in re.findall(r'( *<group name="(\w+)".*?</group>)', src.read_text(encoding="utf-8"), flags=re.S):
+                if f'name="{name}"' not in text:
+                    text = text.replace("</prototype>", g + "\n</prototype>", 1)
+                    added += 1
+    target.write_text(text, encoding="utf-8")
+    return [] if added else ["No loot groups found for the NZ building packs."]
 
 
 def merge_mapgroupproto(gen: Path, dest: Path) -> list[str]:
@@ -784,6 +842,7 @@ def main() -> None:
         pbo = stage_and_pack(tools, mod_dir / "addons")
         if not DRY:
             shutil.copy2(MAP_DIR / "mod" / "mod.cpp", mod_dir / "mod.cpp")
+        nz_pbos = [] if DRY else copy_nz_packs(mod_dir / "addons")
         map_pbo = None
         if map_dir:
             if not DRY:
@@ -797,7 +856,8 @@ def main() -> None:
             wip_pbo = pack_wip_food(tools, wip_dir)
         print("[3/4] Signing")
         if args.key:
-            sign(tools, args.key, pbo, mod_dir)
+            for p in [pbo, *nz_pbos]:
+                sign(tools, args.key, p, mod_dir)
             if map_pbo:
                 sign(tools, args.key, map_pbo, map_dir)
             if wip_pbo:
@@ -820,8 +880,11 @@ def main() -> None:
     if mods:
         mods.add("traders")
         print("  mod support: " + ", ".join(sorted(mods)))
+    in_world = args.setpieces_in_wrp or setpieces_in_world()
+    if in_world:
+        print("  set pieces are built into the world, so their spawner file is left out")
     warnings = build_server(out, mod_dir, vanilla, args.spawners, factors, mods, map_dir,
-                            setpieces=not args.setpieces_in_wrp)
+                            setpieces=not in_world)
 
     if args.zip and not DRY:
         for name, src in (("Aotearoa_mod", mod_dir), ("AotearoaMap_mod", out / MAPITEM_MOD),

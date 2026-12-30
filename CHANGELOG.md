@@ -2,6 +2,22 @@
 
 Versions follow `MAJOR.MINOR.PATCH`. `VERSION` holds the current one, and `mod/mod.cpp` must match it (the map checks enforce this). To release, note changes under `## Unreleased` and run `python tools/release.py --push`; GitHub builds the release. Old releases are never replaced (see "Releases" in the README).
 
+## Unreleased
+
+### Added
+
+- The finished NZ buildings are on the map: 56 baches, 16 DOC huts, 72 woolsheds and 20 dairies replace the old models in place, and 40 each of the 1870s house, California bungalow and English bungalow replace one-storey vanilla houses. The full-size walkable Sky Tower replaces the old model in Auckland, on its own level pad (`tools/place_nz_models.py`)
+- `tools/wrp.py` reads and writes the world file, and `docs/DOWNLOADED_MODELS.md` lists the licence of every downloaded model
+
+### Fixed
+
+- All 50 set pieces (the wrecked Interislander, base guard towers, tents and bunkers) spawned a second time on top of the ones built into the world. The pack now leaves their spawner file out when the world already has them
+- The landmark, bach, hut, woolshed and dairy models had no collision in game, so players and bullets went straight through. The faces were wound inside out and the walkable floors upside down. The town and road signs had the name on the back
+- The hobbit hole can be entered, and the Beehive has steps, a ceiling and stairs between its floors
+- Loot spots at the hobbit holes, ferries, Chateau, Beehive and 20 Wellington containers were turned the wrong way, and two spots belonged to a plane wreck that isn't there
+- 3,009 vanilla buildings stand at the height the official maps use, measured in game (`tools/seat_buildings.py`). About 940 houses were 2 to 5 m in the ground, guard towers nearly 10 m, and the wrecked ship hung in the air in five pieces. The 13 loot points an earlier pass had lifted in the 2B03 house, police station and hospital are back at their vanilla heights, because the buildings were too low, not the points
+- Trees, bushes, street lamps and signs sit on the ground. 369,281 plants had been seated half a cell off the true ground, 44,222 of them by over 2 m; 2,254 plants standing in the sea are gone (`tools/seat_plants.py`, `tools/seat_signs.py`)
+
 ## 0.6.11 - 2026-11-26
 
 ### Added

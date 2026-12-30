@@ -51,34 +51,33 @@ for name in ("aotearoa_timber", "aotearoa_concrete", "aotearoa_window", "aotearo
 
 def hobbit_hole() -> mm.Mesh:
     m = mm.Mesh("hobbit_hole")
-    # Grassy mound, origin at the centre of the footprint.
-    m.box(-4.0, 4.0, 0.0, 1.2, -4.0, 4.0, "aotearoa_grass", "mound", solid=False)
-    m.box(-3.4, 3.4, 1.2, 2.6, -3.4, 3.4, "aotearoa_grass", "mound", solid=False)
-    m.box(-2.4, 2.4, 2.6, 3.6, -2.4, 2.4, "aotearoa_grass", "mound", solid=False)
-    m.box(-1.2, 1.2, 3.6, 4.1, -1.2, 1.2, "aotearoa_grass", "mound", solid=False)
-    # Collision stays on the buried shell so the front room remains open.
-    m.box(-4.0, 4.0, 0.0, 1.2, -4.0, -1.7, "aotearoa_grass", "mound")
-    m.box(-4.0, -2.3, 0.0, 2.3, -1.7, 3.6, "aotearoa_grass", "mound")
-    m.box(2.3, 4.0, 0.0, 2.3, -1.7, 3.6, "aotearoa_grass", "mound")
-    # Cut a front room into the mound: floor, side walls, back wall, ceiling.
+    # Grassy mound, origin at the centre of the footprint. The front is cut away for the room,
+    # and every piece carries collision so nobody walks through the grass.
+    for x0, x1, z0, z1 in ((-4.0, 4.0, -4.0, -1.6), (-4.0, -2.2, -1.6, 3.6), (2.2, 4.0, -1.6, 3.6)):
+        m.box(x0, x1, 0.0, 1.2, z0, z1, "aotearoa_grass", "mound")
+    for x0, x1, z0, z1 in ((-3.4, 3.4, -3.4, -1.6), (-3.4, -2.2, -1.6, 3.4), (2.2, 3.4, -1.6, 3.4)):
+        m.box(x0, x1, 1.2, 2.3, z0, z1, "aotearoa_grass", "mound")
+    m.box(-3.4, 3.4, 2.3, 2.6, -3.4, 3.7, "aotearoa_grass", "mound")
+    m.box(-2.4, 2.4, 2.6, 3.6, -2.4, 2.4, "aotearoa_grass", "mound")
+    m.box(-1.2, 1.2, 3.6, 4.1, -1.2, 1.2, "aotearoa_grass", "mound")
+    # Front room: floor, lining, ceiling, and a front wall with an open doorway.
     m.box(-2.2, 2.2, 0.0, 0.12, -1.6, 3.6, "aotearoa_timber", "floor", walk=True)
-    m.box(-2.2, -1.9, 0.12, 2.3, -1.6, 3.6, "aotearoa_timber", "walls")
-    m.box(1.9, 2.2, 0.12, 2.3, -1.6, 3.6, "aotearoa_timber", "walls")
-    m.box(-2.2, 2.2, 0.12, 2.3, -1.6, -1.3, "aotearoa_timber", "walls")
-    m.box(-2.2, 2.2, 2.15, 2.3, -1.6, 3.6, "aotearoa_timber", "ceiling", solid=False)
-    # Round door and two round windows on the front face.
-    m.stretched([(-0.7, 0.12, 3.62), (0.7, 0.12, 3.62), (0.7, 2.05, 3.62), (-0.7, 2.05, 3.62)],
-                "aotearoa_door_green", "door")
-    m.stretched([(-2.05, 1.15, 3.45), (-1.25, 1.15, 3.45), (-1.25, 1.95, 3.45), (-2.05, 1.95, 3.45)],
-                "aotearoa_window", "glass")
-    m.stretched([(1.25, 1.15, 3.45), (2.05, 1.15, 3.45), (2.05, 1.95, 3.45), (1.25, 1.95, 3.45)],
-                "aotearoa_window", "glass")
+    m.box(-2.2, -2.1, 0.12, 2.2, -1.6, 3.4, "aotearoa_timber", "walls")
+    m.box(2.1, 2.2, 0.12, 2.2, -1.6, 3.4, "aotearoa_timber", "walls")
+    m.box(-2.2, 2.2, 0.12, 2.2, -1.6, -1.5, "aotearoa_timber", "walls")
+    m.box(-2.2, 2.2, 2.2, 2.3, -1.6, 3.6, "aotearoa_timber", "ceiling")
+    m.wall_x(-2.2, 2.2, 3.5, 0.2, 0.12, 2.2, "aotearoa_timber", "walls", openings=[(-0.7, 0.7, 0.12, 2.05)])
+    # The door stands open on its left side, with a window each side of the doorway.
+    m.box(-0.78, -0.7, 0.12, 2.05, 3.6, 4.9, "aotearoa_door_green", "door")
+    for x0, x1 in ((-1.95, -1.15), (1.15, 1.95)):
+        for z in (3.61, 3.39):
+            mm.window(m, x0, x1, 1.15, 1.95, z)
     # Chimney and a short picket fence.
     m.box(-0.25, 0.25, 4.1, 5.0, -0.25, 0.25, "aotearoa_brick", "chimney")
-    for x in np.linspace(-3.6, 3.6, 10):
+    for x in (-3.6, -2.8, -2.0, -1.2, 1.12, 1.92, 2.72, 3.52):
         m.box(float(x), float(x) + 0.08, 0.0, 0.9, 4.3, 4.38, "aotearoa_trim_white", "fence", solid=False)
-    m.box(-3.6, 3.6, 0.7, 0.82, 4.28, 4.4, "aotearoa_trim_white", "fence", solid=False)
-    m.box(-0.5, 0.5, 0.0, 0.9, 4.2, 4.45, "aotearoa_trim_white", "gate", solid=False)
+    m.box(-3.6, -1.12, 0.7, 0.82, 4.28, 4.4, "aotearoa_trim_white", "fence", solid=False)
+    m.box(1.12, 3.6, 0.7, 0.82, 4.28, 4.4, "aotearoa_trim_white", "fence", solid=False)
     return m
 
 
@@ -153,8 +152,9 @@ def sky_tower() -> mm.Mesh:
 
 
 def _ring(m: mm.Mesh, radius: float, y0: float, y1: float, mat: str, group: str, sides: int = 20,
-          skip_door: bool = False) -> None:
-    """A round tier. The front opening is left out of the two lowest tiers."""
+          skip_door: bool = False, wall: float = 0.0) -> None:
+    """A round tier. skip_door leaves a doorway at the front. wall gives a hollow tier an inside face and
+    collision that thick."""
     for i in range(sides):
         a0 = 2.0 * math.pi * i / sides
         a1 = 2.0 * math.pi * (i + 1) / sides
@@ -164,9 +164,15 @@ def _ring(m: mm.Mesh, radius: float, y0: float, y1: float, mat: str, group: str,
             continue
         x0, z0 = radius * math.cos(a0), radius * math.sin(a0)
         x1, z1 = radius * math.cos(a1), radius * math.sin(a1)
-        m.quad([(x0, y0, z0), (x1, y0, z1), (x1, y1, z1), (x0, y1, z0)], mat, group)
-        m.quad([(x0, y1, z0), (x1, y1, z1), (x1 * 0.86, y1, z1 * 0.86), (x0 * 0.86, y1, z0 * 0.86)],
+        # Angles run from +x towards +z, so the outside face starts from the second corner.
+        m.quad([(x1, y0, z1), (x0, y0, z0), (x0, y1, z0), (x1, y1, z1)], mat, group)
+        m.quad([(x1, y1, z1), (x0, y1, z0), (x0 * 0.86, y1, z0 * 0.86), (x1 * 0.86, y1, z1 * 0.86)],
                "aotearoa_concrete", group)
+        if wall:
+            k = 1.0 - wall / radius
+            a, b, c, d = (x0, z0), (x1, z1), (x1 * k, z1 * k), (x0 * k, z0 * k)
+            m.quad([(d[0], y0, d[1]), (c[0], y0, c[1]), (c[0], y1, c[1]), (d[0], y1, d[1])], mat, group)
+            m.components.append([(p[0], y, p[1]) for y in (y0, y1) for p in (a, b, c, d)])
 
 
 def beehive() -> mm.Mesh:
@@ -177,25 +183,23 @@ def beehive() -> mm.Mesh:
         y0 = 1.2 + i * 2.3
         y1 = y0 + 2.3
         hollow = i < 2
-        _ring(m, rad, y0, y1, "aotearoa_beehive", "tiers", skip_door=hollow)
+        _ring(m, rad, y0, y1, "aotearoa_beehive", "tiers", skip_door=i == 0, wall=0.3 if hollow else 0.0)
         # Window band around each occupied tier.
-        _ring(m, rad + 0.04, y0 + 0.7, y0 + 1.7, "aotearoa_window", "glass", sides=20, skip_door=hollow)
+        _ring(m, rad + 0.04, y0 + 0.7, y0 + 1.7, "aotearoa_window", "glass", sides=20, skip_door=i == 0)
         if not hollow:
             m.box(-rad * 0.7, rad * 0.7, y0, y1, -rad * 0.7, rad * 0.7, "aotearoa_beehive", "tiers")
-        else:
-            # Collision stays outside the rooms, without drawing the old square shell.
-            m.components.append([(-rad, y0, rad), (-rad + 0.45, y0, rad), (-rad + 0.45, y0, -rad), (-rad, y0, -rad),
-                                 (-rad, y1, rad), (-rad + 0.45, y1, rad), (-rad + 0.45, y1, -rad), (-rad, y1, -rad)])
-            m.components.append([(rad - 0.45, y0, rad), (rad, y0, rad), (rad, y0, -rad), (rad - 0.45, y0, -rad),
-                                 (rad - 0.45, y1, rad), (rad, y1, rad), (rad, y1, -rad), (rad - 0.45, y1, -rad)])
-            m.components.append([(-rad, y0, -rad + 0.45), (rad, y0, -rad + 0.45), (rad, y0, -rad), (-rad, y0, -rad),
-                                 (-rad, y1, -rad + 0.45), (rad, y1, -rad + 0.45), (rad, y1, -rad), (-rad, y1, -rad)])
+    # Ceiling over the rooms, seen from below.
+    m.box(-7.0, 7.0, 5.7, 5.8, -7.0, 7.0, "aotearoa_concrete", "ceiling")
+    # Steps from the street up to the plinth.
+    for i in range(5):
+        m.box(-3.0, 3.0, 0.0, 1.0 - i * 0.2, 12.0 + i * 0.35, 12.35 + i * 0.35, "aotearoa_concrete", "steps", walk=True)
     m.box(-6.0, 6.0, 1.2, 1.35, -6.0, 6.0, "aotearoa_timber", "floor", walk=True)
-    m.box(-5.0, 5.0, 3.5, 3.65, -5.0, 5.0, "aotearoa_timber", "floor", walk=True)
-    m.box(-1.3, 1.3, 1.2, 3.5, 10.4, 11.15, "aotearoa_window", "door", solid=False)
-    for i in range(6):
-        y = 1.35 + i * 0.36
-        m.box(3.6, 4.8, y, y + 0.1, -0.8 + i * 0.32, -0.15 + i * 0.32, "aotearoa_timber", "stairs", walk=True)
+    # Upper floor with a stairwell over the stairs.
+    for x0, x1, z0, z1 in ((-5.0, 3.4, -5.0, 5.0), (3.4, 5.0, -5.0, -1.9), (3.4, 5.0, 1.3, 5.0)):
+        m.box(x0, x1, 3.5, 3.65, z0, z1, "aotearoa_timber", "floor", walk=True)
+    for i in range(9):
+        y = 1.35 + (i + 1) * 0.23
+        m.box(3.6, 4.8, y - 0.1, y, -1.4 + i * 0.3, -1.1 + i * 0.3, "aotearoa_timber", "stairs", walk=True)
     m.box(-0.25, 0.25, 24.2, 27.4, -0.25, 0.25, "aotearoa_iron_grey", "mast")
     return m
 

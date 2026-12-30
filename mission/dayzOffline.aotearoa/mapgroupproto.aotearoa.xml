@@ -150,7 +150,7 @@
             <tag name="floor" />
             <point pos="-2.000 1.400 1.000" range="0.500" height="1.000" flags="32" />
             <point pos="2.000 1.400 -1.000" range="0.500" height="1.000" flags="32" />
-            <point pos="0.000 4.200 0.000" range="0.500" height="1.000" flags="32" />
+            <point pos="0.000 3.650 0.000" range="0.500" height="1.000" flags="32" />
         </container>
     </group>
     <group name="Land_chateau" lootmax="10">
