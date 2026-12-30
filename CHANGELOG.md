@@ -6,7 +6,7 @@ Versions follow `MAJOR.MINOR.PATCH`. `VERSION` holds the current one, and `mod/m
 
 ### Added
 
-- The finished NZ buildings are on the map: 56 baches, 16 DOC huts, 72 woolsheds and 20 dairies replace the old models in place, and 40 each of the 1870s house, California bungalow and English bungalow replace one-storey vanilla houses. The full-size walkable Sky Tower replaces the old model in Auckland, on its own level pad (`tools/place_nz_models.py`)
+- The finished NZ buildings are on the map: 56 baches, 16 DOC huts, 72 woolsheds, 20 dairies, 9 hobbit holes and the Beehive replace the old models in place, and 40 each of the 1870s house, California bungalow and English bungalow replace one-storey vanilla houses. The full-size walkable Sky Tower replaces the old model in Auckland, on its own level pad (`tools/place_nz_models.py`)
 - `tools/wrp.py` reads and writes the world file, and `docs/DOWNLOADED_MODELS.md` lists the licence of every downloaded model
 
 ### Fixed

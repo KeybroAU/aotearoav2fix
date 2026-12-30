@@ -26,7 +26,8 @@ MAP_DIR = Path(__file__).resolve().parents[1]
 WRP = MAP_DIR / "world" / "aotearoa.wrp"
 POS = MAP_DIR / "mission" / "dayzOffline.aotearoa" / "mapgrouppos.xml"
 SHIFT = 0.0  # metres from the south-west corner to the first height sample, measured in game (SurfaceY)
-SWAP = {"bach": "nz_bach", "doc_hut": "nz_doc_hut", "woolshed": "nz_woolshed", "dairy": "nz_dairy"}
+SWAP = {"bach": "nz_bach", "doc_hut": "nz_doc_hut", "woolshed": "nz_woolshed", "dairy": "nz_dairy",
+        "beehive": "nz_beehive", "hobbit_hole": "nz_hobbit_hole"}
 HOUSES = ("nz_house_1870s", "nz_house_california", "nz_house_english")
 HOUSE_HALF = (5.2, 6.0)
 PER_HOUSE = 40
@@ -204,7 +205,7 @@ def main() -> None:
     def redo(m: re.Match) -> str:
         name, x, y, z = m[2], float(m[3]), float(m[4]), float(m[5])
         key = next((k for k in groups if abs(k[0] - x) < 0.6 and abs(k[1] - z) < 0.6), None)
-        if key and re.search(r"Land_(House_1W0|bach|doc_hut|woolshed|dairy|sky_tower)", name):
+        if key and re.search(r"Land_(House_1W0|bach|doc_hut|woolshed|dairy|beehive|hobbit_hole|sky_tower)", name):
             used.add(key)
             fixed["moved to the new models"] += 1
             return entry(*groups[key])
