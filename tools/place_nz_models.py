@@ -35,6 +35,8 @@ HOUSE_GAP_M = 45.0  # between two houses of the same kind
 TOWER = (("base", 0.0, 0), ("shaft", 43.4611, 0), ("shaft", 79.5537, 180), ("shaft", 115.6463, 0),
          ("pod", 151.7389, 0), ("deck", 180.613, 0), ("spire", 211.5, 0))
 TOWER_R = 23.0
+LANDMARKS = ("nz_chateau", "nz_ferry", "nz_cape_light", "nz_good_shepherd", "nz_stirling_point", "nz_cathedral",
+             "nz_parliament", "nz_harbour_span", "nz_harbour_end", "nz_harbour_mid")  # these hold loot
 AUCKLAND = (17178.1, 20146.9)
 
 
@@ -226,6 +228,11 @@ def main() -> None:
 
     text = line.sub(redo, text)
     extra = "".join(entry(*groups[k]) for k in groups if k not in used)
+    listed = [(m[2].lower(), float(m[3]), float(m[5])) for m in line.finditer(text + extra)]
+    for o in objs:  # landmarks from place_nz_landmarks.py
+        if stem(o) in LANDMARKS and not any(n == "land_" + stem(o) and math.hypot(x - o["m"][9], z - o["m"][11]) < 1
+                                            for n, x, z in listed):
+            extra += entry("Land_" + stem(o), o)
     text = text.replace("</map>", extra + "</map>")
     fixed["added"] = extra.count("<group")
     print(dict(fixed))
