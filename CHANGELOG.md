@@ -16,7 +16,7 @@ Versions follow `MAJOR.MINOR.PATCH`. `VERSION` holds the current one, and `mod/m
 - The hobbit hole can be entered, and the Beehive has steps, a ceiling and stairs between its floors
 - Loot spots at the hobbit holes, ferries, Chateau, Beehive and 20 Wellington containers were turned the wrong way, and two spots belonged to a plane wreck that isn't there
 - 3,009 vanilla buildings stand at the height the official maps use, measured in game (`tools/seat_buildings.py`). About 940 houses were 2 to 5 m in the ground, guard towers nearly 10 m, and the wrecked ship hung in the air in five pieces. The 13 loot points an earlier pass had lifted in the 2B03 house, police station and hospital are back at their vanilla heights, because the buildings were too low, not the points
-- Trees, bushes, street lamps and signs sit on the ground. 369,281 plants had been seated half a cell off the true ground, 44,222 of them by over 2 m; 2,254 plants standing in the sea are gone (`tools/seat_plants.py`, `tools/seat_signs.py`)
+- Trees, bushes, street lamps, fences, power poles and signs sit on the ground. 369,281 plants had been seated half a cell off the true ground, 44,222 of them by over 2 m; 2,254 plants standing in the sea are gone (`tools/seat_plants.py`, `tools/seat_signs.py`)
 
 ## 0.6.11 - 2026-11-26
 

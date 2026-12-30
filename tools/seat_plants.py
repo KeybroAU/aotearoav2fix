@@ -1,4 +1,4 @@
-"""Put trees, bushes and street lamps back on the ground, and take out plants that stand in the sea.
+"""Put trees, bushes, street lamps, fences, power poles and railings back on the ground, and take out plants that stand in the sea.
 
     python seat_plants.py            say what would change
     python seat_plants.py --write    change world/aotearoa.wrp
@@ -13,11 +13,13 @@ import sys
 from collections import defaultdict
 
 import numpy as np
+from scipy.spatial import cKDTree
 
 from place_nz_models import SHIFT, WRP
 from wrp import World, stem
 
-LAMPS = ("lamp_city1",)
+LAMPS = ("lamp_city1", "wall_fen1_5", "power_pole_wood1", "wall_railing_1")
+BRIDGE_M = 20.0  # railings this close to a bridge follow its deck, so they stay
 
 
 def main() -> None:
@@ -29,12 +31,15 @@ def main() -> None:
         bins = np.round(np.array(gaps), 2)
         values, counts = np.unique(bins, return_counts=True)
         lamp_base[name] = float(values[counts.argmax()])
-    print("lamp origin above the ground", lamp_base)
+    print("origin above the ground", lamp_base)
+    bridges = cKDTree([(o["m"][9], o["m"][11]) for o in w.objs if stem(o).startswith("bridge")])
     for o in w.objs:
         plant, name = "\\plants" in o["path"].lower(), stem(o)
         if not plant and name not in lamp_base:
             continue
         x, y, z = o["m"][9:12]
+        if name == "wall_railing_1" and bridges.query((x, z))[0] < BRIDGE_M:
+            continue
         ground = w.ground(x, z, SHIFT)
         if plant:  # sink a little more on steep ground so the downhill side of the trunk stays covered
             slope = math.hypot(w.ground(x + 1, z, SHIFT) - w.ground(x - 1, z, SHIFT),
