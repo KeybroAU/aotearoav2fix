@@ -7,6 +7,7 @@ Versions follow `MAJOR.MINOR.PATCH`. `VERSION` holds the current one, and `mod/m
 ### Added
 
 - The finished NZ buildings are on the map: 56 baches, 16 DOC huts, 72 woolsheds, 20 dairies, 9 hobbit holes and the Beehive replace the old models in place, and 40 each of the 1870s house, California bungalow and English bungalow replace one-storey vanilla houses. The full-size walkable Sky Tower replaces the old model in Auckland, on its own level pad (`tools/place_nz_models.py`)
+- The detailed Chateau Tongariro replaces the old one on level ground. New on the map: ChristChurch Cathedral, Parliament beside the Beehive, the Church of the Good Shepherd at Tekapo, the Cape Reinga light, the Stirling Point signpost, and the Auckland Harbour Bridge, which gives the Sky Tower's island its first road (`tools/place_nz_landmarks.py`)
 - `tools/wrp.py` reads and writes the world file, and `docs/DOWNLOADED_MODELS.md` lists the licence of every downloaded model
 
 ### Fixed

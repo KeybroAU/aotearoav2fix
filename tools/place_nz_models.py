@@ -241,13 +241,14 @@ def main() -> None:
         return
     POS.write_text(text, encoding="utf-8", newline="\n")
     w.save(WRP)
-    if not np.array_equal(before, w.h):
-        from PIL import Image
+    from PIL import Image  # the preview follows every tool that changed the ground, so compare it with the world
 
-        meta = json.loads((MAP_DIR / "source" / "heightmap.json").read_text(encoding="utf-8"))
-        lo, hi = float(meta["png_black_m"]), float(meta["png_white_m"])
-        png = np.rint(np.clip((w.h - lo) / (hi - lo), 0, 1) * 65535).astype(np.uint16)
-        Image.fromarray(np.flipud(png)).save(MAP_DIR / "source" / "heightmap_4096.png")
+    meta = json.loads((MAP_DIR / "source" / "heightmap.json").read_text(encoding="utf-8"))
+    lo, hi = float(meta["png_black_m"]), float(meta["png_white_m"])
+    png = np.flipud(np.rint(np.clip((w.h - lo) / (hi - lo), 0, 1) * 65535).astype(np.uint16))
+    path = MAP_DIR / "source" / "heightmap_4096.png"
+    if not path.exists() or not np.array_equal(np.array(Image.open(path)), png):
+        Image.fromarray(png).save(path)
     print("written")
 
 
