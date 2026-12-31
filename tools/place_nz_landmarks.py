@@ -21,7 +21,8 @@ from scipy.spatial import cKDTree
 from place_nz_models import WRP, flatten_disc, model
 from wrp import World, matrix, stem, yaw
 
-SWAP = {"chateau": "chateau", "ferry": "ferry"}  # same origin, front and footprint as the old model
+SWAP = {"chateau": "chateau"}  # same origin, front and footprint as the old model
+FERRY = ((1, -42.0), (2, -10.0), (3, 18.0), (4, 41.0))  # section, metres along the old ferry's own z axis
 # landmark: stand-in now there, where, half width, half length, heading (None keeps the stand-in's)
 REPLACE = {"cape_light": ("lighthouse", 13098, 24572, 4, 4, 0.0),
            "good_shepherd": ("church3", 8774, 6892, 5, 10, None),
@@ -42,7 +43,7 @@ def pad(w: World, x: float, z: float, radius: float, blend: float = 10.0) -> flo
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true")
-    ap.add_argument("--only", nargs="*", default=[*SWAP, *REPLACE, *OPEN, "harbour"])
+    ap.add_argument("--only", nargs="*", default=[*SWAP, *REPLACE, *OPEN, "harbour", "ferry"])
     args = ap.parse_args()
     w = World(WRP)
     have = {stem(o) for o in w.objs}
@@ -95,6 +96,13 @@ def main() -> None:
             level = pad(w, best[1], best[2], r)
             pads.append((best[1], best[2], hx, hz, heading))
             put(name, best[1], level, best[2], heading)
+        elif name == "ferry":
+            for o in [o for o in w.objs if stem(o) == "ferry"]:
+                x, y, z = o["m"][9:12]
+                a = math.radians(yaw(o))
+                drop.add(id(o))
+                for section, s in FERRY:
+                    put(f"ferry_{section}", x + s * math.sin(a), y, z + s * math.cos(a), yaw(o))
         elif name == "harbour" and "nz_harbour_span" not in have:
             (ax, az), (bx, bz) = BRIDGE
             length = math.dist(*BRIDGE)

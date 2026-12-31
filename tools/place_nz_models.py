@@ -35,8 +35,8 @@ HOUSE_GAP_M = 45.0  # between two houses of the same kind
 TOWER = (("base", 0.0, 0), ("shaft", 43.4611, 0), ("shaft", 79.5537, 180), ("shaft", 115.6463, 0),
          ("pod", 151.7389, 0), ("deck", 180.613, 0), ("spire", 211.5, 0))
 TOWER_R = 23.0
-LANDMARKS = ("nz_chateau", "nz_ferry", "nz_cape_light", "nz_good_shepherd", "nz_stirling_point", "nz_cathedral",
-             "nz_parliament", "nz_harbour_span", "nz_harbour_end", "nz_harbour_mid")  # these hold loot
+LANDMARKS = ("nz_chateau", "nz_ferry_1", "nz_ferry_2", "nz_ferry_3", "nz_ferry_4", "nz_cape_light",
+             "nz_good_shepherd", "nz_stirling_point", "nz_cathedral", "nz_parliament", "nz_harbour_span", "nz_harbour_end", "nz_harbour_mid")  # these hold loot
 AUCKLAND = (17178.1, 20146.9)
 
 
