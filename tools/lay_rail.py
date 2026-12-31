@@ -72,12 +72,15 @@ def main() -> None:
             if len(seg) > 8:
                 back = at == 0 and hi is not None       # nothing behind it: start from the bridge
                 order = seg[::-1] if back else seg
+                n = np.arange(0, len(order) - 1 + 1e-9, 0.05)   # fine steps, so pieces meet end to end
+                q = np.c_[tuple(np.interp(n, np.arange(len(order)), p[order, k]) for k in (0, 1))]
+                qy = np.interp(n, np.arange(len(order)), y[order])
                 i = 0
-                while i < len(order) - 4:
-                    j = i + 1
-                    while j < len(order) - 1 and math.dist(p[order[j]], p[order[i]]) < LONG - 0.02:
-                        j += 1
-                    a, b, ya, yb = p[order[i]], p[order[j]], y[order[i]], y[order[j]]
+                while i < len(q) - 80:
+                    far = np.hypot(*(q[i:i + 700] - q[i]).T)
+                    hit = np.flatnonzero(far >= LONG - 0.06)
+                    j = i + int(hit[0]) if len(hit) else len(q) - 1
+                    a, b, ya, yb = q[i], q[j], qy[i], qy[j]
                     d = math.dist(a, b)
                     if d < LONG - 1.0:                  # the last one reaches back over the one before it
                         if i == 0:

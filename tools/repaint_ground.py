@@ -22,11 +22,12 @@ from scipy.spatial import cKDTree
 
 from highways import lines, rail_plan, resample
 from smooth_roads import ROOT, heights
-from wrp import World
+from wrp import World, stem
 
 LAYERS = Path("P:/maps/aotearoa/data/layers")
 TOOL = Path("C:/Program Files (x86)/Steam/steamapps/common/DayZ Tools/Bin/ImageToPAA/ImageToPAA.exe")
 TILE, STEP, EDGE, MARGIN = 512, 400, 56, 48
+BED = np.array([84.0, 68.0, 60.0])     # brown ballast under the railway
 SAND = np.array([172.0, 158.0, 124.0])
 
 
@@ -39,12 +40,15 @@ def main() -> None:
     old = np.vstack([resample(np.array([a[:2] for a in q["points"]], float)) for q in net["roads"] if q["kind"] == "highway"])
     new = np.vstack([c["p"] for c in lines(net)])
     rail = np.vstack([p for p, _ in rail_plan(net)])
+    old_rail = np.vstack([resample(np.array([a[:2] for a in q["points"]], float)) for q in net["rails"]])
+    after_objs = World(sys.argv[2]).objs
+    water = np.array([(o["m"][9], o["m"][11]) for o in after_objs if "water" in stem(o)] or [(-9e3, -9e3)])
     side = [(np.array([a[:2] for a in q["points"]], float), net["kinds"][q["kind"]]["width"] / 2) for q in net["roads"] if q["kind"] != "highway"]
     side_p = np.vstack([resample(p) for p, _ in side])
-    t_old, t_new, t_rail, t_side = map(cKDTree, (old, new, rail, side_p))
+    t_old, t_new, t_rail, t_side, t_was, t_water = map(cKDTree, (old, new, rail, side_p, old_rail, water))
 
     # tiles worth a look
-    hot = np.vstack([old[t_new.query(old)[0] > 2.0], new, rail])
+    hot = np.vstack([old[t_new.query(old)[0] > 2.0], new, rail, old_rail])
     grid = np.argwhere(np.abs(after - before) > 0.12)[:, ::-1] * 6.25
     hot = np.vstack([hot, grid[np.minimum(t_new.query(grid)[0], t_rail.query(grid)[0]) < 40]])
     tiles = set()
@@ -88,17 +92,22 @@ def main() -> None:
         gx, gy = np.meshgrid(np.arange(size) + x0 + 0.5, np.arange(size) + top + 0.5)
         xy = np.c_[gx.ravel(), 25600 - gy.ravel()]
         far = lambda t: t.query(xy, distance_upper_bound=60)[0].reshape(size, size)
-        d_old, d_new, d_rail, d_side = far(t_old), far(t_new), far(t_rail), far(t_side)
+        d_old, d_new, d_rail, d_side, d_was = far(t_old), far(t_new), far(t_rail), far(t_side), far(t_was)
+        d_water = t_water.query(xy, distance_upper_bound=90)[0].reshape(size, size)
         inside = xy.clip(1, 25590)
         ha, hb = heights(after, inside).reshape(size, size), heights(before, inside).reshape(size, size)
         img = region(x0, top, size)
-        painted = (d_old < 7.0) | (d_new < 7.0) | (d_side < 5.0) | (d_rail < 4.5)
+        painted = (d_old < 7.0) | (d_new < 7.0) | (d_side < 5.0) | (d_rail < 4.5) | (d_was < 5.0)
         ghost = (d_old < 7.0) & (d_new > 4.6) & (d_side > 4.5) & (d_rail > 4.0)
+        ghost |= (d_was < 4.5) & (d_rail > 2.2) & (d_new > 4.6) & (d_side > 4.0) & (d_old > 6.0)
+        track = (d_rail < 2.0) & (d_was > 1.5) & (d_new > 4.6) & (d_side > 3.5)
         wet = (ha > 0.45) & (np.minimum(d_new, d_rail) < 45) & ((ha - hb > 0.12) | (np.minimum(d_new, d_rail) < 16)) & (img[..., 2] > img[..., 0] + 6) & (ha < 9) & (hb < 1.6)
-        if not (ghost | wet)[MARGIN:-MARGIN, MARGIN:-MARGIN].any():
+        near = np.minimum(d_new, d_rail)
+        wet |= (ha > 1.2) & (ha < 30) & (near < 55) & (d_water > 80) & (img[..., 2] > img[..., 0] + 25)  # sea colour well above the sea
+        if not (ghost | wet | track)[MARGIN:-MARGIN, MARGIN:-MARGIN].any():
             continue
         blue = img[..., 2] > img[..., 0] + 6
-        land, w1 = fill(img, ~painted & ~(blue & (hb < 1.6)) & (img.sum(-1) > 0), 7.0)
+        land, w1 = fill(img, ~painted & ~(blue & ((hb < 1.6) | wet)) & (img.sum(-1) > 0), 7.0)
         wide, w2 = fill(img, ~painted & ~blue & (hb > 0.7) & (hb < 4) & (img.sum(-1) > 0), 14.0)
         dry = np.where((w2 > 0.004)[..., None], wide, SAND)
         land = np.where((w1 > 0.01)[..., None], land, dry)
@@ -107,6 +116,8 @@ def main() -> None:
         m2 = gaussian_filter(wet.astype(np.float32), 1.2)[..., None]
         out = img + (land + noise - img) * np.clip(m1 * 1.3, 0, 1)
         out = out + (dry + noise - out) * np.clip(m2 * 1.3, 0, 1)
+        m3 = gaussian_filter(track.astype(np.float32), 0.8)[..., None]
+        out = out + (BED + noise - out) * np.clip(m3 * 1.2, 0, 0.9)
         strip += int(ghost[EDGE + MARGIN:-EDGE - MARGIN, EDGE + MARGIN:-EDGE - MARGIN].sum())
         shore += int(wet[EDGE + MARGIN:-EDGE - MARGIN, EDGE + MARGIN:-EDGE - MARGIN].sum())
         changed += 1

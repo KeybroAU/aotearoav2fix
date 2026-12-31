@@ -16,7 +16,7 @@ import numpy as np
 from scipy.ndimage import gaussian_filter1d
 from scipy.spatial import cKDTree
 
-from highways import BRIDGE, lines, rail_plan, resample
+from highways import BRIDGE, facing, lines, rail_plan, resample
 from place_nz_models import WRP
 from smooth_roads import RAIL_UP, ROOT, box_cells, heights, model_half
 from wrp import CELL, GRID, World, stem
@@ -116,12 +116,31 @@ def main() -> None:
             if kind not in ("highway", "rail"):
                 want = ramped(want, bed_made[cell[:, 1] * GRID + cell[:, 0]], heights(h0, p))
             if kind == "rail" and road_p:  # side by side with a highway, both run at one height
-                d, i = cKDTree(np.vstack(road_p)).query(p)
+                roads = np.vstack(road_p)
+                way = np.vstack([facing(r) for r in road_p])
+                dd, ii = cKDTree(roads).query(p, k=240, distance_upper_bound=70)
+                along = np.isfinite(dd) & (np.abs((way[np.minimum(ii, len(roads) - 1)] * facing(p)[:, None]).sum(2)) > 0.75)
+                whose = np.repeat(np.arange(len(road_p)), [len(r) for r in road_p])[np.minimum(ii, len(roads) - 1)]
+                for n in np.unique(whose[along]):  # one that only bends past it for a moment does not count
+                    if (along & (whose == n)).any(1).sum() < 100:
+                        along &= whose != n
+                first = along.argmax(1)  # the nearest road that runs the same way, not one that crosses
+                d = np.where(along.any(1), dd[np.arange(len(p)), first], 1e9)
+                i = np.minimum(ii[np.arange(len(p)), first], len(roads) - 1)
                 rise = np.zeros(len(want))
-                rise[12:-13] = np.abs(want[25:] - want[:-25]) / 25
+                rise[12:-13] = np.abs(y[25:] - y[:-25]) / 25
                 hill = np.clip(gaussian_filter1d((rise > 0.16).astype(float), 50.0, mode="nearest") * 5, 0, 1)
                 share = np.clip((26 + 34 * hill - d) / 9, 0, 1)  # over a steep hill it keeps to the road's easier climb
-                want = want + (np.concatenate(road_h)[i] - want) * gaussian_filter1d(share, 8.0, mode="nearest")
+                beside = np.concatenate(road_h)[i]
+                ok, n = share > 0.5, np.arange(len(p))
+                if ok.any():  # where the road swings away for a moment on a hill, carry on between the two ends
+                    on = np.flatnonzero(ok)
+                    after = on[np.minimum(np.searchsorted(on, n), len(on) - 1)]
+                    before = on[np.maximum(np.searchsorted(on, n, side="right") - 1, 0)]
+                    gap = ~ok & (hill > 0.5) & (before < n) & (after > n) & (after - before < 90)
+                    beside = np.where(gap, np.interp(n, on, beside[on]), beside)
+                    share = np.where(gap, 1.0, share)
+                want = want + (beside - want) * gaussian_filter1d(share, 8.0, mode="nearest")
                 want = gaussian_filter1d(want, 8.0, mode="nearest")
             level = np.zeros(len(p), bool)
             for c in over.get(id(p), ()):  # level over a bridge, and up to it at a train's pace
@@ -146,6 +165,21 @@ def main() -> None:
             if kind == "highway":
                 road_p.append(p); road_h.append(want)
             P.append(p); H.append(want); W.append(np.full(len(p), HALF[kind])); C.append(ch)
+        rails = [n for n, (kind, _) in enumerate(group) if kind == "rail"]
+        if rails:  # a highway that crosses the railway comes up or down to meet it
+            rp, rh = np.vstack([P[n] for n in rails]), np.concatenate([H[n] for n in rails])
+            rt = np.vstack([facing(P[n]) for n in rails])
+            tree = cKDTree(rp)
+            for n, (kind, p) in enumerate(group):
+                if kind != "highway":
+                    continue
+                d, i = tree.query(p)
+                meets = (d < 6.0) & (np.abs((facing(p) * rt[i]).sum(1)) < 0.75)
+                if (np.abs(rh[i] - H[n])[meets] > 0.5).any():
+                    y = ramped(np.where(meets, rh[i], H[n]), meets, H[n], 0.2)
+                    y = np.where(meets, y, gaussian_filter1d(y, 4.0, mode="nearest"))
+                    print("  a highway meets the railway", p[meets][0].round().tolist(), "changed by up to", np.abs(y - H[n]).max().round(1), "m")
+                    H[n] = np.where(np.abs(y - H[n]) > 0.03, y, H[n])
         P, H, W, C = np.vstack(P), np.concatenate(H), np.concatenate(W), np.concatenate(C)
         print("metres lifted out of the wet", lifted, "highest cut and fill", (H - heights(was, P)).min().round(1), (H - heights(was, P)).max().round(1))
 

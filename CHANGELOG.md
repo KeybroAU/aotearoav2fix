@@ -24,7 +24,11 @@ Versions follow `MAJOR.MINOR.PATCH`. `VERSION` holds the current one, and `mod/m
 - All 10,286 fence panels stood crosswise to their fence line; they now run along it and lean with the slope. Doubled panels and those in a road or through a building are gone, 404 street lamps and 277 railings are off the road, 45 buildings, tents, containers and wrecks no longer block one, and buildings that stood inside one another, such as the hangars at three airports, are moved apart or swapped for a smaller house (`tools/tidy_roads.py`)
 - Highways, gravel roads and tracks outside the towns no longer have waist-high grass and forest litter growing on them (`tools/pave_roads.py`), and the highways are laid with DayZ's own asphalt pieces, with lane lines (`tools/lay_asphalt.py`)
 - The railway lies on evened-out ground. Parts of the line north of Christchurch hung up to 4 m in the air (`tools/smooth_roads.py`)
-- Garden fences are palings and farm fences are post and rail in place of thin wire (`tools/wood_fences.py`). Known fault: many fence panels still don't show in game, whichever model is used
+- Garden fences are palings and farm fences are post and rail in place of thin wire (`tools/wood_fences.py`). The game leaves most of the map's own wall panels undrawn, though they still stop players, so a client script now draws the ones near the player (`scripts/5_Mission/AotearoaFences.c`, list from `tools/list_fences.py`)
+- Highways that share a route were drawn twice and wove around each other. Each now follows one clean line with rounded bends, and SH1 no longer runs along the railway near Kaikoura (`tools/highways.py`). Asphalt pieces meet at the same height and close up on bends; the only stretches without them are the bridges (`tools/lay_asphalt.py`)
+- About 18 km of highway along the coast sat within 1.7 m of the sea, some of it under water. It now runs on a low bank, the steepest climb on SH6 is eased, and side roads ramp up to the highways (`tools/road_banks.py`)
+- The railway follows one line at stations, where it used to double back over itself, and runs onto 12 straight bridges at the right height; it used to pass beside them or through their girders (`tools/lay_rail.py`)
+- 15 buildings, five of them stations, stand back from the highways, and their loot spots moved with them (`tools/clear_highways.py`)
 - `structures/model.cfg` lists the part of the signs and food models that changes texture. Without it every town sign read Wellington in game
 
 ## 0.6.11 - 2026-11-26
