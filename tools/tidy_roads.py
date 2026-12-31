@@ -234,10 +234,11 @@ def main() -> None:
     fences = [o for o in w.objs if stem(o) == FENCE]
     xz = np.array([(o["m"][9], o["m"][11]) for o in fences])
     joined = []
-    for along in (0, 6):
+    for along in (0, 6) if fences else ():
         d = np.array([(o["m"][along], o["m"][along + 2]) for o in fences])
         ends = np.vstack([xz + 2.5 * d, xz - 2.5 * d])
         joined.append(float((cKDTree(ends).query(ends, k=2)[0][:, 1] < 0.8).mean()))
+    joined = joined or [1.0, 0.0]
     print(f"fence ends that meet: {joined[0]:.0%} along the panel, {joined[1]:.0%} crosswise")
     if joined[1] > joined[0]:
         for o in fences:
@@ -248,6 +249,8 @@ def main() -> None:
         done["fence panels turned"] = len(fences)
     for name, along, up in ((FENCE, 0, None), (RAILING, 6, None)):
         group = [o for o in w.objs if stem(o) == name]
+        if not group:
+            continue
         gaps = np.round([o["m"][10] - w.ground(o["m"][9], o["m"][11]) for o in group], 2)
         v, n = np.unique(gaps, return_counts=True)
         up = float(v[n.argmax()])

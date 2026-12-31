@@ -1,4 +1,4 @@
-"""Even out the ground under every road: no sideways lean, no humps, and gentler climbs.
+"""Even out the ground under every road and railway: no sideways lean, no humps, and gentler climbs.
 
     python smooth_roads.py            say what would change
     python smooth_roads.py --write    change world/aotearoa.wrp
@@ -25,10 +25,11 @@ from place_nz_models import WRP
 from wrp import CELL, GRID, World, stem
 
 ROOT = Path(__file__).resolve().parent.parent
-CLIMB = {"highway": 0.10, "street": 0.10, "gravel": 0.15, "track": 0.20}
+CLIMB = {"highway": 0.10, "street": 0.10, "gravel": 0.15, "track": 0.20, "rail": 0.06}
 STEP = 3.0          # metres between samples along a road
 REACH = 45.0        # ground further than this from a road never moves
 SHORE = 0.8         # ground lower than this never moves
+RAIL_UP = -0.48     # a track piece's origin sits this far above the ground
 LONG = 5            # samples each way for the smoothness test (15 m)
 MOST = 7.0          # past this many metres of cut or fill the ground pulls back
 NZ_HALF = {"nz_chateau": (32.0, 14.0), "nz_beehive": (19.0, 19.0), "nz_parliament": (19.0, 14.0), "nz_cathedral": (12.0, 19.0),
@@ -132,7 +133,9 @@ def main() -> None:
     if missing:
         print("size unknown, 12 m assumed:", sorted(missing))
 
-    samples = [(q, road_samples(q)) for q in net["roads"]]
+    net["kinds"]["rail"] = {"width": 5.0}
+    lines = net["roads"] + [{"kind": "rail", "points": q["points"]} for q in net["rails"]]
+    samples = [(q, road_samples(q)) for q in lines]
     samples = [(q, s) for q, s in samples if s is not None]
     centre = np.vstack([s[0] for _, s in samples])
     kind_half = np.concatenate([np.full(len(s[0]), net["kinds"][q["kind"]]["width"] / 2) for q, s in samples])
@@ -222,25 +225,26 @@ def main() -> None:
 
     xy = np.array([(o["m"][9], o["m"][11]) for o in w.objs])
     lift = heights(new.astype(np.float64), xy) - heights(h0, xy)
+    bridges = cKDTree([(o["m"][9], o["m"][11]) for o in w.objs if "bridge" in stem(o)])
     moved = 0
     for o, dy in zip(w.objs, lift):
         name = stem(o)
         if "water" in name or "bridge" in name or "harbour" in name or "ferry" in name or name.startswith("ship_"):
             continue
         m = o["m"]
-        if name == "rail_track_25":  # tilt with its two ends
-            c, s = m[6], m[8]
-            f = math.hypot(c, s) or 1.0
-            ends = np.array([(m[9] + k * 12.5 * c / f, m[11] + k * 12.5 * s / f) for k in (-1, 1)])
-            e = heights(new.astype(np.float64), ends) - heights(h0, ends)
-            if np.abs(e).max() > 0.02:
-                slope = m[7] / f + (e[1] - e[0]) / 25.0
-                q = 1 / math.sqrt(1 + slope * slope)
-                ux, uz = c / f, s / f
-                m[6:9] = [ux * q, slope * q, uz * q]
-                m[3:6] = [-ux * slope * q, q, -uz * slope * q]
-                m[10] += (e[0] + e[1]) / 2
-                moved += 1
+        if name == "rail_track_25":  # lies on the ground between its two ends, except where it reaches out to a bridge
+            f = math.hypot(m[6], m[8]) or 1.0
+            ux, uz = m[6] / f, m[8] / f
+            ends = np.array([(m[9] + k * 12.5 * ux, m[11] + k * 12.5 * uz) for k in (-1, 1)])
+            e = heights(new.astype(np.float64), ends)
+            slope, y = (e[1] - e[0]) / 25.0, (e[0] + e[1]) / 2 + RAIL_UP
+            if bridges.query((m[9], m[11]))[0] < 45 and abs(m[10] - y) > 0.3:
+                continue
+            q = 1 / math.sqrt(1 + slope * slope)
+            m[6:9] = [ux * q, slope * q, uz * q]
+            m[3:6] = [-ux * slope * q, q, -uz * slope * q]
+            m[10] = y
+            moved += 1
         elif abs(dy) > 0.005:
             m[10] += float(dy)
             moved += 1

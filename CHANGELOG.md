@@ -22,6 +22,9 @@ Versions follow `MAJOR.MINOR.PATCH`. `VERSION` holds the current one, and `mod/m
 - Wooden bridges join deck to deck and their ramps reach the ground at both ends. Doubled bridges where two roads share a crossing are down to one, and a bridge that ran down a hillside is gone (`tools/seat_bridges.py`)
 - The ground under all 376 km of road is evened out: roads are level from side to side, humps are gone and climbs are gentler. Streets leaning by more than 15% drop from 8.7% of their length to 0.3%, and highway humps of over 30 cm from 8.8% to 0.8%. Mountain passes stay steep (`tools/smooth_roads.py`)
 - All 10,286 fence panels stood crosswise to their fence line; they now run along it and lean with the slope. Doubled panels and those in a road or through a building are gone, 404 street lamps and 277 railings are off the road, 45 buildings, tents, containers and wrecks no longer block one, and buildings that stood inside one another, such as the hangars at three airports, are moved apart or swapped for a smaller house (`tools/tidy_roads.py`)
+- Highways, gravel roads and tracks outside the towns no longer have waist-high grass and forest litter growing on them (`tools/pave_roads.py`), and the highways are laid with DayZ's own asphalt pieces, with lane lines (`tools/lay_asphalt.py`)
+- The railway lies on evened-out ground. Parts of the line north of Christchurch hung up to 4 m in the air (`tools/smooth_roads.py`)
+- Garden fences are palings and farm fences are post and rail in place of thin wire (`tools/wood_fences.py`). Known fault: many fence panels still don't show in game, whichever model is used
 - `structures/model.cfg` lists the part of the signs and food models that changes texture. Without it every town sign read Wellington in game
 
 ## 0.6.11 - 2026-11-26
