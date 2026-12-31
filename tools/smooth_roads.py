@@ -21,6 +21,7 @@ import scipy.sparse as sp
 from scipy.sparse.linalg import cg
 from scipy.spatial import cKDTree
 
+from highways import lines as highway_lines, rail_plan
 from place_nz_models import WRP
 from wrp import CELL, GRID, World, stem
 
@@ -106,7 +107,8 @@ def box_cells(o: dict, hx: float, hz: float, margin: float) -> np.ndarray:
 
 
 def main() -> None:
-    w = World(WRP)
+    path = next((a for a in sys.argv[1:] if a.endswith('.wrp')), WRP)
+    w = World(path)
     h0 = w.h.astype(np.float64)
     flat = h0.ravel()
     net = json.loads((ROOT / "source" / "roads.json").read_text(encoding="utf-8"))
@@ -134,7 +136,8 @@ def main() -> None:
         print("size unknown, 12 m assumed:", sorted(missing))
 
     net["kinds"]["rail"] = {"width": 5.0}
-    lines = net["roads"] + [{"kind": "rail", "points": q["points"]} for q in net["rails"]]
+    clean = [{"kind": "highway", "points": c["p"].tolist()} for c in highway_lines(net)]  # one line where highways share a road
+    lines = clean + [q for q in net["roads"] if q["kind"] != "highway"] + [{"kind": "rail", "points": p.tolist()} for p, _ in rail_plan(net)]
     samples = [(q, road_samples(q)) for q in lines]
     samples = [(q, s) for q, s in samples if s is not None]
     centre = np.vstack([s[0] for _, s in samples])
@@ -188,6 +191,10 @@ def main() -> None:
             ir, wr = weights(p - side * off)
             add(np.c_[il, ir], np.c_[wl, -wr], 0.0, 1.6 / off)
             add(np.c_[il, ir, ic], np.c_[wl / 2, wr / 2, -wc], 0.0, 0.8)
+        for off, strength in ((half + 4, 0.45), (half + 8, 0.2)):  # gentle banks, no ditch or drop at the edge
+            for way in (1, -1):
+                ib, wb = weights(p + way * side * off)
+                add(np.c_[ib, ic], np.c_[wb, -wc], 0.0, strength)
         for gap, strength in ((2, 1.5), (LONG, 0.7)):
             if len(p) > 2 * gap:
                 add(np.c_[ic[:-2 * gap], ic[gap:-gap], ic[2 * gap:]], np.c_[wc[:-2 * gap], -2 * wc[gap:-gap], wc[2 * gap:]], 0.0, strength)
@@ -251,7 +258,7 @@ def main() -> None:
     print("objects moved with the ground", moved)
     w.h[:] = new
     if "--write" in sys.argv:
-        w.save(WRP)
+        w.save(path)
         print("written")
     else:
         np.save(ROOT.parent / "aotearoa_repair" / "h_try.npy", new) if (ROOT.parent / "aotearoa_repair").is_dir() else None

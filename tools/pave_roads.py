@@ -17,6 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
+from highways import lines as highway_lines
 from place_nz_models import WRP
 from smooth_roads import ROOT, road_samples
 from wrp import CELL, GRID, World
@@ -45,14 +46,15 @@ def read_names(raw: bytes, at: int) -> tuple[list[bytes], int]:
 
 
 def main() -> None:
-    w = World(WRP)
+    path = next((a for a in sys.argv[1:] if a.endswith('.wrp')), WRP)
+    w = World(path)
     at = 24 + GRID * GRID * 4
     grid = np.frombuffer(w.prefix, "<u2", GRID * GRID, at).reshape(GRID, GRID).copy()
     names, end = read_names(w.prefix, at + GRID * GRID * 2)
     known = {n: i for i, n in enumerate(names)}
     net = json.loads((ROOT / "source" / "roads.json").read_text(encoding="utf-8"))
     want = np.zeros((GRID, GRID), np.uint8)  # 1 verge, 2 paved
-    for q in net["roads"]:
+    for q in net["roads"] + [{"kind": "highway", "points": c["p"].tolist()} for c in highway_lines(net)]:
         s = road_samples(q, 1.0)
         if s is None:
             continue
@@ -100,7 +102,7 @@ def main() -> None:
         w.prefix = bytes(out) + w.prefix[end:]
         for name, text in texts.items():
             (LAYERS / name).write_text(text, encoding="utf-8")
-        w.save(WRP)
+        w.save(path)
         print("written")
 
 
