@@ -23,6 +23,7 @@ from wrp import World, matrix, stem, yaw
 
 SWAP = {"chateau": "chateau"}  # same origin, front and footprint as the old model
 FERRY = ((1, -42.0), (2, -10.0), (3, 18.0), (4, 41.0))  # section, metres along the old ferry's own z axis
+PICTON_SHIFT = 10.0
 # landmark: stand-in now there, where, half width, half length, heading (None keeps the stand-in's)
 REPLACE = {"cape_light": ("lighthouse", 13098, 24572, 4, 4, 0.0),
            "good_shepherd": ("church3", 8774, 6892, 5, 10, None),
@@ -101,6 +102,8 @@ def main() -> None:
                 x, y, z = o["m"][9:12]
                 a = math.radians(yaw(o))
                 drop.add(id(o))
+                if x > 17000:  # at Picton the stern stopped 10 m short of the shore
+                    z -= PICTON_SHIFT
                 for section, s in FERRY:
                     put(f"ferry_{section}", x + s * math.sin(a), y, z + s * math.cos(a), yaw(o))
         elif name == "harbour" and "nz_harbour_span" not in have:

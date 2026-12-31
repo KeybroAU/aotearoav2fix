@@ -20,6 +20,8 @@ Versions follow `MAJOR.MINOR.PATCH`. `VERSION` holds the current one, and `mod/m
 - Trees, bushes, street lamps, fences, power poles and signs sit on the ground. 369,281 plants had been seated half a cell off the true ground, 44,222 of them by over 2 m; 2,254 plants standing in the sea are gone (`tools/seat_plants.py`, `tools/seat_signs.py`)
 - The 18 guard and control towers stood on steep mounds that an earlier pass had raised to meet them. The ground is back to its natural height with a level pad under each (`tools/level_towers.py`)
 - Wooden bridges join deck to deck and their ramps reach the ground at both ends. Doubled bridges where two roads share a crossing are down to one, and a bridge that ran down a hillside is gone (`tools/seat_bridges.py`)
+- The ground under all 376 km of road is evened out: roads are level from side to side, humps are gone and climbs are gentler. Streets leaning by more than 15% drop from 8.7% of their length to 0.3%, and highway humps of over 30 cm from 8.8% to 0.8%. Mountain passes stay steep (`tools/smooth_roads.py`)
+- All 10,286 fence panels stood crosswise to their fence line; they now run along it and lean with the slope. Doubled panels and those in a road or through a building are gone, 404 street lamps and 277 railings are off the road, 45 buildings, tents, containers and wrecks no longer block one, and buildings that stood inside one another, such as the hangars at three airports, are moved apart or swapped for a smaller house (`tools/tidy_roads.py`)
 - `structures/model.cfg` lists the part of the signs and food models that changes texture. Without it every town sign read Wellington in game
 
 ## 0.6.11 - 2026-11-26
