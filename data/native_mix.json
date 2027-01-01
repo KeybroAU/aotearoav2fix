@@ -1,0 +1,16 @@
+{
+ "_note": "Share of each plant in the native bush. 'keep' leaves the DayZ plant that was there. Paths are under nzbushandfauna/.",
+ "north_low": {"trees/punga/data/punga_l": 20, "trees/punga/data/punga_m": 18, "trees/rimu/data/rimu_l": 18, "trees/rimu/data/rimu_s": 8, "trees/totara/totara_s": 3, "trees/totara/totara_l": 1, "trees/kohuhu/data/kohuhu_l": 16, "trees/kohuhu/data/kohuhu_s": 6, "trees/manuka/data/manuka_l": 5, "trees/cabbage/data/cabbage_m": 3, "trees/palm/data/palm_1": 1, "trees/palm/data/palm_2": 1},
+ "north_high": {"trees/rimu/data/rimu_l": 24, "trees/rimu/data/rimu_s": 18, "trees/totara/totara_s": 5, "trees/kohuhu/data/kohuhu_l": 22, "trees/kohuhu/data/kohuhu_s": 10, "trees/manuka/data/manuka_l": 12, "trees/punga/data/punga_m": 10},
+ "south_low": {"trees/rimu/data/rimu_l": 28, "trees/rimu/data/rimu_s": 12, "trees/totara/totara_s": 5, "trees/totara/totara_l": 1, "trees/kohuhu/data/kohuhu_l": 20, "trees/kohuhu/data/kohuhu_s": 8, "trees/manuka/data/manuka_l": 8, "trees/punga/data/punga_m": 8, "trees/cabbage/data/cabbage_m": 4, "trees/kowhai/data/kowhai_l": 3},
+ "south_high": {"trees/rimu/data/rimu_s": 30, "trees/totara/totara_s": 6, "trees/kohuhu/data/kohuhu_l": 24, "trees/kohuhu/data/kohuhu_s": 16, "trees/manuka/data/manuka_l": 12, "trees/manuka/data/manuka_s": 10},
+ "under": {"bushes/fern/data/fern_xl": 26, "bushes/fern/data/fern_l": 18, "trees/punga/data/punga_s": 12, "bushes/karemu/data/karemu_l": 16, "bushes/kopakopa/data/kopakopa": 5, "bushes/kopakopa/data/kopakopa_flower": 2, "bushes/flax/data/flax_m": 7, "trees/manuka/data/manuka_s": 6, "trees/kohuhu/data/kohuhu_s": 8},
+ "scrub": {"trees/manuka/data/manuka_s": 36, "trees/manuka/data/manuka_l": 10, "bushes/flax/data/flax_l": 16, "bushes/toetoe/data/toetoe_m": 14, "bushes/karemu/data/karemu_l": 12, "trees/cabbage/data/cabbage_s": 6, "trees/kowhai/data/kowhai_s": 6},
+ "high_scrub": {"keep": 45, "bushes/toetoe/data/toetoe_s": 30, "bushes/flax/data/flax_m": 15, "trees/manuka/data/manuka_s": 10},
+ "dune": {"keep": 30, "bushes/toetoe/data/toetoe_m": 35, "bushes/flax/data/flax_m": 25, "bushes/flax/data/flax_s": 10},
+ "coast_north": {"trees/pohutukawa/data/pohutukawa_l": 50, "trees/pohutukawa/data/pohutukawa_s": 30, "trees/cabbage/data/cabbage_m": 10, "trees/kohuhu/data/kohuhu_s": 10},
+ "coast_south": {"trees/kohuhu/data/kohuhu_s": 30, "trees/totara/totara_s": 5, "trees/cabbage/data/cabbage_l": 15, "trees/manuka/data/manuka_l": 30, "trees/kowhai/data/kowhai_l": 15},
+ "waterside": {"keep": 45, "bushes/flax/data/flax_xl": 18, "bushes/toetoe/data/toetoe_l": 15, "trees/cabbage/data/cabbage_l": 12, "trees/kowhai/data/kowhai_l": 10},
+ "paddock": {"keep": 50, "trees/cabbage/data/cabbage_l": 26, "trees/totara/totara_s": 6, "trees/kowhai/data/kowhai_l": 10},
+ "young": {"trees/kohuhu/data/kohuhu_s": 30, "trees/punga/data/punga_m": 22, "trees/rimu/data/rimu_s": 28, "trees/manuka/data/manuka_l": 14, "trees/totara/totara_s": 2}
+}

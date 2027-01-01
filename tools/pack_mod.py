@@ -573,13 +573,13 @@ def copy_nz_packs(out_addons: Path) -> list[Path]:
     """Copy the NZ building PBOs beside aotearoa.pbo and check they hold every model the world places."""
     from wrp import World
 
-    need = {o["path"].split("\\")[0] for o in World(MAP_DIR / "world" / "aotearoa.wrp").objs if o["path"].startswith("KeybroNZ")}
+    need = {o["path"].split("\\")[0] for o in World(MAP_DIR / "world" / "aotearoa.wrp").objs if o["path"].startswith(("KeybroNZ", "nzbushandfauna"))}
     done = []
     for pack in NZ_PACKS:
         for pbo in pack.glob("build/@*/addons/*.pbo"):
             shutil.copy2(pbo, out_addons / pbo.name)
             done.append(out_addons / pbo.name)
-    missing = need - {p.stem for p in done}
+    missing = {n.lower() for n in need} - {p.stem.lower() for p in done}
     if missing:
         sys.exit(f"The world places models from {', '.join(sorted(missing))} but no such PBO was found under NZ_PACKS.")
     print("  NZ building packs: " + ", ".join(p.name for p in done))
