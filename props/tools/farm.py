@@ -846,7 +846,7 @@ def woodpile():
             lx, hx, lz, hz = min(q[0] for q in out), max(q[0] for q in out), min(q[1] for q in out), max(q[1] for q in out)
             out = [(((q[0] - lx) / (hx - lx) - .5) * w, ((q[1] - lz) / (hz - lz) - .5) * h * 1.04) for q in out]
             d = random.uniform(.33, .38)
-            p.slab(out, d, (x + w / 2, random.uniform(-.02, .02), z + h / 2), bark if random.random() < .3 else face, bevel=.004, smooth=False, keep=True)
+            p.slab(out, d, (x + w / 2, random.uniform(-.02, .02), z + h / 2), bark if random.random() < .3 else face, smooth=False, keep=True)
             x += w + .004
         z += h * .97
         row += 1

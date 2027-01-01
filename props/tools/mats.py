@@ -26,8 +26,9 @@ def chrome(**k):
     return mat(f"chrome{k}", "c9cccd", **{"metal": 1.0, "rough": 0.18, "rust": 0.28, "dirt": 0.35, "bump": 0.05, **k})
 
 
-def enamel(c="e6e3d8", **k):                        # whiteware and painted steel
-    return mat(f"enamel{c}{k}", c, **{"rough": 0.25, "rust": 0.24, "wear": 0.12, "wearc": "4a3a30", "dirt": 0.5, "bump": 0.05, **k})
+def enamel(c="e6e3d8", **k):                        # whiteware and painted steel, yellowed
+    c2 = "%02x%02x%02x" % tuple(int(int(c[i:i + 2], 16) * f) for i, f in ((0, .93), (2, .89), (4, .78)))
+    return mat(f"enamel{c}{k}", c, c2, **{"rough": 0.25, "rust": 0.24, "wear": 0.12, "wearc": "4a3a30", "dirt": 0.75, "bump": 0.05, **k})
 
 
 def iron(c="2b2a28", **k):

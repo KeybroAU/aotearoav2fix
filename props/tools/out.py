@@ -1,5 +1,6 @@
 """Write a finished prop as a DayZ model with its pictures, and render previews from those same baked pictures."""
 import math
+import os
 from pathlib import Path
 
 import bpy
@@ -232,7 +233,7 @@ def ground(kind="grass", size=60, z=0.0):
     md.inputs[1].default_value = 0.5
     nt.links.new(n2.outputs[0], md.inputs[0]), nt.links.new(md.outputs[0], mx.inputs[2])
     nt.links.new(mx.outputs[0], r.inputs[0])
-    c = {"grass": ("47512c", "5f673b"), "gravel": ("5d5a53", "8c877c"), "boards": ("6a4527", "8a6036")}[kind]
+    c = {"grass": ("47512c", "5f673b"), "gravel": ("5d5a53", "8c877c"), "boards": ("77716a", "857f76")}[kind]
     r.color_ramp.elements[0].position, r.color_ramp.elements[1].position = 0.38, 0.62
     r.color_ramp.elements[0].color, r.color_ramp.elements[1].color = (*kit.srgb(c[0]), 1), (*kit.srgb(c[1]), 1)
     nt.links.new(r.outputs[0], bs.inputs["Base Color"])
@@ -252,6 +253,8 @@ def shoot(path, eye, look, w=960, h=640, lens=45, samples=40):
     o.location = eye
     o.rotation_euler = (Vector(look) - Vector(eye)).to_track_quat("-Z", "Y").to_euler()
     s.camera = o
+    if os.environ.get("DRAFT") and w > 900:
+        w, h, samples = w // 2, h // 2, 8
     s.cycles.samples = samples
     s.cycles.use_denoising = True
     s.cycles.max_bounces = 5

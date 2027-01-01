@@ -18,7 +18,7 @@ AUTUMN = ("autumn", "#7a5a34", ["#c9772e", "#d9a545", "#a8442a", "#e0cfa4"], "#5
 ROSE = ("rose", "#d8ccb0", ["#a84a50", "#c98a84", "#7c8f9c"], "#6c7a4e")
 
 
-def floral(kind=AUTUMN, w=.62, **k):
+def floral(kind=AUTUMN, w=.85, **k):
     return cloth("8a6a42" if kind is AUTUMN else "cfc3a8", tile=(art.flowers(*kind), w), **{"wear": .0, "dust": .15, **k})
 
 
@@ -37,7 +37,6 @@ def couch(p, seats, m, legs):
         p.box((.15, D - .12, .36), (x, 0, .37), m, bevel=.03, seg=2, keep=True)
         p.tube([(x, -D / 2 + .05, .575), (x, -.1, .58), (x, D / 2 - .10, .60)], [.098, .10, .098], m, n=14, keep=True)
         p.lathe([(0, 0), (.088, 0), (.097, .012), (.097, .012), (0, .012)], (x, -D / 2 + .052, .575), m, rot=(90, 0, 0), n=14, share="roll")
-        p.lathe([(0, 0), (.016, 0), (.012, .010), (0, .013)], (x, -D / 2 + .040, .575), m, rot=(90, 0, 0), n=8, share="button")
         for y in (-.33, .34):
             p.cyl(.022, .15, (s * (w / 2 + .05), y, 0), legs, n=8, r2=.03, share="leg")
     p.solid((w + .36, D, .5), (0, 0, .28), pen="wood"), p.solid((w + .30, .24, .5), (0, .33, .68))
@@ -71,8 +70,14 @@ def armchair_floral():
     p = Prop("", "Floral armchair", 1024, 30)
     couch(p, 1, floral(), varnish("4a2c18", "341e10"))
     lace = cloth("d9d0b8", weave=45, dirt=.35)
-    p.grid(lambda u, v: (-.17 + .34 * u, [-.005, .09, .235, .33, .42][min(4, int(v * 4))] + (v * 4 % 1) * [.095, .145, .095, .09, 0][min(4, int(v * 4))] + .02,
-                         [.79, .925, .985, .965, .90][min(4, int(v * 4))] + (v * 4 % 1) * [.135, .06, -.02, -.065, 0][min(4, int(v * 4))] + .012), 6, 8, lace, thick=.004, su=.34, sv=.5)
+    from kit import spline
+    from mathutils import Vector
+    line = spline([Vector((0, y, z)) for y, z in ((.005, .80), (.075, .925), (.16, .992), (.30, 1.0), (.40, .955), (.46, .86))], 3)
+
+    def cover(u, v):
+        q = line[round(v * (len(line) - 1))]
+        return (-.17 + .34 * u, q.y, q.z + .004 + .004 * math.sin(u * 9 + v * 3))
+    p.grid(cover, 8, len(line) - 1, lace, thick=.004, su=.34, sv=.5)
     p.spot((0, -.12, .53), .2, .45)
     return p
 
@@ -139,14 +144,14 @@ def kitchen_bench():
     lam = mat("benchtop", "b9ae92", tile=(art.formica("cream", "#c9bd9c", ["#a5987a", "#e2d9c0", "#8e8468"]), .5), rough=.25, wear=.12, wearc="6a4f34", dirt=.4, bump=.03)
     L, D, H = 1.8, .58, .88
     p.box((L - .02, D - .12, .10), (0, .05, .05), painted("2c2a26"), share="kick")
-    for x in (-L / 2 + .009, -.3, .3, L / 2 - .009):
+    for x in (-L / 2 + .009, -.2, .3, L / 2 - .009):
         p.box((.018, D - .02, H - .13), (x, .01, .10 + (H - .13) / 2), b, keep=abs(x) > .5)
     p.box((L - .02, .012, H - .13), (0, D / 2 - .008, .47), b), p.box((L - .02, D - .03, .016), (0, .01, .108), b), p.box((L - .04, D - .1, .014), (0, .03, .45), b)
     y = -D / 2 + .008
     for z, h in ((.845, .03), (.11, .025)):
         p.box((L, .02, h), (0, y + .01, z), b)
-    cupboard_door(p, -.75, .41, .30, .58, b, c, y, 1), cupboard_door(p, -.45, .41, .30, .58, b, c, y, -1, 24)
-    cupboard_door(p, -.15, .41, .30, .58, b, c, y, 1), cupboard_door(p, .15, .41, .30, .58, b, c, y, -1)
+    cupboard_door(p, -.75, .476, .30, .71, b, c, y, 1), cupboard_door(p, -.45, .476, .30, .71, b, c, y, -1)
+    cupboard_door(p, -.15, .476, .30, .71, b, c, y, 1), cupboard_door(p, .15, .476, .30, .71, b, c, y, -1, 24)
     for i in range(4):
         out_ = (.0, .07, 0, .015)[i]
         p.box((.594, .019, .172), (.6, y - .0095 - out_, .755 - i * .178), b, bevel=.0025, share=f"dr{i}")
@@ -175,8 +180,8 @@ def kitchen_bench():
         for r in (0, 90):
             p.box((.065, .012, .012), (sx + s * .11, .225, H + .052), c, rot=(0, 0, r + 20), bevel=.003, share="handle")
         p.cyl(.008, .004, (sx + s * .11, .225, H + .058), plastic(col), n=8)
-    p.box((.5, .016, .01), (-.45, -D / 2 + .0, .745), c, bevel=.003)
-    p.grid(lambda u, v: (-.66 + .3 * u, -D / 2 - .022 - .006 * math.sin(u * 14) * (1 - v), .745 - .42 * (1 - v) + .004), 8, 6, picture(art.tea_towel(), rough=.95), thick=.004, su=.3, sv=.45, front=True)
+    p.tube([(-.85, -D / 2 - .01, .775), (-.85, -D / 2 - .045, .775), (-.35, -D / 2 - .045, .775), (-.35, -D / 2 - .01, .775)], .005, c, n=6)
+    p.grid(lambda u, v: (-.80 + .3 * u, -D / 2 - .052 - .006 * math.sin(u * 14) * (1 - v), .775 - .42 * (1 - v) + .006), 8, 6, picture(art.tea_towel(), rough=.95), thick=.004, su=.3, sv=.45, front=True)
     p.solid((L, D, H), (0, 0, H / 2))
     p.spot((.25, 0, H + .01), .18), p.spot((.7, 0, H + .005), .16), p.spot((-.78, 0, H + .005), .1)
     return p
@@ -269,7 +274,7 @@ def fridge():
 @prop
 def log_burner():
     p = Prop("", "Log burner on a hearth", 2048, 250, "iron")
-    i, b = iron(), mat("hearth", "8a4a34", "6f3b2a", rough=.85, bump=.5, dirt=.6, scale=8, tint=.3)
+    i, b = iron(), mat("hearth", "8a4a34", "6f3b2a", rough=.85, bump=.5, dirt=.6, scale=8, tint=.12)
     for r in range(7):
         for q in range(5):
             p.box((.145, .195, .05), (-.465 + r * .155, -.41 + q * .205, .025), b, bevel=.004, share=f"tile{(r * 3 + q) % 9}", tint=random.random())
@@ -344,13 +349,13 @@ def bunk_bed():
         p.cushion((.58, .36, .12), (random.uniform(-.05, .05), L / 2 - .27, z + .205), tick, rot=(6, 0, random.uniform(-9, 9)), puff=.9, lump=.012)
         if bl:
             m = cloth("7a2a26", tile=(art.tartan("red", "#8c2f29", [(.0, .22, "#1f2c24"), (.3, .05, "#d9c26a"), (.5, .22, "#1f2c24"), (.8, .05, "#d9d2bd")]), .42))
-            bed_blanket(p, L - .06, W - .08, z + .165, m, .07, 1)
+            bed_blanket(p, L - .06, W - .08, z + .185, m, .07, 1)
         else:          # sleeping bag thrown open
             sb = mat("sbag", "35563f", "2c4836", rough=.55, bump=.3, dirt=.45, scale=8)
             p.cushion((.66, 1.25, .11), (.02, -.28, z + .205), sb, rot=(0, 0, 4), puff=.5, lump=.02, cuts=8)
             p.grid(lambda u, v: (-.30 + .66 * u, .06 + .46 * v - .1 * u, z + .25 + .035 * math.sin(u * 5) * v + .03 * math.sin(v * 8 + u * 3) - .05 * v), 8, 8, cloth("b06a2c", "98581f"), thick=.02, su=.66, sv=.46)
     for s in (-1, 1):
-        p.box((.03, L * .62, .09), (s * (W / 2 + .035), L * .14 * 0, 1.47), w, bevel=.004, share="guard") if s > 0 else None
+        p.box((.03, L + .08, .09), (s * (W / 2 + .057), 0, 1.47), w, bevel=.004, share="guard") if s > 0 else None
     for k in range(4):
         p.box((.03, .42, .07), (-W / 2 - .05, -L / 2 + .36, .30 + k * .28), w, bevel=.004, share="rung")
     for y in (-L / 2 + .16, -L / 2 + .56):
@@ -438,7 +443,7 @@ def toilet():
     n = 26
     seat = lambda r, z: [(r * .195 * math.cos(2 * math.pi * i / n), -.10 + r * .245 * math.sin(2 * math.pi * i / n), z) for i in range(n)]
     p.tube(seat(.86, .414), .022, s_, n=6, closed=True, keep=True)
-    with p.at((0, .155, .43), (-98, 0, 0)):
+    with p.at((0, .148, .43), (-88, 0, 0)):
         p.lathe([(0, 0), (.19, 0), (.20, .008), (.19, .02), (0, .024)], (0, -.225, 0), s_, n=26, squash=(1, 1.2), keep=True)
     p.box((.40, .17, .33), (0, .275, .60), e, bevel=.02, seg=2, keep=True), p.box((.43, .195, .035), (0, .272, .78), e, bevel=.012, seg=2, keep=True)
     p.tube([(-.16, .185, .70), (-.16, .16, .70), (-.10, .155, .69)], .008, chrome(), n=6)
@@ -462,13 +467,11 @@ def vanity():
     W, D, H = .76, .46, .80
     p.box((W, D - .02, H - .1), (0, .01, .1 + (H - .1) / 2), b, bevel=.003, keep=True), p.box((W - .04, D - .1, .1), (0, .03, .05), painted("2c2a26"))
     cupboard_door(p, -.19, .42, .36, .58, b, c, -D / 2, 1), cupboard_door(p, .19, .42, .36, .58, b, c, -D / 2, -1, 12)
-    n = 28
-    R = [[(x, y, H) for x, y in [(max(-W / 2 - .01, min(W / 2 + .01, 2 * math.cos(2 * math.pi * i / n))), max(-D / 2 - .02, min(D / 2, 2 * math.sin(2 * math.pi * i / n)))) for i in range(n)]]]
-    R.append([(x, y, H + .035) for x, y, _ in R[0]])
-    for a, b2, z in ((.235, .155, .036), (.215, .138, .02), (.17, .11, -.08), (.08, .05, -.115), (.02, .02, -.118)):
-        R.append([(a * math.cos(2 * math.pi * i / n), -.02 + b2 * math.sin(2 * math.pi * i / n), H + z) for i in range(n)])
-    p.grid(lambda u, v: R[round(v * 6)][round(u * n) % n], n, 6, e, su=2.2, sv=.75, keep=True)
-    p.cyl(.02, .004, (0, -.02, H - .116), c, n=12)
+    for q in ((-.28, 0, .22, D + .02), (.28, 0, .22, D + .02), (0, -.1825, .34, .115), (0, .1625, .34, .155)):
+        p.box((q[2], q[3], .035), (q[0], q[1] if q[2] > .3 else 0, H + .0175), e, keep=True)
+    p.box((W + .02, .012, .035), (0, -D / 2 - .016, H + .0175), e, bevel=.005, keep=True)
+    p.lathe([(.252, .034), (.25, .044), (.235, .050), (.222, .048), (.158, .036), (.150, .0), (.12, -.07), (.06, -.105), (0, -.11)], (0, -.02, H), e, n=28, squash=(1, .66), keep=True)
+    p.cyl(.02, .004, (0, -.02, H - .109), c, n=12)
     for s in (-1, 1):
         x, y = s * .11, D / 2 - .05
         p.lathe([(0, 0), (.02, 0), (.014, .028), (.014, .045), (0, .045)], (x, y, H + .035), c, n=10, share="tap"), p.tube([(x, y, H + .065), (x * .9, y - .07, H + .08), (x * .85, y - .095, H + .06)], .009, c, n=8, smooth=2, share="spout")
@@ -477,7 +480,7 @@ def vanity():
     z = 1.28
     p.box((.62, .12, .46), (0, D / 2 - .06, z + .23), painted("d9d5c8", wear=.25), bevel=.004, keep=True)
     for s in (-1, 1):
-        p.box((.30, .008, .44), (s * .153, D / 2 - .125, z + .23), mat("mirror", "70797a", rough=.05, metal=.9, dirt=.5, rust=.12, bump=0), bevel=.002, keep=True)
+        p.box((.30, .008, .44), (s * .153, D / 2 - .125, z + .23), mat("mirror", "b4bcbc", rough=.05, metal=.9, dirt=.5, rust=.12, bump=0), bevel=.002, keep=True)
     p.lathe([(0, 0), (.032, 0), (.036, .09), (.036, .09), (.032, .09), (.03, .006), (0, .006)], (.28, .05, H + .036), enamel("7f9aa0"), n=12)
     for k, col in ((-1, "a8352a"), (1, "2a5a8c")):
         p.tube([(.28 + k * .012, .05, H + .045), (.28 + k * .032, .05 + k * .01, H + .185)], .0045, plastic(col), n=5), p.box((.011, .016, .028), (.28 + k * .034, .05 + k * .012, H + .195), plastic("e6e2d6"), rot=(0, k * 8, 0), bevel=.002)
@@ -548,7 +551,7 @@ def laundry_tub():
     for y in (-D / 2 + t / 2, D / 2 - t / 2):
         p.box((W, t, H - z), (0, y, (H + z) / 2), c, bevel=.010, keep=True)
     for x in (-W / 2 + t / 2, 0, W / 2 - t / 2):
-        p.box((t, D - .02, H - z - .004), (x, 0, (H + z) / 2 - .003), c, bevel=.008, keep=True)
+        p.box((t, D - .006, H - z - .004), (x, 0, (H + z) / 2 - .003), c, bevel=.008, keep=True)
     p.box((W - .02, D - .02, t), (0, 0, z + t / 2), c, keep=True)
     for s in (-1, 1):
         p.cyl(.025, .004, (s * .27, 0, z + t), iron(), n=12)
@@ -680,7 +683,7 @@ def sideboard():
         for x in (.14, .175):
             p.cyl(.012, .012, (x, -.13, .11), plastic("d9cfb4"), n=10, share="kn")
     for i in range(9):
-        p.box((.004, .31, .31), (.02 + i * .0075, .02, H + .155), picture(art.landscape(("lake", "coast", "paddock")[i % 3]), ("7b2b24", "c9a24a", "24465a", "d9d2bf", "2d5136")[i % 5], rough=.7), rot=(0, 4 + i * .5, 0), share=f"lp{i % 3}")
+        p.box((.31, .004, .31), (.02 + i * .0075, .02, H + .155), picture(art.landscape(("lake", "coast", "paddock")[i % 3]), ("7b2b24", "c9a24a", "24465a", "d9d2bf", "2d5136")[i % 5], rough=.7), rot=(-4 - i * .5, 0, -90), front=True, share=f"lp{i % 3}")
     p.lathe([(0, 0), (.05, 0), (.075, .05), (.06, .12), (.03, .17), (.04, .21), (.035, .21), (.026, .17), (0, .16)], (.50, .05, H), enamel("a86a2c", rust=0, wear=.05), n=20)
     for k in range(7):
         a = k * .9
@@ -711,7 +714,7 @@ def wardrobe():
         x = .06 + i * .11
         ln = (.95, .85, 1.1, .8)[i]
         p.tube([(x, 0, 1.475), (x, 0, 1.44), (x, 0, 1.42)], .003, steel(), n=4)
-        p.grid(lambda u, v, x=x, ln=ln, i=i: (lambda a, hw, q: (x + q * .045 * (1 - .3 * v) * (1 + .25 * math.sin(a * 5 + i)) * (1 if v < .98 else .2), hw * math.cos(a), 1.42 - ln * (1 - v) - .09 * abs(math.cos(a)) ** 1.5 * (v > .9)))(2 * math.pi * u, (.21 if v < .93 else .21 - (v - .93) * 2.2), math.sin(2 * math.pi * u)), 18, 12, m, su=.5, sv=ln, keep=False)
+        p.grid(lambda u, v, x=x, ln=ln, i=i: (lambda a, hw, q: (x + q * .045 * (1 - .3 * v) * (1 + .25 * math.sin(a * 5 + i)) * (1 if v < .98 else .2), hw * math.cos(a), 1.42 - ln * (1 - v) - .09 * abs(math.cos(a)) ** 1.5 * (v > .9)))(-2 * math.pi * u, (.21 if v < .93 else .21 - (v - .93) * 2.2), math.sin(-2 * math.pi * u)), 18, 12, m, su=.5, sv=ln, keep=False)
     p.box((.40, .30, .20), (-.24, 0, 1.665), cloth("6a5234", "594328", weave=40), bevel=.015), p.box((.30, .28, .11), (.25, 0, 1.62), plastic("8f5f38", rough=.9), bevel=.004)
     for s in (-1, 1):
         p.solid((.03, D, H), (s * (W / 2 - .01), 0, H / 2))
@@ -912,7 +915,7 @@ def coat_hooks():
             return (x + wd * math.cos(a) * (1 + .03 * math.sin(t * 6 + seed)), -.02 - dp * math.sin(a) * fold, 1.74 - ln * t - .03 * abs(math.cos(a)) * (t < .2))
         p.grid(body, 22, 14, m, thick=.006, su=.9, sv=ln, keep=True)
         for s in (-1, 1):
-            p.tube([(x + s * hw * .75, -.05, 1.60), (x + s * (hw + .03), -.055, 1.42), (x + s * (hw + .045), -.06, 1.22), (x + s * (hw + .04), -.065, 1.06)], [.055, .058, .05, .046], m, n=10, keep=True)
+            p.tube([(x + s * hw * .35, -.055, 1.665), (x + s * hw * .78, -.055, 1.60), (x + s * (hw + .03), -.055, 1.42), (x + s * (hw + .045), -.06, 1.22), (x + s * (hw + .04), -.065, 1.06)], [.035, .056, .058, .05, .046], m, n=10, keep=True)
         p.cushion((.20, .08, .17), (x, -.075, 1.66), m, rot=(24, 0, 0), puff=.5, cuts=4, round_=.5, lump=.008)
         return body
     coat(-.25, sw, .86, .17, .5), coat(.25, rc, 1.02, .18, 2.1)
@@ -932,7 +935,7 @@ def gumboots():
     p.box((.78, .46, .016), (0, 0, .008), mt, bevel=.004, keep=True)
 
     def boot(x, y, yaw, c, s=1.0, lie=False, sole="3a2f28"):
-        m = rubber(c, rough=.35, splash=.9, dust=.25, moss=0)
+        m = rubber(c, rough=.35, splash=.55, dust=.25, moss=0)
         rings = []
         # heel to toe foot, then up the leg
         for z, cx, rx, ry in ((.0, -.045, .155, .050), (.02, -.045, .158, .052), (.045, -.043, .152, .052), (.075, -.030, .130, .050), (.105, -.008, .092, .048), (.14, .012, .066, .050), (.20, .015, .062, .054), (.28, .018, .067, .060), (.345, .018, .070, .064), (.35, .018, .073, .067), (.36, .018, .073, .067)):
@@ -956,7 +959,7 @@ def gumboots():
 @prop
 def sheepskin():
     p = Prop("", "Sheepskin rug", 1024, 3, "plastic")
-    m = mat("wool", "cfc4a6", "b3a582", rough=1, vary=.7, scale=11, bump=1, dirt=.4, dirtc="6a5a40", dust=0)
+    m = mat("wool", "d2c8ab", "a39470", rough=1, vary=.5, scale=34, bump=1, dirt=.45, dirtc="6a5a40", dust=0)
     L, W = 1.05, .66
 
     def edge(a):
@@ -969,9 +972,10 @@ def sheepskin():
         x, y = edge(a)
         q = 1 - v
         k = min(1, q * 1.08)
-        fl = .030 * (1 - k ** 7) + .007 * math.sin(x * k * 41 + y * k * 13) * math.sin(y * k * 47) * (1 - k ** 4) + .004 * math.sin(x * k * 97) * (1 - k ** 3)
+        fl = .030 * (1 - k ** 7) + .011 * math.sin(x * k * 61 + math.sin(y * k * 23) * 2) * math.sin(y * k * 67 + math.sin(x * k * 19) * 2) * (1 - k ** 6)
         return (x * k, y * k, max(.003, fl) if v > 0 else .001)
-    p.grid(fn, 48, 12, m, su=2.7, sv=.45, keep=True)
+    p.grid(fn, 64, 20, m, su=2.7, sv=.45, keep=True)
+    p.solid((.9, .5, .012), (0, 0, .006))
     return p
 
 
@@ -985,6 +989,7 @@ def braided_rug():
         a, b = .28 + .52 * f, .52 * f
         pts = [(a * math.cos(t) if abs(math.cos(t)) > 0 else 0, b * math.sin(t), .007) for t in [2 * math.pi * k / 36 for k in range(36)]]
         p.tube([(x + math.copysign(0, x), y, z) for x, y, z in pts], .0235, cloth(cols[i % 8], cols[(i * 3 + 2) % 8], weave=0, vary=.2, scale=26, bump=.6, dust=.3), n=6, closed=True, vs=.5, keep=True)
+    p.solid((1.3, .8, .012), (0, 0, .006))
     return p
 
 

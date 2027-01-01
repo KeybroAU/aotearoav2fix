@@ -42,12 +42,14 @@ def hand(im, xy, text, size, fill, lean=0.0, wob=2):
     """Brush lettering: each letter a little off."""
     x, y = xy
     f = font(size, BOLD)
-    for ch in text:
+    d = ImageDraw.Draw(im)
+    for i, ch in enumerate(text):
+        w = d.textlength(ch, font=f)
         t = Image.new("L", (size * 2, size * 2), 0)
         ImageDraw.Draw(t).text((size, size), ch, font=f, fill=255, anchor="mm")
         t = t.rotate(random.uniform(-5, 5) + lean, resample=Image.BICUBIC)
-        im.paste(Image.new("RGB", t.size, fill), (int(x - size + random.uniform(-wob, wob)), int(y - size + random.uniform(-wob * 2, wob * 2))), t)
-        x += ImageDraw.Draw(im).textlength(ch, font=f) * 0.96
+        im.paste(Image.new("RGB", t.size, fill), (int(x + w / 2 - size + random.uniform(-wob, wob)), int(y - size + random.uniform(-wob * 2, wob * 2))), t)
+        x += w * 0.98
 
 
 def kiwi(d, cx, cy, s, fill):
@@ -131,7 +133,7 @@ def brushed(key, lines, bg, fg, w=768, h=512):
         y = h / 2 - sum(s for _, s in lines) * .62 + lines[0][1] * .5
         for t, s in lines:
             tw = d.textlength(t, font=font(s)) * .96
-            hand(im, (w / 2 - tw / 2 + s * .3, y), t, s, fg)
+            hand(im, (w / 2 - tw / 2, y), t, s, fg)
             y += s * 1.22
         return im.filter(ImageFilter.GaussianBlur(.7))
     return keep("brush_" + key, make)
@@ -243,60 +245,119 @@ def formica(key, bg, fleck, size=512):
 # --- wall pictures, books, labels -----------------------------------------------------------------
 def landscape(key):
     """Painted scenery: a lake and mountain, a coast, or a paddock."""
+    import numpy as np
+    from scipy.ndimage import gaussian_filter, zoom
+
     def make():
         w, h = 768, 512
-        im, d = blank(w, h, "#9fb6c4")
-        for y in range(h // 2 + 40):
-            t = y / (h / 2)
-            d.line([(0, y), (w, y)], fill=tuple(int(a + (b - a) * min(1, t)) for a, b in zip((96, 138, 170), (222, 214, 190))))
+        rng = np.random.default_rng(sum(map(ord, key)))
 
-        def ridge(base, amp, rough, col, snow=None):
-            pts, y = [], [0.0] * (w + 1)
-            ph = [(random.random() * 6, random.uniform(.6, 1.4)) for _ in range(7)]
-            for x in range(w + 1):
-                y[x] = base - sum(amp / (k + 1) ** rough * abs(math.sin(x / w * (k + 1) * 3 * f + p)) for k, (p, f) in enumerate(ph))
-                pts.append((x, y[x]))
-            d.polygon(pts + [(w, h), (0, h)], fill=col)
+        def noise(sx, sy, oct_=5, hh=h, ww=w):
+            out, amp = np.zeros((hh, ww)), 1.0
+            for _ in range(oct_):
+                g = rng.random((int(hh / sy) + 3, int(ww / sx) + 3))
+                z = zoom(g, (hh / (g.shape[0] - 2), ww / (g.shape[1] - 2)), order=1)[:hh, :ww]
+                out += z * amp
+                amp, sx, sy = amp * .55, max(2, sx / 2), max(2, sy / 2)
+            return (out - out.min()) / (out.max() - out.min())
+        col = lambda c: np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)], float)
+        mix = lambda a, b, t: a + (b - a) * np.clip(t, 0, 1)[..., None]
+        Y, X = np.mgrid[0:h, 0:w].astype(float)
+        im = mix(col("#7ea6c4"), col("#eadfc4"), Y / 300)
+        cloud = noise(220, 50)
+        im = mix(im, col("#f6f1e6"), (cloud - .55) * 3)
+
+        def ridge(top, amp, lit, dark, haze, snow=0, scale=260):
+            line = top + amp * (1 - noise(scale, 9, 6, 9, w)[4])
+            relief = noise(60, 110, 6)
+            slope = np.gradient(gaussian_filter(relief, 1.5), axis=1) * 60 + np.gradient(gaussian_filter(line, 6))[None, :] * -.7
+            c = mix(col(dark), col(lit), .5 + slope * .9)
             if snow:
-                for x in range(0, w, 2):
-                    dy = snow - y[x]
-                    if dy > 0:
-                        d.line([(x, y[x]), (x + random.uniform(-9, 9), y[x] + dy * random.uniform(.25, .95))], fill="#eef1f2", width=3)
-            return y
+                sn = mix(col("#8fa3b8"), col("#fbfaf6"), .55 + slope)
+                c = mix(c, sn, (line.min() + snow - Y + (relief - .5) * 150) / 18)
+            c = mix(c, col("#b9c6cc"), np.full((h, w), haze))
+            m = np.clip((Y - line[None, :]) / 1.5, 0, 1)
+            return lambda im: im * (1 - m[..., None]) + c * m[..., None]
+
+        def blobs(im, xs, ys, rs, cols, n=40, flat=.7):
+            p = Image.fromarray(np.uint8(np.clip(im, 0, 255)))
+            d = ImageDraw.Draw(p)
+            for x, y, r in zip(xs, ys, rs):
+                for _ in range(n):
+                    a, q = rng.random() * 6.3, r * rng.random() ** .5
+                    u, v, e = x + math.cos(a) * q, y + math.sin(a) * q * flat, r * .18 + 1
+                    k = int(np.clip((y - v) / r * .5 + .5 + rng.normal() * .2, 0, .999) * len(cols))
+                    d.ellipse([u - e, v - e * .8, u + e, v + e * .8], fill=cols[k])
+            return np.asarray(p, float)
+
+        def strokes(im, n, fn):
+            p = Image.fromarray(np.uint8(np.clip(im, 0, 255)))
+            d = ImageDraw.Draw(p)
+            for _ in range(n):
+                fn(d)
+            return np.asarray(p, float)
         if key == "lake":
-            ridge(290, 190, 1.1, "#66788a", 220)
-            ridge(310, 90, .9, "#4c6158")
-            d.rectangle([0, 310, w, h], fill="#5d8a9c")
-            for _ in range(700):
-                x, y = random.random() * w, random.uniform(312, h)
-                d.line([(x, y), (x + random.uniform(10, 50), y)], fill=random.choice(["#7fa6b2", "#476f80", "#a9c2c4"]), width=2)
-            for _ in range(1500):
-                x = random.random() * w
-                y = h - random.random() ** 2 * 110 * (1 - .5 * math.sin(x / w * 3.1))
-                d.line([(x, y), (x + random.uniform(-4, 4), y - random.uniform(10, 34))], fill=random.choice(["#a3884a", "#6f6a35", "#c4a55e", "#7b4f83"]), width=2)
+            im = ridge(70, 210, "#a9a79c", "#4f6072", .12, snow=150)(im)
+            im = ridge(235, 80, "#7f8a5a", "#3f5340", .10, scale=180)(im)
+            water = mix(col("#4f9db0"), col("#2f6a80"), (Y - 312) / 150)
+            refl = im[np.clip(624 - np.arange(h), 0, h - 1)]
+            water = water * .6 + refl * .4 + (noise(140, 4)[..., None] - .5) * 46
+            im = np.where((Y > 312)[..., None], water, im)
+            im = blobs(im, rng.uniform(0, w, 14), rng.normal(312, 2, 14), rng.uniform(5, 13, 14), ["#26382a", "#3a5136", "#5c7245"], 22)
+
+            def lupin(d):
+                x = rng.random() * w
+                y = h + 12 - rng.random() ** 1.5 * (120 - 60 * math.sin(x / w * 3.1))
+                s = .35 + (y - 380) / 150
+                c = ("#7d5aa0", "#b06aa4", "#5f6fb5", "#d9a6bd", "#8a4f8f")[rng.integers(5)]
+                d.line([(x, y), (x, y - 16 * s)], fill="#4f6b38", width=2)
+                for k in range(6):
+                    e = (3.6 - k * .45) * s
+                    d.ellipse([x - e, y - (14 + k * 4.5) * s - e, x + e, y - (14 + k * 4.5) * s + e], fill=c)
+            im = np.where((Y > 440 + 25 * np.sin(X / 180))[..., None], mix(col("#6d7f45"), col("#4c6236"), noise(30, 20)), im)
+            im = strokes(im, 420, lupin)
         elif key == "coast":
-            ridge(300, 110, 1, "#57705a")
-            d.rectangle([0, 280, w, h], fill="#3f7f8c")
-            for i in range(9):
-                y = 300 + i * 14
-                d.line([(x, y + 5 * math.sin(x / 30 + i * 2)) for x in range(0, w, 8)], fill="#dfe9e6", width=1 + i // 3)
-            d.polygon([(0, 440), (w, 400), (w, h), (0, h)], fill="#d8c69a")
-            for cx, cy, r in ((560, 190, 120), (640, 210, 100), (500, 220, 90)):
-                for _ in range(260):
-                    a, q = random.random() * 6.3, r * random.random() ** .5
-                    x, y = cx + math.cos(a) * q, cy + math.sin(a) * q * .7
-                    d.ellipse([x - 9, y - 7, x + 9, y + 7], fill=random.choice(["#2f4a2c", "#3d5c34", "#a8231f", "#c8322a", "#244023"]))
-            d.line([(560, 400), (575, 260), (620, 220)], fill="#4b3a2c", width=16)
+            im = ridge(190, 90, "#7f9468", "#3f5b45", .22)(im)
+            sea = mix(col("#5bb0b4"), col("#2c6f88"), (400 - Y) / 130) + (noise(160, 5)[..., None] - .5) * 40
+            im = np.where((Y > 270)[..., None], sea, im)
+            shore = 405 - X * .06 + 9 * np.sin(X / 60)
+            for k in range(5):
+                im = mix(im, col("#f4f3ea"), (1 - abs(Y - shore + 6 + k * k * 6 + 3 * np.sin(X / 23 + k)) / (3.2 - k * .5)) * (noise(50, 9) > .35))
+            im = np.where((Y > shore)[..., None], mix(col("#e2d0a4"), col("#b99f6f"), (Y - shore) / 150 + (noise(50, 12) - .5)), im)
+            p = Image.fromarray(np.uint8(np.clip(im, 0, 255)))
+            d = ImageDraw.Draw(p)
+            for q in ([(590, 430), (600, 350), (570, 280), (520, 230)], [(600, 360), (640, 290), (690, 240)], [(596, 330), (610, 250), (600, 190)]):
+                d.line(q, fill="#4a3a2e", width=13, joint="curve")
+            im = np.asarray(p, float)
+            im = blobs(im, [520, 590, 660, 700, 560, 630], [215, 185, 205, 250, 250, 245], [66, 74, 70, 50, 52, 56], ["#1e3324", "#2f4a30", "#47633c", "#8c2420", "#c23a30", "#d9574a"], 330)
         else:
-            ridge(300, 120, 1, "#7f9a5a")
-            ridge(360, 70, .9, "#68863f")
-            d.rectangle([0, 360, w, h], fill="#6f8f3f")
-            for _ in range(70):
-                x, y = random.random() * w, random.uniform(330, h - 20)
-                s = (y - 250) / 22
-                d.ellipse([x - s, y - s * .7, x + s, y + s * .6], fill="#e6e0cf")
-                d.ellipse([x - s * 1.3, y - s * .5, x - s * .7, y + s * .1], fill="#2f2a25")
-        return im.filter(ImageFilter.GaussianBlur(1.6))
+            im = ridge(120, 130, "#97a878", "#566f4e", .25)(im)
+            im = ridge(220, 80, "#9db168", "#5d7a42", .08, scale=340)(im)
+            f = noise(260, 40)
+            im = np.where((Y > 300 + 14 * np.sin(X / 120))[..., None], mix(col("#a4b766"), col("#5f7d3c"), f * .8 + (Y - 330) / 400), im)
+            im = blobs(im, rng.uniform(0, w, 16), rng.normal(300, 8, 16), rng.uniform(8, 22, 16), ["#22361f", "#35502c", "#587040"], 40)
+
+            def post_(d):
+                pass
+            p = Image.fromarray(np.uint8(np.clip(im, 0, 255)))
+            d = ImageDraw.Draw(p)
+            for x, y in sorted(((rng.random() * w, rng.uniform(330, h - 26)) for _ in range(38)), key=lambda q: q[1]):
+                s = (y - 270) / 17
+                d.ellipse([x - s, y + s * .35, x + s * 1.1, y + s * .75], fill="#4f6a33")
+                for q in (-.5, .5):
+                    d.line([(x + q * s, y), (x + q * s, y + s * .65)], fill="#3a332b", width=max(1, int(s * .18)))
+                d.ellipse([x - s, y - s * .62, x + s, y + s * .42], fill="#d9d0b8"), d.ellipse([x - s * .85, y - s * .62, x + s * .8, y + s * .1], fill="#f2ecda")
+                t = 1 if rng.random() < .5 else -1
+                d.ellipse([x + t * s * 1.25 - s * .32, y - s * .35, x + t * s * 1.25 + s * .32, y + s * .15], fill="#4a4038")
+            for i in range(9):
+                x = -20 + i * 98
+                d.line([(x, 505 - i * 2), (x + 2, 430 - i * 2)], fill="#6a5a46", width=8)
+                for k in (18, 38, 58):
+                    d.line([(x, 433 + k - i * 2), (x + 98, 431 + k - i * 2)], fill="#5b5a55", width=2)
+            im = np.asarray(p, float)
+        im = im + (noise(7, 5, 2)[..., None] - .5) * 26          # brush marks
+        out = Image.fromarray(np.uint8(np.clip(im, 0, 255)))
+        return out.filter(ImageFilter.ModeFilter(5)).filter(ImageFilter.GaussianBlur(.6))
     return keep("land_" + key, make)
 
 

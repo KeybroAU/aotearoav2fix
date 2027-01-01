@@ -202,7 +202,7 @@ def mat(key, c, c2=None, *, grain=0.0, scale=6.0, vary=0.5, rough=0.6, rough2=No
     dif = node("BsdfDiffuse")
     L.new(bmp.outputs[0], dif.inputs["Normal"])
     e1, e2 = node("Emission"), node("Emission")
-    dm_ = math_("SUBTRACT", 1.0, math_("MULTIPLY", me, 0.45))     # metal is darker in this kind of shader, its shine does the rest
+    dm_ = math_("SUBTRACT", 1.0, math_("MULTIPLY", me, 0.28))     # metal is darker in this kind of shader, its shine does the rest
     put(e1.inputs[0], mix((0, 0, 0), col, dm_))
     cb = node("CombineColor")
     put(cb.inputs[0], me), put(cb.inputs[1], r), put(cb.inputs[2], a)
@@ -386,8 +386,9 @@ class Prop:
                     uvs[f] = {t[0]: (rm * 2 * math.pi * arc * t[2] / n, (run[j + t[3]] + col) * vs) for t in qq}
         bm.faces.index_update()
         bm.verts.index_update()
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]) if arc >= 1 and (prof[0][0] < 1e-5 or prof[0] == prof[-1]) else None
-        bm.faces.ensure_lookup_table()
+        if arc >= 1 and (prof[0] == prof[-1] or prof[0][0] < 1e-5 > prof[-1][0]) and bm.calc_volume(signed=True) < 0:
+            bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
+            bm.faces.ensure_lookup_table()
         loops = [uvs[f][l.vert] for f in bm.faces for l in f.loops]
         ob = self.add(bm, m, loc, rot, uv=loops, smooth=sm, **kw)
         return ob
@@ -454,7 +455,8 @@ class Prop:
         for i in range(len(a)):
             k = (i + 1) % len(a)
             bm.faces.new([a[k], a[i], b[i], b[k]])
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+        if bm.calc_volume(signed=True) < 0:
+            bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
         if bevel:
             bmesh.ops.bevel(bm, geom=bm.edges[:], offset=bevel, segments=1, profile=0.5, affect="EDGES")
         return self.add(bm, m, loc, rot, smooth=kw.pop("smooth", bevel > 0), **kw)
