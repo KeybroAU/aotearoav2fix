@@ -23,8 +23,8 @@ from smooth_roads import ROOT, road_samples
 from wrp import CELL, GRID, World
 
 LAYERS = Path("P:/maps/aotearoa/data/layers")
-GROWS = re.compile(r"cp_(?:grass_tall|grass|broadleaf_\w+?\d|conifer_\w+?\d)_(nopx|ca)\.paa")
-ANY = re.compile(r"cp_(?:grass_tall|grass|gravel|rock|dirt|broadleaf_\w+?\d|conifer_\w+?\d)_(nopx|ca)\.paa")
+GROWS = re.compile(r"surfaces(?:_bliss)?\\data\\terrain\\(?:cp_(?:grass_tall|grass|broadleaf_\w+?\d|conifer_\w+?\d)|en_(?:grass\d|forest_con))_(nopx|ca)\.paa", re.I)
+ANY = re.compile(r"surfaces(?:_bliss)?\\data\\terrain\\(?:cp_(?:grass_tall|grass|gravel|rock|dirt|broadleaf_\w+?\d|conifer_\w+?\d)|en_(?:grass\d|forest_con))_(nopx|ca)\.paa", re.I)
 SWAPS = {"paved": (ANY, "cp_gravel"), "verge": (GROWS, "cp_gravel")}
 
 
@@ -78,7 +78,7 @@ def main() -> None:
             stem = old.decode().split("\\")[-1][:-6]
             pattern, to = SWAPS[kind]
             text = (LAYERS / f"{stem}.rvmat").read_text(encoding="utf-8")
-            new = pattern.sub(lambda m: f"{to}_{m[1]}.paa", text)
+            new = pattern.sub(lambda m: f"surfaces\\data\\terrain\\{to}_{m[1]}.paa", text)
             if new == text:
                 added[key] = None
             else:

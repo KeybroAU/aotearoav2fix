@@ -14,6 +14,12 @@ Versions follow `MAJOR.MINOR.PATCH`. `VERSION` holds the current one, and `mod/m
 
 ### Fixed
 
+- The country is green. 61,038 orange farm hedges, poplars, willows, fruit trees and scrub bushes are Livonia's summer ones, and the brown grass, orange ferns and fallen beech leaves on the ground are summer grass and green ferns (`tools/summer_plants.py`)
+- The ground uses DayZ's current terrain shader, so strips of the wrong ground no longer cut through the bush (`tools/modern_ground.py`), and the green ground has its own textures that don't shine white in the sun (`tools/make_ground_textures.py`)
+- About 3,700 lone spikes and holes in the ground, up to 9 m tall, are flattened (`tools/clip_spikes.py`)
+- The red, blue and grey roof blocks painted on the ground picture are gone from around 3,944 building spots (`tools/clear_roof_paint.py`)
+- The SH73 level crossing near 13234, 8516 no longer drops 8 m into the railway cutting and straight back out. The railway's steepest stretch there falls from 42% to 15%, and the bumps before the rail bridge near 17900, 14267 are out (`tools/ease_dips.py`)
+- 79 wrecked cars that blocked a highway are parked on its shoulder (`tools/park_wrecks.py`), and the last 3 houses touching a highway are moved back (`tools/clear_highways.py`)
 - The 15 lakes have real water. They had shown a purple placeholder with lettering, over part of each lake only. Banks that were too low to hold a lake are raised with a natural slope, and water stays below roads and houses (`tools/lake_water.py`). Lake blue painted on dry ground round the shores is now the colour of the land beside it (`tools/paint_shores.py`)
 - The Waiouru Ammunition Area stood on the bed of Lake Taupo, up to 10 m under water. It is on level ground west of the lake, with its loot, gas, infected and map label (`tools/move_camp.py`)
 - All 50 set pieces (the wrecked Interislander, base guard towers, tents and bunkers) spawned a second time on top of the ones built into the world. The pack now leaves their spawner file out when the world already has them

@@ -20,9 +20,9 @@ from scipy.spatial import cKDTree
 
 from highways import facing, lines
 from place_nz_models import POS, WRP
-from smooth_roads import ROOT, model_half
+from smooth_roads import ROOT, heights, model_half
 from tidy_roads import Roads, Solids, axis, corners
-from wrp import World, stem
+from wrp import CELL, World, stem
 
 GONE = "<!--gone-->"
 ROOM = 5.6  # metres from the middle of a highway to the nearest wall
@@ -35,7 +35,7 @@ def move_loot(before: World, after: World, text: str) -> tuple[str, dict]:
     now = {o["id"]: o for o in after.objs}
     at = defaultdict(list)
     for o in before.objs:
-        if "\\plants" not in o["path"].lower():
+        if "\\plants" not in o["path"].lower() and not o["path"].startswith("nzbush"):
             at[stem(o)].append(o)
     trees = {k: cKDTree([(o["m"][9], o["m"][11]) for o in v]) for k, v in at.items()}
     n = Counter()
@@ -101,7 +101,7 @@ def main() -> None:
         for way, room in ((near, ROOM), (-near, ROOM), (near, 4.6), (-near, 4.6)):
             if room < ROOM and best is not None:
                 break
-            for along in (0, 6, -6, 12, -12, 18, -18, 26, -26):
+            for along in (0, 6, -6, 12, -12, 18, -18, 26, -26, 34, -34, 44, -44, 56, -56, 70, -70):
                 for step in np.arange(0.5, 40, 0.5):
                     to = np.array([m[9], m[11]]) + way * side * step + t[i] * along
                     if reach(o, *to, road, p, size)[0] < room:
@@ -134,16 +134,40 @@ def main() -> None:
     for o in w.objs:
         if id(o) in out:
             continue
-        if "\\plants" in o["path"].lower() or stem(o).startswith("wall_"):
+        if "\\plants" in o["path"].lower() or o["path"].startswith("nzbush") or stem(o).startswith("wall_"):
             c = np.array([o["m"][9], o["m"][11]])
             if any(abs((c - to) @ ax) < s[0] + 1.5 and abs((c - to) @ np.array([-ax[1], ax[0]])) < s[1] + 1.5 for to, ax, s in landed):
                 continue
         keep.append(o)
     print(len(w.objs) - len(keep), "plants and fence panels cleared from where they now stand")
     w.objs = keep
+    if landed:
+        level(w, landed)
     if "--write" in sys.argv:
         w.save(path)
         print("written", path)
+
+
+def level(w: World, landed: list) -> None:
+    """Flat ground under each building that moved, fading out over 9 m. What stands on that ground goes with it."""
+    old = w.h.astype(np.float64)
+    new = old.copy()
+    for to, ax, size in landed:
+        n = np.array([-ax[1], ax[0]])
+        c0, r0 = (to / CELL).astype(int)
+        for r in range(r0 - 8, r0 + 9):
+            for c in range(c0 - 8, c0 + 9):
+                v = np.array([c * CELL, r * CELL]) - to
+                d = math.hypot(max(abs(v @ ax) - size[0], 0), max(abs(v @ n) - size[1], 0))
+                k = min(max(1 - (d - 5.0) / 9.0, 0), 1)
+                new[r, c] += (w.ground(*to) - old[r, c]) * k
+    lift = heights(new, xy := np.array([(o["m"][9], o["m"][11]) for o in w.objs])) - heights(old, xy)
+    mine = {(float(to[0]), float(to[1])) for to, _, _ in landed}
+    for o, d in zip(w.objs, lift):
+        if abs(d) > 0.01 and (o["m"][9], o["m"][11]) not in mine and "bridge" not in stem(o) and "water" not in stem(o):
+            o["m"][10] += float(d)
+    print("ground levelled under the moved buildings, by up to", round(float(np.abs(new - old).max()), 2), "m")
+    w.h[:] = new.astype(w.h.dtype)
 
 
 def loot(before: str, after: str, src: str, dst: str) -> None:

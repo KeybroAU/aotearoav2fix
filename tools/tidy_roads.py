@@ -87,7 +87,7 @@ def overlap(a: np.ndarray, b: np.ndarray) -> bool:
 class Solids:
     def __init__(self, w: World):
         self.cache: dict = {}
-        self.o = [o for o in w.objs if "\\plants" not in o["path"].lower() and not stem(o).startswith(SOLID_SKIP)]
+        self.o = [o for o in w.objs if "\\plants" not in o["path"].lower() and not o["path"].startswith("nzbush") and not stem(o).startswith(SOLID_SKIP)]
         self.size = [model_half(o["path"], self.cache) or (6.0, 6.0) for o in self.o]
         self.refresh()
 
