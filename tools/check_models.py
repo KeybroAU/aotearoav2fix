@@ -28,7 +28,7 @@ from pathlib import Path
 MAP_DIR = Path(__file__).resolve().parents[1]
 OBJECTS_DIR = MAP_DIR / "source" / "objects"
 FIXES = MAP_DIR / "source" / "model_fixes.json"
-SKIP = {"aotearoa_water_50"}  # shipped with the mod, not on the P: drive
+SKIP = {"aotearoa_water_50", "aotearoa_water_12", "aotearoa_water_6"}  # shipped with the mod, not on the P: drive
 
 
 def model_key(name: str) -> str:

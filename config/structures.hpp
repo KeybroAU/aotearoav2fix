@@ -25,6 +25,16 @@ class Land_aotearoa_water_50: HouseNoDestruct
 	scope = 1;
 	model = "\maps\aotearoa\structures\aotearoa_water_50\aotearoa_water_50.p3d";
 };
+class Land_aotearoa_water_12: HouseNoDestruct
+{
+	scope = 1;
+	model = "\maps\aotearoa\structures\aotearoa_water_12\aotearoa_water_12.p3d";
+};
+class Land_aotearoa_water_6: HouseNoDestruct
+{
+	scope = 1;
+	model = "\maps\aotearoa\structures\aotearoa_water_6\aotearoa_water_6.p3d";
+};
 class Land_hobbit_hole: HouseNoDestruct
 {
 	scope = 1;

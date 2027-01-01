@@ -1814,7 +1814,7 @@ class Names
 	class LabelWaiouruAmmunitionArea
 	{
 		name = "Waiouru Ammunition Area";
-		position[] = {19361.2, 16455.0};
+		position[] = {18786.2, 16480.0};
 		type = "Local";
 		radiusA = 100;
 		radiusB = 100;

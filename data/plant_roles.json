@@ -1,0 +1,14 @@
+{
+ "shelter_pine": ["dz/plants_takistan/tree/t_pinusbrutia_2s", "dz/plants_takistan/tree/t_pinusbrutia_2sb", "dz/plants/tree/t_pinussylvestris_2s"],
+ "shelter_poplar": ["dz/plants/tree/t_populusnigra_3s"],
+ "hedge": ["dz/plants/bush/b_crataeguslaevigata_2s", "dz/plants/bush/b_corylusavellana_1f", "dz/plants/bush/b_prunusspinosa_2s"],
+ "paddock_tree": ["dz/plants/tree/t_quercusrobur_3s", "dz/plants/tree/t_fagussylvatica_2s", "dz/plants/tree/t_populusalba_2s", "dz/plants_takistan/tree/t_pinusbrutia_2s"],
+ "native_tree": ["dz/plants/tree/t_fagussylvatica_2f", "dz/plants/tree/t_fagussylvatica_2s", "dz/plants/tree/t_carpinus_2s", "dz/plants/tree/t_betulapendula_2w"],
+ "native_under": ["dz/plants_takistan/bush/b_cycas_2s", "dz/plants/bush/b_corylusavellana_2s"],
+ "scrub": ["dz/plants/bush/b_prunusspinosa_2s", "dz/plants/bush/b_prunusspinosa_1s", "dz/plants/bush/b_rosacanina_2s", "dz/plants/bush/b_sambucusnigra_1s"],
+ "high_scrub": ["dz/plants/bush/b_rosacanina_1s", "dz/plants/bush/b_prunusspinosa_1s", "dz/plants/bush/b_betulahumilis_1s", "dz/plants_takistan/bush/b_peganumharmala_2s"],
+ "coast_tree": ["dz/plants/tree/t_quercusrobur_2s", "dz/plants/tree/t_carpinus_2s", "dz/plants/tree/t_quercusrobur_1s"],
+ "dune": ["dz/plants_takistan/bush/b_peganumharmala_2s", "dz/plants_takistan/bush/b_peganumharmala_2sb", "dz/plants/bush/b_rosacanina_1s", "dz/plants_takistan/bush/b_cycas_2s"],
+ "waterside": ["dz/plants/tree/t_salixalba_2s", "dz/plants/tree/t_salixalba_2sb"],
+ "orchard": ["dz/plants/tree/t_malusdomestica_2s", "dz/plants/tree/t_prunusdomestica_2s", "dz/plants/tree/t_pyruscommunis_2s"]
+}
