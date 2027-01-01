@@ -4,7 +4,8 @@
     python lay_rail.py [file.wrp] --write    change it
 
 Run after road_banks, which shapes the ground and the approaches. The bridge model carries its own rails, so track stops
-at its ends. Rails sink a little where a road crosses, to keep the bump small. Safe to run again.
+at its ends. Straights use 25 m pieces and bends the 8 m and 4 m ones, so the rails follow the line and no piece sticks out
+at the end of one. Rails sink a little where a road crosses, to keep the bump small. Safe to run again.
 """
 from __future__ import annotations
 
@@ -25,7 +26,11 @@ from wrp import World, stem
 TRACK = "dz\\structures\\rail\\tracks\\rail_track_25.p3d"
 SPAN = "dz\\structures\\rail\\bridges\\rail_bridge_40.p3d"
 DECK = 3.87     # measured in game: the deck is 4.01 above the bridge's origin, and track stands 0.14 above its bed
-LONG = 25.0
+PIECES = [  # length, sharpest turn allowed from one end to the other, how far its middle stands above the 25 m piece's, model
+    (25.0, 9.0, 0.0, TRACK),
+    (8.0, 8.0, -0.08, "dz\\structures\\rail\\tracks\\rail_tracke_8.p3d"),
+    (4.0, 360.0, -0.08, "dz\\structures\\rail\\tracks\\rail_tracke_4.p3d"),
+]
 SINK = 0.11     # at a level crossing
 
 
@@ -34,8 +39,9 @@ def main() -> None:
     w = World(path)
     net = json.loads((ROOT / "source" / "roads.json").read_text(encoding="utf-8"))
     ground = w.h.astype(np.float64)
-    old = [o for o in w.objs if stem(o) in ("rail_track_25", "rail_bridge_40")]
-    w.objs = [o for o in w.objs if stem(o) not in ("rail_track_25", "rail_bridge_40")]
+    ours = {p[3].split("\\")[-1][:-4] for p in PIECES} | {"rail_bridge_40"}
+    old = [o for o in w.objs if stem(o) in ours]
+    w.objs = [o for o in w.objs if stem(o) not in ours]
     ids, tag = max(o["id"] for o in old + w.objs), old[0]["tag"]
     roads = np.vstack([resample(np.array([a[:2] for a in q["points"]], float), 2.0) for q in net["roads"] if len(q["points"]) > 1])
     roads = cKDTree(roads)
@@ -75,20 +81,25 @@ def main() -> None:
                 n = np.arange(0, len(order) - 1 + 1e-9, 0.05)   # fine steps, so pieces meet end to end
                 q = np.c_[tuple(np.interp(n, np.arange(len(order)), p[order, k]) for k in (0, 1))]
                 qy = np.interp(n, np.arange(len(order)), y[order])
+                way = np.degrees(np.unwrap(np.arctan2(*np.gradient(gaussian_filter1d(q, 20, axis=0, mode="nearest"), axis=0).T)))
                 i = 0
-                while i < len(q) - 80:
+                while i < len(q) - 11:                  # up to half a metre may stay open at the very end
                     far = np.hypot(*(q[i:i + 700] - q[i]).T)
-                    hit = np.flatnonzero(far >= LONG - 0.06)
-                    j = i + int(hit[0]) if len(hit) else len(q) - 1
-                    a, b, ya, yb = q[i], q[j], qy[i], qy[j]
-                    d = math.dist(a, b)
-                    if d < LONG - 1.0:                  # the last one reaches back over the one before it
-                        if i == 0:
+                    for long, turn, up, model in PIECES:
+                        hit = np.flatnonzero(far >= long - 0.04)
+                        if len(hit) and np.ptp(way[i:i + int(hit[0]) + 1]) <= turn:
+                            j = i + int(hit[0])
+                            a, b, ya, yb = q[i], q[j], qy[i], qy[j]
                             break
-                        a = b + (a - b) / d * LONG
-                        ya = yb + (ya - yb) / d * LONG
-                    put(TRACK, a, b, ya + RAIL_UP, yb + RAIL_UP)
-                    done["track pieces"] += 1
+                    else:                               # less than the shortest piece is left: reach back over the last one
+                        j = len(q) - 1
+                        b, yb = q[j], qy[j]
+                        k = int(np.flatnonzero(np.hypot(*(q - b).T)[:i + 1] >= long)[-1]) if i else 0
+                        a, ya = q[k], qy[k]
+                        if not i:
+                            break
+                    put(model, a, b, ya + RAIL_UP + up, yb + RAIL_UP + up)
+                    done[f"{long:g} m pieces"] += 1
                     i = j
             at = hi or 0
     w.objs += new

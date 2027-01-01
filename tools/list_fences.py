@@ -1,4 +1,4 @@
-"""Write data/fences.txt, the fences and railings that scripts/5_Mission/AotearoaFences.c draws.
+"""Write data/fences.txt, the fences, railings and short track pieces that scripts/5_Mission/AotearoaFences.c draws.
 
     python list_fences.py [file.wrp]
 
@@ -15,7 +15,8 @@ from place_nz_models import WRP
 from smooth_roads import ROOT
 from wrp import World, stem
 
-DRAWN = ("wall_wood2_5_nolc", "wall_woodf_5", "wall_railing_1")
+DRAWN = ("wall_wood2_5_nolc", "wall_woodf_5", "wall_railing_1", "rail_tracke_8", "rail_tracke_4",
+         "nz_servo_sign", "nz_servo_sign_kp", "nz_servo_sign_zed", "nz_servo_sign_puk", "nz_servo_skip", "nz_mine_wheel")
 
 
 def main() -> None:
@@ -28,7 +29,7 @@ def main() -> None:
         if o["path"] not in models:
             models.append(o["path"])
         m = o["m"]
-        pitch = math.asin(max(-1.0, min(1.0, m[7])))
+        pitch = -math.asin(max(-1.0, min(1.0, m[7])))    # the game counts nose down as positive
         roll = -math.asin(max(-1.0, min(1.0, m[1] / max(math.cos(pitch), 0.1))))
         yaw = math.degrees(math.atan2(m[6], m[8]))
         cells[int(m[9] // 100) * 1000 + int(m[11] // 100)].append(

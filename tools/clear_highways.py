@@ -73,7 +73,7 @@ def main() -> None:
     ways = [c["p"] for c in lines(net)]
     p, t = np.vstack(ways), np.vstack([facing(q) for q in ways])
     road = cKDTree(p)
-    track = cKDTree([(o["m"][9] + k * o["m"][6], o["m"][11] + k * o["m"][8]) for o in w.objs if stem(o) == "rail_track_25" for k in np.arange(-12, 13, 3)])
+    track = cKDTree([(o["m"][9] + k * o["m"][6], o["m"][11] + k * o["m"][8]) for o in w.objs if stem(o).startswith("rail_track") for k in np.arange(-12, 13, 3)])
     solids, streets = Solids(w), Roads()
     landed, out = [], set()
 

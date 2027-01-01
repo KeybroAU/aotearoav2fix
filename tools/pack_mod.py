@@ -591,15 +591,17 @@ def merge_nz_proto(target: Path) -> list[str]:
     if not target.exists():
         return []
     text = target.read_text(encoding="utf-8")
-    added = 0
+    one = r' *<group name="(%s)"(?:[^>]*/>|[^>]*[^/]>.*?</group>)'
+    found = 0
     for pack in NZ_PACKS:
         for src in sorted((pack / "server").glob("mapgroupproto_*.xml")):
-            for g, name in re.findall(r'( *<group name="(\w+)".*?</group>)', src.read_text(encoding="utf-8"), flags=re.S):
-                if f'name="{name}"' not in text:
-                    text = text.replace("</prototype>", g + "\n</prototype>", 1)
-                    added += 1
+            for m in re.finditer(one % r"\w+", src.read_text(encoding="utf-8"), flags=re.S):
+                found += 1      # the pack's own loot list wins, so a building already there gets the new one
+                text, had = re.subn(one % m[1], lambda _: m[0], text, count=1, flags=re.S)
+                if not had:
+                    text = text.replace("</prototype>", m[0] + "\n</prototype>", 1)
     target.write_text(text, encoding="utf-8")
-    return [] if added else ["No loot groups found for the NZ building packs."]
+    return [] if found else ["No loot groups found for the NZ building packs."]
 
 
 def merge_mapgroupproto(gen: Path, dest: Path) -> list[str]:

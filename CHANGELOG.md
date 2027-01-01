@@ -11,9 +11,13 @@ Versions follow `MAJOR.MINOR.PATCH`. `VERSION` holds the current one, and `mod/m
 - `tools/wrp.py` reads and writes the world file, and `docs/DOWNLOADED_MODELS.md` lists the licence of every downloaded model
 - The empty countryside is filled in. Land with nothing on it falls from 40% to 8%: 153 farms and stations and 13 back-country huts with loot and infected, 6,427 panels of yard fence, and about 216,000 hedge, shelterbelt, orchard, scrub, dune, riverside and rock pieces (`tools/fill_land.py`). Which model each kind of plant uses is listed in `data/plant_roles.json`, so native trees can be swapped in without changing the layout
 - The bush is New Zealand bush. 443,801 European trees and bushes are swapped for Kiwide's native plants (rimu, kohuhu, manuka, punga, totara, cabbage trees, ferns, flax, toetoe, karamu, kowhai, pohutukawa on northern shores and 21 kauri in the far north), and 169,310 more ferns, pungas and young trees fill the gaps between them. The DayZ pines, farm hedges, poplars and orchards stay (`tools/native_bush.py`, shares in `data/native_mix.json`). The plants are packed beside the map from a folder listed in `AOTEAROA_NZ_PACKS`
+- New NZ buildings on level lots facing the road: 18 service stations, ten gang pads, eight townhouse rows, 16 brick houses, three Dunedin houses, two gold mines and an A380 at Auckland Airport (`tools/place_new_buildings.py`). NZ police cars replace the DayZ ones at all 66 police wrecks. Random spawn spots on the new lots are gone (`tools/clear_spawns.py`)
 
 ### Fixed
 
+- Loot in the NZ buildings and the Sky Tower lands on its shelves and floors. It was a quarter turn off, and some fell outside the walls. `tools/pack_mod.py` now takes each building's loot list from its own pack
+- The ground picture is a natural green instead of blue-green on 914 tiles (`tools/green_ground.py`)
+- Railway bends are laid in 4 m and 8 m pieces that follow the curve, and 11 stations are off the tracks (`tools/lay_rail.py`, `tools/seat_stations.py`). Script-drawn fences, railings and track lean the right way on slopes (`tools/list_fences.py`)
 - The country is green. 61,038 orange farm hedges, poplars, willows, fruit trees and scrub bushes are Livonia's summer ones, and the brown grass, orange ferns and fallen beech leaves on the ground are summer grass and green ferns (`tools/summer_plants.py`)
 - The ground uses DayZ's current terrain shader, so strips of the wrong ground no longer cut through the bush (`tools/modern_ground.py`), and the green ground has its own textures that don't shine white in the sun (`tools/make_ground_textures.py`)
 - About 3,700 lone spikes and holes in the ground, up to 9 m tall, are flattened (`tools/clip_spikes.py`)

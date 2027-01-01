@@ -121,7 +121,7 @@ def main() -> None:
             continue
         if "water" in name:
             continue
-        if name == "rail_track_25":
+        if name.startswith("rail_track"):
             continue
         if "bridge" in name or "harbour" in name or "ferry" in name or name.startswith("ship_"):
             size = model_half(o["path"], cache) or (20.0, 20.0)
@@ -239,7 +239,7 @@ def main() -> None:
         if "water" in name or "bridge" in name or "harbour" in name or "ferry" in name or name.startswith("ship_"):
             continue
         m = o["m"]
-        if name == "rail_track_25":  # lies on the ground between its two ends, except where it reaches out to a bridge
+        if name.startswith("rail_track"):  # lies on the ground between its two ends, except where it reaches out to a bridge
             f = math.hypot(m[6], m[8]) or 1.0
             ux, uz = m[6] / f, m[8] / f
             ends = np.array([(m[9] + k * 12.5 * ux, m[11] + k * 12.5 * uz) for k in (-1, 1)])

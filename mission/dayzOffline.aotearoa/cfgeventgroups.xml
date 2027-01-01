@@ -7,8 +7,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="-2.681" z="1.747" a="303.085"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="3.263" z="-6.900" a="309.081"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-7.630" z="0.197" a="316.333"/>
-        <child type="Land_Wreck_sed01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-0.178" z="-9.432" a="243.085"/>
-        <child type="Land_Wreck_sed01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-10.067" z="-5.376" a="53.085"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-0.178" z="-9.432" a="243.085"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-10.067" z="-5.376" a="53.085"/>
         <child type="Land_Wreck_offroad02_aban1_DE" deloot="1" lootmax="3" lootmin="2" x="6.394" z="6.576" a="219.158"/>
         <child type="Land_wreck_truck01_aban1_orange_DE" deloot="1" lootmax="3" lootmin="2" x="10.450" z="12.884" a="207.743"/>
     </group>
@@ -17,8 +17,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="3.200" z="0.000" a="90.000"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-6.500" z="4.000" a="84.436"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="6.500" z="4.000" a="82.928"/>
-        <child type="Land_Wreck_sed01_aban2_police_DE" deloot="1" lootmax="4" lootmin="2" x="-5.000" z="8.000" a="30.000"/>
-        <child type="Land_Wreck_sed01_aban2_police_DE" deloot="1" lootmax="4" lootmin="2" x="5.500" z="10.000" a="200.000"/>
+        <child type="Land_nz_police_car_crash_DE" deloot="1" lootmax="4" lootmin="2" x="-5.000" z="8.000" a="30.000"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="5.500" z="10.000" a="200.000"/>
         <child type="Land_Wreck_offroad02_aban1_DE" deloot="1" lootmax="3" lootmin="2" x="-1.665" z="-9.000" a="358.202"/>
         <child type="Land_Wreck_sed01_aban2_black_DE" deloot="1" lootmax="3" lootmin="2" x="-1.461" z="-16.500" a="0.673"/>
     </group>
@@ -27,8 +27,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="2.291" z="2.234" a="45.719"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-7.446" z="-1.674" a="58.875"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="1.861" z="7.402" a="31.621"/>
-        <child type="Land_Wreck_hb01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-9.165" z="2.237" a="345.719"/>
-        <child type="Land_Wreck_sed01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-3.044" z="10.999" a="155.719"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-9.165" z="2.237" a="345.719"/>
+        <child type="Land_nz_police_car_crash_DE" deloot="1" lootmax="4" lootmin="2" x="-3.044" z="10.999" a="155.719"/>
         <child type="Land_Wreck_hb01_aban2_green_DE" deloot="1" lootmax="3" lootmin="2" x="4.945" z="-7.749" a="315.085"/>
         <child type="Land_wreck_truck01_aban1_orange_DE" deloot="1" lootmax="3" lootmin="2" x="10.260" z="-13.041" a="309.918"/>
     </group>
@@ -37,8 +37,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="-2.835" z="1.484" a="297.621"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="3.905" z="-6.558" a="311.667"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-7.614" z="-0.531" a="287.195"/>
-        <child type="Land_Wreck_hb01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="0.721" z="-9.406" a="237.621"/>
-        <child type="Land_Wreck_hb01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-9.509" z="-6.310" a="47.621"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="0.721" z="-9.406" a="237.621"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-9.509" z="-6.310" a="47.621"/>
         <child type="Land_Wreck_hb02_aban2_black_DE" deloot="1" lootmax="3" lootmin="2" x="5.813" z="7.116" a="215.543"/>
         <child type="Land_Wreck_offroad02_aban1_DE" deloot="1" lootmax="3" lootmin="2" x="9.014" z="13.906" a="201.793"/>
     </group>
@@ -47,8 +47,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="2.066" z="-2.443" a="139.781"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-1.143" z="7.546" a="151.045"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="7.251" z="-2.380" a="131.255"/>
-        <child type="Land_Wreck_hb01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="2.880" z="8.984" a="79.781"/>
-        <child type="Land_Wreck_sed01_aban2_police_DE" deloot="1" lootmax="4" lootmin="2" x="11.187" z="2.258" a="249.781"/>
+        <child type="Land_nz_police_car_crash_DE" deloot="1" lootmax="4" lootmin="2" x="2.880" z="8.984" a="79.781"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="11.187" z="2.258" a="249.781"/>
         <child type="Land_wreck_truck01_aban1_orange_DE" deloot="1" lootmax="3" lootmin="2" x="-7.845" z="-4.662" a="47.529"/>
         <child type="Land_Wreck_sed02_aban1_grey_DE" deloot="1" lootmax="3" lootmin="2" x="-13.547" z="-9.534" a="47.897"/>
         <child type="Land_Wreck_sed02_aban2_yellow_DE" deloot="1" lootmax="3" lootmin="2" x="-19.306" z="-14.338" a="42.576"/>
@@ -58,8 +58,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="-2.229" z="2.296" a="315.852"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="1.657" z="-7.450" a="329.483"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-7.398" z="1.878" a="326.516"/>
-        <child type="Land_Wreck_sed01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-2.258" z="-9.160" a="255.852"/>
-        <child type="Land_Wreck_sed01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-11.006" z="-3.019" a="65.852"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-2.258" z="-9.160" a="255.852"/>
+        <child type="Land_nz_police_car_crash_DE" deloot="1" lootmax="4" lootmin="2" x="-11.006" z="-3.019" a="65.852"/>
         <child type="Land_Wreck_sed01_aban2_black_DE" deloot="1" lootmax="3" lootmin="2" x="7.556" z="5.138" a="228.414"/>
         <child type="Land_Wreck_sed01_aban1_white_DE" deloot="1" lootmax="3" lootmin="2" x="13.371" z="9.915" a="220.022"/>
         <child type="Land_Wreck_sed02_aban1_grey_DE" deloot="1" lootmax="3" lootmin="2" x="18.489" z="15.411" a="223.766"/>
@@ -69,8 +69,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="1.408" z="2.874" a="26.106"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-6.452" z="-4.077" a="13.525"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-0.732" z="7.597" a="18.923"/>
-        <child type="Land_Wreck_hb01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-9.384" z="-0.970" a="326.106"/>
-        <child type="Land_Wreck_hb01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-6.560" z="9.339" a="136.106"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-9.384" z="-0.970" a="326.106"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-6.560" z="9.339" a="136.106"/>
         <child type="Land_Wreck_offroad02_aban2_DE" deloot="1" lootmax="3" lootmin="2" x="7.137" z="-5.888" a="296.066"/>
         <child type="Land_Wreck_offroad02_aban1_DE" deloot="1" lootmax="3" lootmin="2" x="13.996" z="-8.935" a="289.748"/>
         <child type="Land_Wreck_offroad02_aban2_DE" deloot="1" lootmax="3" lootmin="2" x="20.618" z="-12.466" a="302.328"/>
@@ -80,8 +80,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="-0.000" z="3.200" a="0.000"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-4.000" z="-6.500" a="6.520"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-4.000" z="6.500" a="348.817"/>
-        <child type="Land_Wreck_hb01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-8.000" z="-5.000" a="300.000"/>
-        <child type="Land_Wreck_sed01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-10.000" z="5.500" a="110.000"/>
+        <child type="Land_nz_police_car_crash_DE" deloot="1" lootmax="4" lootmin="2" x="-8.000" z="-5.000" a="300.000"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-10.000" z="5.500" a="110.000"/>
         <child type="Land_Wreck_sed02_aban1_red_DE" deloot="1" lootmax="3" lootmin="2" x="9.000" z="-2.127" a="264.738"/>
         <child type="Land_Wreck_offroad02_aban1_DE" deloot="1" lootmax="3" lootmin="2" x="16.500" z="-2.135" a="277.141"/>
     </group>
@@ -90,8 +90,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="3.061" z="-0.932" a="106.928"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-5.054" z="5.719" a="92.074"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="7.383" z="1.934" a="116.356"/>
-        <child type="Land_Wreck_sed01_aban2_police_DE" deloot="1" lootmax="4" lootmin="2" x="-2.454" z="9.109" a="46.928"/>
-        <child type="Land_Wreck_sed01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="8.173" z="7.965" a="216.928"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-2.454" z="9.109" a="46.928"/>
+        <child type="Land_nz_police_car_crash_DE" deloot="1" lootmax="4" lootmin="2" x="8.173" z="7.965" a="216.928"/>
         <child type="Land_Wreck_sed02_aban1_red_DE" deloot="1" lootmax="3" lootmin="2" x="-4.024" z="-8.183" a="11.636"/>
         <child type="Land_Wreck_offroad02_aban2_DE" deloot="1" lootmax="3" lootmin="2" x="-6.877" z="-15.154" a="22.552"/>
         <child type="Land_Wreck_hb02_aban1_red_DE" deloot="1" lootmax="3" lootmin="2" x="-8.714" z="-22.435" a="10.037"/>
@@ -101,8 +101,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="2.198" z="2.326" a="43.372"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-7.371" z="-1.978" a="40.911"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="1.556" z="7.472" a="38.160"/>
-        <child type="Land_Wreck_sed01_aban2_police_DE" deloot="1" lootmax="4" lootmin="2" x="-9.249" z="1.859" a="343.372"/>
-        <child type="Land_Wreck_hb01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-3.492" z="10.865" a="153.372"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-9.249" z="1.859" a="343.372"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-3.492" z="10.865" a="153.372"/>
         <child type="Land_Wreck_offroad02_aban2_DE" deloot="1" lootmax="3" lootmin="2" x="5.108" z="-7.699" a="311.862"/>
         <child type="Land_Wreck_offroad02_aban1_DE" deloot="1" lootmax="3" lootmin="2" x="10.873" z="-12.518" a="310.588"/>
         <child type="Land_Wreck_offroad02_aban2_DE" deloot="1" lootmax="3" lootmin="2" x="16.465" z="-17.520" a="307.550"/>
@@ -112,8 +112,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="-1.464" z="2.846" a="332.779"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-0.584" z="-7.610" a="339.513"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-6.530" z="3.950" a="336.709"/>
-        <child type="Land_Wreck_hb01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-4.827" z="-8.106" a="272.779"/>
-        <child type="Land_Wreck_sed01_aban2_police_DE" deloot="1" lootmax="4" lootmin="2" x="-11.408" z="0.317" a="82.779"/>
+        <child type="Land_nz_police_car_crash_DE" deloot="1" lootmax="4" lootmin="2" x="-4.827" z="-8.106" a="272.779"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-11.408" z="0.317" a="82.779"/>
         <child type="Land_Wreck_offroad02_aban2_DE" deloot="1" lootmax="3" lootmin="2" x="8.971" z="2.236" a="237.690"/>
         <child type="Land_Wreck_sed01_aban1_white_DE" deloot="1" lootmax="3" lootmin="2" x="15.508" z="5.924" a="245.639"/>
         <child type="Land_Wreck_sed01_aban1_white_DE" deloot="1" lootmax="3" lootmin="2" x="22.285" z="9.145" a="243.006"/>
@@ -123,8 +123,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="-3.171" z="0.427" a="277.664"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="5.908" z="-4.831" a="268.498"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-6.975" z="-3.097" a="286.620"/>
-        <child type="Land_Wreck_sed01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="3.888" z="-8.595" a="217.664"/>
-        <child type="Land_Wreck_sed01_aban2_police_DE" deloot="1" lootmax="4" lootmin="2" x="-6.784" z="-9.177" a="27.664"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="3.888" z="-8.595" a="217.664"/>
+        <child type="Land_nz_police_car_crash_DE" deloot="1" lootmax="4" lootmin="2" x="-6.784" z="-9.177" a="27.664"/>
         <child type="Land_Wreck_hb01_aban1_blue_DE" deloot="1" lootmax="3" lootmin="2" x="3.311" z="8.636" a="195.310"/>
         <child type="Land_Wreck_hb02_aban1_red_DE" deloot="1" lootmax="3" lootmin="2" x="3.915" z="16.122" a="189.668"/>
     </group>
@@ -133,8 +133,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="3.200" z="0.000" a="90.000"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-6.500" z="4.000" a="91.726"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="6.500" z="4.000" a="77.598"/>
-        <child type="Land_Wreck_hb01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-5.000" z="8.000" a="30.000"/>
-        <child type="Land_Wreck_sed01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="5.500" z="10.000" a="200.000"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-5.000" z="8.000" a="30.000"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="5.500" z="10.000" a="200.000"/>
         <child type="Land_Wreck_sed01_aban2_black_DE" deloot="1" lootmax="3" lootmin="2" x="-2.139" z="-9.000" a="355.663"/>
         <child type="Land_Wreck_hb02_aban2_black_DE" deloot="1" lootmax="3" lootmin="2" x="-2.098" z="-16.500" a="0.940"/>
         <child type="Land_Wreck_sed02_aban1_grey_DE" deloot="1" lootmax="3" lootmin="2" x="-1.955" z="-24.000" a="359.584"/>
@@ -144,8 +144,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="-1.983" z="-2.512" a="218.282"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="7.167" z="2.624" a="223.690"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-0.887" z="-7.580" a="206.526"/>
-        <child type="Land_Wreck_sed01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="9.377" z="-1.031" a="158.282"/>
-        <child type="Land_Wreck_sed01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="4.442" z="-10.513" a="328.282"/>
+        <child type="Land_nz_police_car_crash_DE" deloot="1" lootmax="4" lootmin="2" x="9.377" z="-1.031" a="158.282"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="4.442" z="-10.513" a="328.282"/>
         <child type="Land_Wreck_hb02_aban2_black_DE" deloot="1" lootmax="3" lootmin="2" x="-5.964" z="6.971" a="133.208"/>
         <child type="Land_Wreck_sed02_aban2_yellow_DE" deloot="1" lootmax="3" lootmin="2" x="-11.969" z="11.468" a="131.433"/>
         <child type="Land_Wreck_hb02_aban2_black_DE" deloot="1" lootmax="3" lootmin="2" x="-17.944" z="16.003" a="120.602"/>
@@ -155,8 +155,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="-0.780" z="3.103" a="345.892"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-2.295" z="-7.279" a="350.411"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-5.464" z="5.329" a="342.913"/>
-        <child type="Land_Wreck_sed01_aban2_police_DE" deloot="1" lootmax="4" lootmin="2" x="-6.540" z="-6.799" a="285.892"/>
-        <child type="Land_Wreck_sed01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-11.039" z="2.897" a="95.892"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-6.540" z="-6.799" a="285.892"/>
+        <child type="Land_nz_police_car_crash_DE" deloot="1" lootmax="4" lootmin="2" x="-11.039" z="2.897" a="95.892"/>
         <child type="Land_Wreck_sed01_aban1_white_DE" deloot="1" lootmax="3" lootmin="2" x="9.251" z="0.113" a="253.615"/>
         <child type="Land_Wreck_sed02_aban1_red_DE" deloot="1" lootmax="3" lootmin="2" x="16.409" z="2.405" a="259.479"/>
     </group>
@@ -165,8 +165,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="-0.000" z="3.200" a="0.000"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-4.000" z="-6.500" a="349.724"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-4.000" z="6.500" a="11.725"/>
-        <child type="Land_Wreck_hb01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-8.000" z="-5.000" a="300.000"/>
-        <child type="Land_Wreck_hb01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-10.000" z="5.500" a="110.000"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-8.000" z="-5.000" a="300.000"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-10.000" z="5.500" a="110.000"/>
         <child type="Land_Wreck_sed02_aban1_red_DE" deloot="1" lootmax="3" lootmin="2" x="9.000" z="-1.584" a="264.905"/>
         <child type="Land_Wreck_sed02_aban2_yellow_DE" deloot="1" lootmax="3" lootmin="2" x="16.500" z="-1.470" a="277.184"/>
     </group>
@@ -175,8 +175,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="-2.288" z="2.237" a="314.352"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="1.852" z="-7.404" a="311.961"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-7.444" z="1.684" a="309.519"/>
-        <child type="Land_Wreck_hb01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-2.017" z="-9.216" a="254.352"/>
-        <child type="Land_Wreck_sed01_aban2_police_DE" deloot="1" lootmax="4" lootmin="2" x="-10.923" z="-3.306" a="64.352"/>
+        <child type="Land_nz_police_car_crash_DE" deloot="1" lootmax="4" lootmin="2" x="-2.017" z="-9.216" a="254.352"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-10.923" z="-3.306" a="64.352"/>
         <child type="Land_Wreck_offroad02_aban2_DE" deloot="1" lootmax="3" lootmin="2" x="7.772" z="4.988" a="220.235"/>
         <child type="Land_Wreck_sed02_aban1_grey_DE" deloot="1" lootmax="3" lootmin="2" x="12.807" z="10.555" a="227.525"/>
     </group>
@@ -185,8 +185,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="-2.493" z="2.006" a="308.830"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="2.556" z="-7.192" a="315.038"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-7.572" z="0.960" a="320.812"/>
-        <child type="Land_Wreck_sed01_aban2_police_DE" deloot="1" lootmax="4" lootmin="2" x="-1.121" z="-9.367" a="248.830"/>
-        <child type="Land_Wreck_hb01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-10.555" z="-4.342" a="58.830"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-1.121" z="-9.367" a="248.830"/>
+        <child type="Land_nz_police_car_crash_DE" deloot="1" lootmax="4" lootmin="2" x="-10.555" z="-4.342" a="58.830"/>
         <child type="Land_Wreck_hb02_aban2_black_DE" deloot="1" lootmax="3" lootmin="2" x="7.155" z="5.795" a="225.317"/>
         <child type="Land_Wreck_hb02_aban2_black_DE" deloot="1" lootmax="3" lootmin="2" x="11.466" z="11.952" a="218.528"/>
     </group>
@@ -195,8 +195,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="3.200" z="0.054" a="89.037"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-6.566" z="3.890" a="94.740"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="6.432" z="4.109" a="74.508"/>
-        <child type="Land_Wreck_sed01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-5.134" z="7.915" a="29.037"/>
-        <child type="Land_Wreck_sed01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="5.331" z="10.091" a="199.037"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-5.134" z="7.915" a="29.037"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="5.331" z="10.091" a="199.037"/>
         <child type="Land_Wreck_hb01_aban1_blue_DE" deloot="1" lootmax="3" lootmin="2" x="-1.487" z="-9.026" a="355.538"/>
         <child type="Land_wreck_truck01_aban1_orange_DE" deloot="1" lootmax="3" lootmin="2" x="-1.376" z="-16.525" a="2.567"/>
         <child type="Land_Wreck_sed02_aban1_grey_DE" deloot="1" lootmax="3" lootmin="2" x="-1.318" z="-24.026" a="1.996"/>
@@ -206,8 +206,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="-3.196" z="-0.163" a="267.083"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="6.695" z="-3.664" a="268.610"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-6.288" z="-4.326" a="274.324"/>
-        <child type="Land_Wreck_hb01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="5.401" z="-7.735" a="207.083"/>
-        <child type="Land_Wreck_sed01_aban2_police_DE" deloot="1" lootmax="4" lootmin="2" x="-4.984" z="-10.267" a="17.083"/>
+        <child type="Land_nz_police_car_crash_DE" deloot="1" lootmax="4" lootmin="2" x="5.401" z="-7.735" a="207.083"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-4.984" z="-10.267" a="17.083"/>
         <child type="Land_Wreck_sed02_aban1_red_DE" deloot="1" lootmax="3" lootmin="2" x="1.465" z="9.086" a="171.003"/>
         <child type="Land_Wreck_hb01_aban2_green_DE" deloot="1" lootmax="3" lootmin="2" x="0.835" z="16.564" a="171.530"/>
         <child type="Land_wreck_truck01_aban1_orange_DE" deloot="1" lootmax="3" lootmin="2" x="0.454" z="24.054" a="183.592"/>
@@ -217,8 +217,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="1.353" z="2.900" a="25.017"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-6.373" z="-4.199" a="12.135"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-0.876" z="7.582" a="24.062"/>
-        <child type="Land_Wreck_hb01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-9.364" z="-1.148" a="325.017"/>
-        <child type="Land_Wreck_sed01_aban2_police_DE" deloot="1" lootmax="4" lootmin="2" x="-6.736" z="9.213" a="135.017"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-9.364" z="-1.148" a="325.017"/>
+        <child type="Land_nz_police_car_crash_DE" deloot="1" lootmax="4" lootmin="2" x="-6.736" z="9.213" a="135.017"/>
         <child type="Land_wreck_truck01_aban1_orange_DE" deloot="1" lootmax="3" lootmin="2" x="7.523" z="-5.162" a="290.394"/>
         <child type="Land_Wreck_hb01_aban1_blue_DE" deloot="1" lootmax="3" lootmin="2" x="14.194" z="-8.602" a="299.368"/>
     </group>
@@ -227,8 +227,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="2.239" z="2.286" a="44.397"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-7.406" z="-1.846" a="44.125"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="1.690" z="7.443" a="50.452"/>
-        <child type="Land_Wreck_sed01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-9.214" z="2.024" a="344.397"/>
-        <child type="Land_Wreck_sed01_aban2_police_DE" deloot="1" lootmax="4" lootmin="2" x="-3.297" z="10.926" a="154.397"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-9.214" z="2.024" a="344.397"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-3.297" z="10.926" a="154.397"/>
         <child type="Land_Wreck_sed02_aban1_red_DE" deloot="1" lootmax="3" lootmin="2" x="5.089" z="-7.667" a="306.983"/>
         <child type="Land_Wreck_sed02_aban1_red_DE" deloot="1" lootmax="3" lootmin="2" x="10.361" z="-13.002" a="315.444"/>
     </group>
@@ -237,8 +237,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="0.031" z="3.200" a="0.548"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-4.062" z="-6.461" a="358.299"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-3.938" z="6.538" a="10.250"/>
-        <child type="Land_Wreck_hb01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-8.047" z="-4.923" a="300.548"/>
-        <child type="Land_Wreck_sed01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-9.947" z="5.595" a="110.548"/>
+        <child type="Land_nz_police_car_crash_DE" deloot="1" lootmax="4" lootmin="2" x="-8.047" z="-4.923" a="300.548"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-9.947" z="5.595" a="110.548"/>
         <child type="Land_Wreck_hb01_aban1_blue_DE" deloot="1" lootmax="3" lootmin="2" x="8.984" z="-1.698" a="275.429"/>
         <child type="Land_Wreck_offroad02_aban2_DE" deloot="1" lootmax="3" lootmin="2" x="16.482" z="-1.929" a="274.849"/>
     </group>
@@ -247,8 +247,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="-2.263" z="-2.263" a="225.000"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="7.425" z="1.768" a="231.087"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-1.768" z="-7.425" a="238.580"/>
-        <child type="Land_Wreck_sed01_aban2_police_DE" deloot="1" lootmax="4" lootmin="2" x="9.192" z="-2.121" a="165.000"/>
-        <child type="Land_Wreck_hb01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="3.182" z="-10.960" a="335.000"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="9.192" z="-2.121" a="165.000"/>
+        <child type="Land_nz_police_car_crash_DE" deloot="1" lootmax="4" lootmin="2" x="3.182" z="-10.960" a="335.000"/>
         <child type="Land_Wreck_sed02_aban1_red_DE" deloot="1" lootmax="3" lootmin="2" x="-4.864" z="7.864" a="136.227"/>
         <child type="Land_Wreck_hb01_aban2_green_DE" deloot="1" lootmax="3" lootmin="2" x="-10.135" z="13.199" a="140.574"/>
         <child type="Land_Wreck_sed02_aban1_red_DE" deloot="1" lootmax="3" lootmin="2" x="-15.579" z="18.362" a="135.509"/>
@@ -258,8 +258,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="2.082" z="2.430" a="40.587"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-7.267" z="-2.334" a="54.215"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="1.191" z="7.539" a="29.299"/>
-        <child type="Land_Wreck_sed01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-9.328" z="1.408" a="340.587"/>
-        <child type="Land_Wreck_sed01_aban2_police_DE" deloot="1" lootmax="4" lootmin="2" x="-4.016" z="10.683" a="150.587"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-9.328" z="1.408" a="340.587"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-4.016" z="10.683" a="150.587"/>
         <child type="Land_Wreck_offroad02_aban2_DE" deloot="1" lootmax="3" lootmin="2" x="5.661" z="-7.225" a="306.235"/>
         <child type="Land_Wreck_offroad02_aban1_DE" deloot="1" lootmax="3" lootmin="2" x="11.299" z="-12.172" a="305.394"/>
         <child type="Land_Wreck_sed02_aban1_red_DE" deloot="1" lootmax="3" lootmin="2" x="17.299" z="-16.697" a="313.578"/>
@@ -269,8 +269,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="-0.117" z="-3.198" a="182.092"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="4.235" z="6.350" a="175.308"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="3.760" z="-6.642" a="192.887"/>
-        <child type="Land_Wreck_sed01_aban2_police_DE" deloot="1" lootmax="4" lootmin="2" x="8.177" z="4.705" a="122.092"/>
-        <child type="Land_Wreck_sed01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="9.793" z="-5.861" a="292.092"/>
+        <child type="Land_nz_police_car_crash_DE" deloot="1" lootmax="4" lootmin="2" x="8.177" z="4.705" a="122.092"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="9.793" z="-5.861" a="292.092"/>
         <child type="Land_Wreck_sed02_aban1_grey_DE" deloot="1" lootmax="3" lootmin="2" x="-8.941" z="1.774" a="96.524"/>
         <child type="Land_Wreck_hb02_aban2_black_DE" deloot="1" lootmax="3" lootmin="2" x="-16.424" z="2.389" a="86.379"/>
         <child type="Land_Wreck_offroad02_aban1_DE" deloot="1" lootmax="3" lootmin="2" x="-23.905" z="3.039" a="85.324"/>
@@ -280,8 +280,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="0.000" z="-3.200" a="180.000"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="4.000" z="6.500" a="177.113"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="4.000" z="-6.500" a="177.483"/>
-        <child type="Land_Wreck_sed01_aban2_police_DE" deloot="1" lootmax="4" lootmin="2" x="8.000" z="5.000" a="120.000"/>
-        <child type="Land_Wreck_sed01_aban2_police_DE" deloot="1" lootmax="4" lootmin="2" x="10.000" z="-5.500" a="290.000"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="8.000" z="5.000" a="120.000"/>
+        <child type="Land_nz_police_car_crash_DE" deloot="1" lootmax="4" lootmin="2" x="10.000" z="-5.500" a="290.000"/>
         <child type="Land_Wreck_sed02_aban1_red_DE" deloot="1" lootmax="3" lootmin="2" x="-9.000" z="1.861" a="83.230"/>
         <child type="Land_Wreck_sed02_aban2_yellow_DE" deloot="1" lootmax="3" lootmin="2" x="-16.500" z="1.888" a="96.149"/>
     </group>
@@ -290,8 +290,8 @@
         <child type="StaticObj_Roadblock_Wood_Long_DE" spawnsecondary="false" x="-2.228" z="-2.297" a="224.121"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="7.397" z="1.881" a="232.245"/>
         <child type="StaticObj_Roadblock_Wood_Small_DE" spawnsecondary="false" x="-1.654" z="-7.451" a="238.405"/>
-        <child type="Land_Wreck_sed01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="9.224" z="-1.980" a="164.121"/>
-        <child type="Land_Wreck_sed01_aban2_police_DE" deloot="1" lootmax="4" lootmin="2" x="3.350" z="-10.910" a="334.121"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="9.224" z="-1.980" a="164.121"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="3.350" z="-10.910" a="334.121"/>
         <child type="Land_Wreck_sed01_aban2_black_DE" deloot="1" lootmax="3" lootmin="2" x="-5.419" z="7.340" a="134.793"/>
         <child type="Land_Wreck_hb01_aban1_blue_DE" deloot="1" lootmax="3" lootmin="2" x="-10.427" z="12.949" a="140.025"/>
     </group>
@@ -490,7 +490,7 @@
         <child type="StaticObj_Wreck_Decal_Small1_DE" spawnsecondary="false" x="2.128" z="-2.275" a="139.106"/>
         <child type="Land_Wreck_sed01_aban1_white_DE" deloot="1" lootmax="3" lootmin="2" x="2.697" z="5.822" a="276.405"/>
         <child type="StaticObj_Wreck_Decal_Small1_DE" spawnsecondary="false" x="2.697" z="5.822" a="0.080"/>
-        <child type="Land_Wreck_hb01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-10.161" z="-3.571" a="28.833"/>
+        <child type="Land_nz_police_car_crash_DE" deloot="1" lootmax="4" lootmin="2" x="-10.161" z="-3.571" a="28.833"/>
     </group>
     <group name="Traffic_SH1_11">
         <child type="Land_Wreck_hb02_aban1_red_DE" deloot="1" lootmax="3" lootmin="2" x="-0.784" z="-1.423" a="202.589"/>
@@ -505,7 +505,7 @@
         <child type="StaticObj_Wreck_Decal_Small1_DE" spawnsecondary="false" x="6.224" z="3.820" a="111.008"/>
         <child type="Land_wreck_truck01_aban1_orange_DE" deloot="1" lootmax="3" lootmin="2" x="13.243" z="-1.510" a="225.028"/>
         <child type="StaticObj_Wreck_Decal_Small1_DE" spawnsecondary="false" x="13.243" z="-1.510" a="170.152"/>
-        <child type="Land_Wreck_sed01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-10.237" z="3.348" a="66.309"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-10.237" z="3.348" a="66.309"/>
     </group>
     <group name="Traffic_SH1_18">
         <child type="Land_Wreck_hb02_aban2_black_DE" deloot="1" lootmax="3" lootmin="2" x="2.163" z="-0.085" a="115.420"/>
@@ -514,7 +514,7 @@
         <child type="StaticObj_Wreck_Decal_Small1_DE" spawnsecondary="false" x="0.636" z="6.406" a="244.768"/>
         <child type="Land_Wreck_sed01_aban2_black_DE" deloot="1" lootmax="3" lootmin="2" x="3.361" z="11.948" a="152.551"/>
         <child type="StaticObj_Wreck_Decal_Small1_DE" spawnsecondary="false" x="3.361" z="11.948" a="42.902"/>
-        <child type="Land_Wreck_hb01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-4.000" z="-10.000" a="340.000"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-4.000" z="-10.000" a="340.000"/>
     </group>
     <group name="Traffic_SH1_19">
         <child type="Land_Wreck_hb01_aban2_green_DE" deloot="1" lootmax="3" lootmin="2" x="-0.564" z="0.336" a="159.924"/>
@@ -591,14 +591,14 @@
         <child type="StaticObj_Wreck_Decal_Small1_DE" spawnsecondary="false" x="1.143" z="11.145" a="321.564"/>
         <child type="Land_Wreck_hb01_aban2_green_DE" deloot="1" lootmax="3" lootmin="2" x="5.297" z="19.103" a="162.222"/>
         <child type="StaticObj_Wreck_Decal_Small1_DE" spawnsecondary="false" x="5.297" z="19.103" a="145.400"/>
-        <child type="Land_Wreck_sed01_aban2_police_DE" deloot="1" lootmax="4" lootmin="2" x="-5.298" z="-9.377" a="347.664"/>
+        <child type="Land_nz_police_car_crash_DE" deloot="1" lootmax="4" lootmin="2" x="-5.298" z="-9.377" a="347.664"/>
     </group>
     <group name="Traffic_SH2_17">
         <child type="Land_Wreck_hb02_aban2_black_DE" deloot="1" lootmax="3" lootmin="2" x="0.781" z="-0.392" a="38.203"/>
         <child type="StaticObj_Wreck_Decal_Small1_DE" spawnsecondary="false" x="0.781" z="-0.392" a="6.182"/>
         <child type="Land_Wreck_Ikarus_DE" deloot="1" lootmax="3" lootmin="2" x="-5.314" z="-1.393" a="140.657"/>
         <child type="StaticObj_Wreck_Decal_Small1_DE" spawnsecondary="false" x="-5.314" z="-1.393" a="199.342"/>
-        <child type="Land_Wreck_sed01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="10.000" z="-4.000" a="250.000"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="10.000" z="-4.000" a="250.000"/>
     </group>
     <group name="Traffic_SH2_24">
         <child type="Land_Wreck_hb02_aban1_red_DE" deloot="1" lootmax="3" lootmin="2" x="-0.549" z="2.883" a="172.350"/>
@@ -663,7 +663,7 @@
         <child type="StaticObj_Wreck_Decal_Small1_DE" spawnsecondary="false" x="0.770" z="1.926" a="160.448"/>
         <child type="Land_Wreck_sed01_aban2_black_DE" deloot="1" lootmax="3" lootmin="2" x="3.441" z="-2.312" a="352.690"/>
         <child type="StaticObj_Wreck_Decal_Small1_DE" spawnsecondary="false" x="3.441" z="-2.312" a="117.663"/>
-        <child type="Land_Wreck_sed01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-3.860" z="10.055" a="117.197"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-3.860" z="10.055" a="117.197"/>
     </group>
     <group name="Traffic_SH6_16">
         <child type="Land_Wreck_sed02_aban2_yellow_DE" deloot="1" lootmax="3" lootmin="2" x="2.271" z="-0.493" a="183.102"/>
@@ -682,7 +682,7 @@
         <child type="StaticObj_Wreck_Decal_Small1_DE" spawnsecondary="false" x="-2.236" z="4.804" a="188.162"/>
         <child type="Land_Wreck_hb01_aban2_green_DE" deloot="1" lootmax="3" lootmin="2" x="-7.886" z="6.398" a="182.979"/>
         <child type="StaticObj_Wreck_Decal_Small1_DE" spawnsecondary="false" x="-7.886" z="6.398" a="14.164"/>
-        <child type="Land_Wreck_hb01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="4.222" z="-9.909" a="295.122"/>
+        <child type="Land_nz_police_car_crash_DE" deloot="1" lootmax="4" lootmin="2" x="4.222" z="-9.909" a="295.122"/>
     </group>
     <group name="Traffic_SH6_22">
         <child type="Land_Wreck_sed02_aban1_red_DE" deloot="1" lootmax="3" lootmin="2" x="-0.846" z="-0.798" a="210.527"/>
@@ -691,7 +691,7 @@
         <child type="StaticObj_Wreck_Decal_Small1_DE" spawnsecondary="false" x="5.157" z="2.604" a="265.294"/>
         <child type="Land_Wreck_hb01_aban1_blue_DE" deloot="1" lootmax="3" lootmin="2" x="12.749" z="4.217" a="315.371"/>
         <child type="StaticObj_Wreck_Decal_Small1_DE" spawnsecondary="false" x="12.749" z="4.217" a="161.404"/>
-        <child type="Land_Wreck_hb01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-10.446" z="2.625" a="62.304"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-10.446" z="2.625" a="62.304"/>
     </group>
     <group name="Traffic_SH6_3">
         <child type="Land_Wreck_Ikarus_DE" deloot="1" lootmax="3" lootmin="2" x="-0.586" z="0.768" a="269.383"/>
@@ -736,7 +736,7 @@
         <child type="StaticObj_Wreck_Decal_Small1_DE" spawnsecondary="false" x="11.434" z="-5.591" a="261.163"/>
         <child type="Land_Wreck_hb01_aban1_blue_DE" deloot="1" lootmax="3" lootmin="2" x="17.140" z="-6.767" a="246.935"/>
         <child type="StaticObj_Wreck_Decal_Small1_DE" spawnsecondary="false" x="17.140" z="-6.767" a="260.227"/>
-        <child type="Land_Wreck_hb01_aban1_police_DE" deloot="1" lootmax="4" lootmin="2" x="-8.992" z="5.928" a="81.592"/>
+        <child type="Land_nz_police_car_DE" deloot="1" lootmax="4" lootmin="2" x="-8.992" z="5.928" a="81.592"/>
     </group>
     <group name="Traffic_SH83_23">
         <child type="Land_Wreck_hb01_aban2_green_DE" deloot="1" lootmax="3" lootmin="2" x="1.694" z="-2.052" a="215.797"/>
@@ -753,7 +753,7 @@
         <child type="StaticObj_Wreck_Decal_Small1_DE" spawnsecondary="false" x="9.595" z="-5.419" a="131.821"/>
         <child type="Land_Wreck_hb01_aban1_blue_DE" deloot="1" lootmax="3" lootmin="2" x="11.355" z="-14.667" a="23.759"/>
         <child type="StaticObj_Wreck_Decal_Small1_DE" spawnsecondary="false" x="11.355" z="-14.667" a="40.724"/>
-        <child type="Land_Wreck_sed01_aban2_police_DE" deloot="1" lootmax="4" lootmin="2" x="-4.261" z="9.891" a="114.892"/>
+        <child type="Land_nz_police_car_crash_DE" deloot="1" lootmax="4" lootmin="2" x="-4.261" z="9.891" a="114.892"/>
     </group>
     <group name="Train_MNL_2">
         <child type="StaticObj_Wreck_Train_742_Blue_DE" deloot="1" lootmax="3" lootmin="1" x="-6.408" z="-1.075" a="82.569" y="1.837"/>

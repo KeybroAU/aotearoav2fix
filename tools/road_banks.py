@@ -73,7 +73,7 @@ def main() -> None:
     held, cache = np.zeros(GRID * GRID, bool), {}
     for o in w.objs:
         p, name = o["path"].lower(), stem(o)
-        if ("\\plants" in p or "\\rocks" in p or "water" in name or name == "rail_track_25"
+        if ("\\plants" in p or "\\rocks" in p or "water" in name or name.startswith("rail_track")
                 or name.startswith(("wall_", "lamp_", "power_pole", "wreck_", "stone", "rock_", "asf1_", "sign_"))):
             continue
         if name == "rail_bridge_40":  # lay_rail puts these up again on the finished ground
@@ -214,7 +214,7 @@ def main() -> None:
         name, m = stem(o), o["m"]
         if "water" in name or "bridge" in name or "harbour" in name or "ferry" in name or name.startswith("ship_"):
             continue
-        if name == "rail_track_25":
+        if name.startswith("rail_track"):
             seat_track(o, new, bridges.query((m[9], m[11]))[0] < 45)
         elif abs(dy) > 0.005:
             m[10] += float(dy)
