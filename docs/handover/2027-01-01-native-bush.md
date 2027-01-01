@@ -1,6 +1,6 @@
 # Handover: native bush
 
-1 January 2027, Brisbane time. On `main` and in Harri's local copy, not on the Workshop. The live Workshop version is 0.6.19, which still has the European bush.
+1 January 2027, Brisbane time. On `main`, in Harri's local copy and on the Workshop as 0.6.20.
 
 ## What changed
 
@@ -44,8 +44,6 @@ Change `data/native_mix.json` to change the shares. `keep` leaves the DayZ plant
 - Before: `E:\aotearoa_backups\20270101_fill_after`, and the finished pack without native plants in `E:\aotearoa_repair\dist`
 - After: `E:\aotearoa_backups\20270101_native_after`, with the map, the pathing and our fixed plant pack
 
-## Before it goes on the Workshop
+## Workshop
 
-- Kiwide's OK to ship the plants inside our mod without the planting script.
-- Harri's yes to the update.
-- `NZBushAndFauna.pbo` needs signing with the Keybro key like the other packs.
+Uploaded as 0.6.20 on 1 January 2027 with Harri's and Kiwide's yes, without the planting script. The copy downloaded from Steam was compared with the one uploaded. The version before it is in `E:\aotearoa_backups\20270101_live_0.6.19`. The mission files are the same as in 0.6.19. The hosted servers were not touched.
