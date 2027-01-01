@@ -134,7 +134,7 @@ def trampoline():
         p.solid((.05, 1.3, .9), (R * .97 * u[0], R * .97 * u[1], .45), rot=(0, 0, 45 + 90 * k))
     dip = lambda r: H - .05 * (1 - (r / 1.5) ** 2) + .004
     bed = mat("bed", "1d1d20", "2b2b2c", rough=.7, weave=90, dirt=.35, dirtc="5b5446", dust=.3, bump=.3)
-    p.lathe([(0, dip(0) - .006), (1.52, H - .006), (1.52, H - .006), (1.52, H + .002), (1.52, H + .002), (1.1, dip(1.1)), (.6, dip(.6)), (0, dip(0))], (0, 0, 0), bed, n=32, keep=True)
+    p.lathe([(0, dip(0) - .006), (.6, dip(.6) - .006), (1.1, dip(1.1) - .006), (1.52, H - .006), (1.52, H - .006), (1.52, H + .002), (1.52, H + .002), (1.1, dip(1.1)), (.6, dip(.6)), (0, dip(0))], (0, 0, 0), bed, n=32, keep=True)
     for i in range(64):
         a = 2 * math.pi * i / 64
         p.tube([(1.5 * math.cos(a), 1.5 * math.sin(a), H), (1.79 * math.cos(a), 1.79 * math.sin(a), H + .006)], .008, f, n=4, share="spring")
