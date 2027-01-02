@@ -13,6 +13,7 @@
 - Server files changed since 0.6.22: `mapgrouppos.xml`, `mapgroupcluster.xml`, `cfgeventspawns.xml`, `env/cattle_territories.xml`, `env/zombie_territories.xml`, `aotearoa/dynamic_events.json`, `aotearoa/foodstash_spawner.json`. Harri updates the hosted server.
 - To go back: the item and mission of 0.6.22 are in `E:\aotearoa_backups\20270102_live_0622`, and main before this merge is the branch `backup/2027-01-02-before-0623`.
 - Next: outdoor props and furniture from the props pack, the chippy, pub, clubrooms, goalposts and dam, the NZ events, fruit plants. Drafts of spots are in `E:\keybros_test\map_drafts_grok` and need checking in game.
+- 3 January, 12:03 am: military bases now have fences, H-barriers and sandbags. Brief: `docs/handover/2027-01-03-base-dressing.md`. Not packed and not seen in game.
 
 ## The first version, by Grok Build
 
