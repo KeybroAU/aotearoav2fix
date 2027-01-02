@@ -1,12 +1,12 @@
 # Aotearoa fine-tune handover, 3 January 2027
 
-Written by Grok Build at about 1:41 am Brisbane. This covers the fine-tune window Harri asked for at 12:08 am, from about 12:08 am to 1:48 am Brisbane. The mid-pass note `docs/handover/2027-01-03-fine-tune.md` stops at the rock moves and is superseded by this file.
+Written by Grok Build at about 1:42 am Brisbane. This covers the fine-tune window Harri asked for at 12:08 am, from about 12:08 am to 1:48 am Brisbane. The mid-pass note `docs/handover/2027-01-03-fine-tune.md` stops at the rock moves and is superseded by this file.
 
 Nothing was packed, signed, uploaded, or merged. DayZ was not started, stopped, or brought to the front. The hosted server was not touched. KeybroKiwianaClothing and KeybrosKiwiKai were not changed. `lake_water.py --write` was not run.
 
 ## What changed
 
-Branch `claude/project-thread-x555jp` on `KeybroAU/aotearoav2fix`. Latest commit at the time of this note: `4370c4f`. The world file is not in git.
+Branch `claude/project-thread-x555jp` on `KeybroAU/aotearoav2fix`. The last source fix is `4370c4f`. This handover is `42caa60`. The world file is not in git.
 
 Earlier in the window:
 
@@ -58,8 +58,11 @@ Later in the window, after 1:30 am:
 - Wreck centres more than 2 cm inside a highway or street: 0.
 - Container centres in a highway or street: 0.
 - Bins and the other street clutter more than 0.15 m into a highway or street: 1, the junction bin at 16273, 15543.
-- Loot moved with the containers, the second wreck batch, and the shed. The clutter had no loot groups.
-- Claude hand-off files at 1:38 am: `E:\aotearoa_grok\HANDOFF.md` last written 2 January 11:31 pm, `E:\aotearoa_repair\grok_ground\HANDOFF.md` last written 3 January 12:05 am. `sheets_next2` is still missing. `night.log` still ends with the 2 January 10:46 pm pack and "DayZ open, no second look".
+- Loot groups matched to a model: 10772, none more than 3 m from the model. The second wreck batch has loot on the wreck height.
+- Lamps, poles, bus stops and signs more than 0.3 m into a highway or street: 0. Bus stops: 126, none in the water.
+- Traders: 165, none wet, none more than 1.2 m off the ground, none in a highway or street.
+- Food stash objects: 80, none on ground below 0.3 m. Four trailer stashes sit 1.0 m above the ground, which is the trailer lift.
+- Claude hand-off files at 1:38 am: `E:\aotearoa_grok\HANDOFF.md` last written 2 January 11:31 pm, `E:\aotearoa_repair\grok_ground\HANDOFF.md` last written 3 January 12:05 am before this note was appended. `sheets_next2` is still missing. `night.log` still ends with the 2 January 10:46 pm pack and "DayZ open, no second look".
 
 ## Still undone
 
