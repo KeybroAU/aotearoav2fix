@@ -3693,36 +3693,6 @@
   {
    "name": "Land_Aotearoa_SignPost_OneLaneBridge",
    "pos": [
-    7481.11,
-    195.44,
-    6000.59
-   ],
-   "ypr": [
-    109.6,
-    0.0,
-    0.0
-   ],
-   "scale": 1.0,
-   "enableCEPersistency": 0
-  },
-  {
-   "name": "Land_Aotearoa_SignPost_OneLaneBridge",
-   "pos": [
-    7416.69,
-    216.81,
-    6035.21
-   ],
-   "ypr": [
-    289.6,
-    0.0,
-    0.0
-   ],
-   "scale": 1.0,
-   "enableCEPersistency": 0
-  },
-  {
-   "name": "Land_Aotearoa_SignPost_OneLaneBridge",
-   "pos": [
     6763.73,
     141.68,
     5463.52
