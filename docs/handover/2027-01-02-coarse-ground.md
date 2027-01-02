@@ -2,6 +2,8 @@
 
 Grok Build, evening of 2 January 2027, Australia/Brisbane. Live Workshop map and hosted server were not changed. Live version remains 0.6.22.
 
+Do not publish any 1024 coarse map. The last pack that still draws dry ground is `E:\aotearoa_repair\dist_coarse1024_slots`. That pack still has black ground patches. The later cover pack failed the local tour.
+
 ## Why this work
 
 Claude's landgrid tests showed small objects return when ground squares grow from 6.25 m to 25 m or 50 m. landgrid keeps only the commonest material, so roads and mixed ground are wrong. The unfinished job was a converter that keeps the surface look on bigger squares.
@@ -10,54 +12,89 @@ Claude's landgrid tests showed small objects return when ground squares grow fro
 
 Read, not changed:
 
-- `E:\aotearoa_repair\grok_ground\HANDOFF.md` and `grok_ground_run.txt`. The converter was not on disk there.
+- `E:\aotearoa_repair\grok_ground\HANDOFF.md` and `grok_ground_run.txt`.
 - `E:\aotearoa_repair\sheets_l512`, `sheets_l1024`, `sheets_l2048`, `ground_compare.jpg`.
-- `E:\aotearoa_models` building tests and handovers, including the dam and townhouse notes.
-- `E:\aotearoa_props\build\@KeybroNZProps`, packed 2 January 12:59 pm.
-- `E:\aotearoa_grok\HANDOFF.md`. Round 1 results are still empty. `grok_round1.log` says writes were blocked.
-- `E:\keybros_test\website_grok`, site update logged at 5:46 pm. Not committed.
+- `E:\aotearoa_models` building tests and handovers.
+- `E:\aotearoa_props\build\@KeybroNZProps`.
+- `E:\aotearoa_grok\HANDOFF.md`.
+- `E:\keybros_test\website_grok`.
 
-## What was built
+## Converter now on the branch
 
-- `tools/coarse_ground.py` writes an N by N world. N must divide 4096 and be a multiple of 64.
-- `tools/check_ground.py` samples 200,000 pixels. It treats an empty mask slot as the first filled slot, so a pass does not prove the game will draw that slot.
+`tools/coarse_ground.py` writes an N by N world. N must divide 4096 and be a multiple of 64.
+
 - Grid row 0 is the south edge. Tile row 0 and mask row 0 are the north edge.
-- A new square whose small squares share one material keeps that material. A mixed square gets a `Q_` material and the tile mask is repainted.
-- Output of the 1024 build: `E:\aotearoa_repair\coarse1024\aotearoa.wrp` and `layers\`. Backup: `E:\aotearoa_backups\20270102_coarse1024\`.
-- Pack helper: `E:\aotearoa_navgen\explore\pack_coarse.py`. Signs with `Keybro.biprivatekey`. Does not pass `--key`. Does not change `P:\maps\aotearoa\data\layers` or `E:\aotearoav2fix\world\aotearoa.wrp`.
+- Heights and the WRP tail are copied unchanged.
+- Mask files are left unchanged. The game still reads slot numbers from the original tile mask.
+- A new square keeps its old material only when that material fills every mask slot used inside the square.
+- Otherwise the square gets a `Q_` material. Each used mask slot stays in its original slot number. If two fine squares want different surfaces in the same slot, the commoner surface wins and the lost pixels are counted.
+- `tools/check_ground.py` samples 200,000 pixels and now counts empty material slots instead of substituting a filled slot.
 
-1024 build counts from the converter: kept 955338, mixed 93238, over 6 surfaces 0, lost pixels 0, materials 25088.
+The earlier converter kept a uniform square even when the mask used a slot that material left empty. That is the market black-patch fault. Camera `market0` sits on cell 949, 674. Squares 949, 677 and 949, 676 were kept as `P_059-021_N_N_L02_N.rvmat`, which fills only slot 2, while the mask there still has slot 1 pixels.
+
+## Cover build
+
+Command output of the cover build, counted again from the WRP:
+
+- kept 930505, mixed 118071, materials 35289
+- `check_ground.py`: 198190 of 200000 sampled pixels keep their surface (0.9909); 0 of 200000 land on an empty material slot
+- WRP: `E:\aotearoa_repair\coarse1024_cover\aotearoa.wrp`, 158140659 bytes, header 1024 x 1024, cell 25.0
+- Heights match the fine world and the earlier slots world exactly
+- WRP tail after the material names matches the slots world
+- Backup: `E:\aotearoa_backups\20270102_coarse1024_cover\aotearoa.wrp`
+- Pack: `E:\aotearoa_repair\dist_coarse1024_cover\@Aotearoa\addons\aotearoa.pbo`, 933733981 bytes, signed with `Keybro.biprivatekey`
+- Packed WRP hash matches the cover WRP
+- 20359 `Q_` materials, none with every slot empty
+
+Pack helper: `E:\aotearoa_navgen\explore\pack_coarse.py`. It does not change `P:\maps\aotearoa\data\layers` or `E:\aotearoav2fix\world\aotearoa.wrp`. It does not pass `--key`.
 
 ## Local tours
 
 All tours used `E:\aotearoa_repair\look_nz.ps1` with `-NoFront`. DayZ was closed afterwards. Hosted server was not restarted.
 
-1. 6:26 pm to 6:30 pm. Pack `E:\aotearoa_repair\dist_coarse1024`, PBO 893695207 bytes, masks as `.paa` only. Small objects were back. Market view had a hard black ground patch. Other tour views looked normal. Sheet: `E:\aotearoa_repair\tour\sheet_before_png.jpg`.
-2. 6:51 pm to 6:54 pm. Same pack after adding the rewritten mask `.png` files. PBO 900711796 bytes, 918 mask pngs, packed market png hash matched the rewritten png. Market patch was still black. Sheet: `E:\aotearoa_repair\tour\sheet_png_pack.jpg`.
-3. 7:02 pm to 7:05 pm. Market material `Q_059-021_08430.rvmat` pointed at a new mask name `m_059_021_q_lco`, which is not on P:. PBO 900731526 bytes. Market patch was still black. The material file on disk was then pointed back at `m_059_021_lco.png`. The packed PBO from this test was left as the last local pack.
+### Cover pack, 8:33 pm to 8:35 pm
 
-## What the market check showed
+This tour failed. Shots are in `E:\aotearoa_repair\tour\shots_cover_2033\`.
 
-Camera `market0` is 23736.87, 16869.72. New cell 949, 674. Material `Q_059-021_08430.rvmat`, slot 0 only, texture path `cp_gravel`.
+- `yard0` `203437_20.jpg`: ground is white, with a black hole in the foreground. Small objects are still there.
+- `market0` `203446_79.jpg`: the hard black ground patch is still there.
+- `garden1` `203455_47.jpg`: ground draws.
+- `carpark1` `203505_91.jpg`: the car park is under water.
+- `Hamilton_st` `203514_61.jpg`: the street is under water.
+- `t1` `203523_31.jpg`: ground draws.
 
-- Original mask at that camera: slot 1.
-- Rewritten mask at that camera: slot 0.
-- Rewritten mask PAA decoded back to the same black slot 0.
-- Yard, garden, car park, Hamilton street and t1 cameras also sit on slot-0 `Q_` materials, and those views drew ground. Their original mask slot was already 0.
+The spawn view just before the cameras, `203430_30.jpg`, still showed dry grass. The flood is not a global water-level change.
 
-So the black patch is not explained by a missing PAA, a short PAA, or the packed mask png being the old file. Pointing the market material at a mask name that P: does not have also did not clear it.
+### Slots pack, re-toured 8:41 pm to 8:42 pm
 
-`check_ground.py` had passed 200000 of 200000 because it substitutes a filled slot when the sampled slot is empty. That check cannot see this fault.
+Same cameras, pack `E:\aotearoa_repair\dist_coarse1024_slots`, PBO 931721590 bytes from 8:05 pm.
 
-## Still open
+- `yard0` `204155_54.jpg`: green ground, black foreground patch.
+- `market0` `204205_08.jpg`: black patch still there.
+- `garden1` `204214_63.jpg`: ground draws.
+- `carpark1` `204223_31.jpg`: dry grass, same as the 8:11 pm tour.
+- `Hamilton_st` `204232_84.jpg`: dry road and grass.
+- `t1` `204241_54.jpg`: ground draws.
 
-The 1024 coarse map is not ready to publish. Small objects returned. The market black patch is still there after the mask pack and the unique mask name test.
+So the cover pack is the regression. The slots pack is the last local pack that keeps car park and Hamilton street dry. Neither pack is ready to publish.
 
-Next useful check: find why a slot-0 `Q_` square draws at the yard and not at the market, using the packed files only. Do not copy the coarse WRP over the live world, and do not upload Workshop, until a local tour shows the market ground drawn.
+## What is still open
+
+The disk check says the cover materials fill every sampled mask slot. The game still drew white ground at the yard and water over the car park and Hamilton street. Heights, cell size, and the WRP tail are the same as the dry slots world. The cause of that in-game regression is not found yet.
+
+Useful next checks:
+
+1. Compare the packed cover addon with the packed slots addon, file by file, starting with the yard and car park tiles `046_018`, `045_017`, and `045_018`.
+2. Find why the market black patch survives both packs.
+3. Do not copy a coarse WRP over the live world, and do not upload Workshop, until a local tour shows dry ground and no black patches.
+
+## Machine
+
+Standby and hibernate on AC are off. `E:\aotearoa_repair\keep_awake.ps1` is running as PID 47428 and calls `SetThreadExecutionState` so the PC stays awake with the monitors off.
 
 ## Not done
 
 - No Workshop upload.
 - No hosted server file change.
 - Clothing and Kai mods were not touched.
-- `world/`, `preview/`, and `data/ground/*.png` stay untracked. The coarse WRP stays under `E:\aotearoa_backups\`.
+- `world/`, `preview/`, and `data/ground/*.png` stay untracked. Coarse WRPs stay under `E:\aotearoa_backups\`.

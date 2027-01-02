@@ -50,6 +50,7 @@ def main() -> None:
         return mask_cache[key]
 
     match = 0
+    empty = 0
     total = 200000
     k = n0 // n1
     for _ in range(total):
@@ -65,9 +66,10 @@ def main() -> None:
         new_slots = slots(layers_out, names1, new_idx)
         new = new_slots[int(mask(layers_out, tile_col, tile_row)[y, xx])]
         if not new[0] and not new[1]:
-            new = next((s for s in new_slots if s[0] or s[1]), ("", ""))
+            empty += 1
         match += old == new
     print(f"{match} of {total} sampled pixels keep their surface ({match / total:.4f})")
+    print(f"{empty} of {total} sampled pixels land on an empty material slot")
 
 
 if __name__ == "__main__":

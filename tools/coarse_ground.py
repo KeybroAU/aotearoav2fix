@@ -2,9 +2,11 @@
 
     python coarse_ground.py IN.wrp LAYERS_IN OUT.wrp LAYERS_OUT N
 
-N is 512, 1024 or 2048. Heights and objects stay as they are. A new square that
-already uses one material keeps it. A mixed square gets one material whose mask
-still shows the same surface, including gravel on roads.
+N is 512, 1024 or 2048. Heights and objects stay as they are. A new square keeps its
+material only when that material fills every mask slot the square uses. Otherwise
+the square gets one material that keeps each used mask slot in its original
+place, because the game reads those slot numbers from the tile mask. The mask
+files are left unchanged.
 
 Grid row 0 is the south edge. Mask row 0 and tile row 0 are the north edge.
 """
@@ -121,7 +123,9 @@ def main() -> None:
     new_names = list(names)
     kept = mixed = over = lost = 0
     masks: dict[tuple[int, int], np.ndarray] = {}
+    # Slot maps are cached per tile. A full RGB cache of every mask is too large.
     shared: dict[tuple, int] = {}
+    conflicts = 0
 
     for row_n in range(n):
         if row_n % 32 == 0:
@@ -129,22 +133,23 @@ def main() -> None:
         for col_n in range(n):
             z0, x0 = row_n * k, col_n * k
             block = grid[z0:z0 + k, x0:x0 + k]
-            if np.all(block == block[0, 0]):
-                new_grid[row_n, col_n] = int(block[0, 0])
-                kept += 1
-                continue
-            mixed += 1
             tile_col, tile_row = x0 // 64, 63 - (z0 // 64)
             key = (tile_col, tile_row)
             if key not in masks:
-                masks[key] = np.array(Image.open(layers_in / f"M_{tile_col:03d}_{tile_row:03d}_lco.png").convert("RGB"))
+                masks[key] = slot_map(np.array(Image.open(layers_in / f"M_{tile_col:03d}_{tile_row:03d}_lco.png").convert("RGB")))
             mask = masks[key]
             y0, x0m = (63 - ((z0 + k - 1) % 64)) * 8, (x0 % 64) * 8
-            piece = mask[y0:y0 + side, x0m:x0m + side]
-            choice = slot_map(piece)
-            ids = np.full(choice.shape, -1, np.int16)
-            table: list[tuple[str, str]] = []
-            lookup: dict[tuple[str, str], int] = {}
+            choice = mask[y0:y0 + side, x0m:x0m + side]
+            same = bool(np.all(block == block[0, 0]))
+            if same:
+                filled = slots(int(block[0, 0]))
+                used = set(int(v) for v in np.unique(choice))
+                if all(filled[slot][0] or filled[slot][1] for slot in used):
+                    new_grid[row_n, col_n] = int(block[0, 0])
+                    kept += 1
+                    continue
+            mixed += 1
+            votes: list[dict[tuple[str, str], int]] = [{} for _ in range(6)]
             for dz in range(k):
                 for dx in range(k):
                     sl = slots(int(block[dz, dx]))
@@ -152,25 +157,25 @@ def main() -> None:
                     ys, xs = slice((k - 1 - dz) * 8, (k - dz) * 8), slice(dx * 8, dx * 8 + 8)
                     fallback = next((s for s in sl if s[0] or s[1]), ("", ""))
                     for slot in range(6):
-                        hit = choice[ys, xs] == slot
-                        if not hit.any():
+                        hit = int((choice[ys, xs] == slot).sum())
+                        if not hit:
                             continue
                         pair = sl[slot] if sl[slot][0] or sl[slot][1] else fallback
-                        if pair not in lookup:
-                            lookup[pair] = len(table)
-                            table.append(pair)
-                        ids[ys, xs][hit] = lookup[pair]
-            counts = np.bincount(ids.ravel(), minlength=len(table))
-            order = list(np.argsort(-counts))
-            if len(table) > 6:
-                over += 1
-            chosen_ids = order[:6]
-            painted = np.zeros(choice.shape, np.uint8)
-            for new, old in enumerate(chosen_ids):
-                painted[ids == old] = new
-            lost += int((~np.isin(ids, chosen_ids)).sum())
-            mask[y0:y0 + side, x0m:x0m + side] = COLORS[painted]
-            chosen = [table[int(i)] for i in chosen_ids]
+                        votes[slot][pair] = votes[slot].get(pair, 0) + hit
+            chosen = []
+            square_conflict = False
+            for slot in range(6):
+                if not votes[slot]:
+                    chosen.append(("", ""))
+                    continue
+                best = max(votes[slot], key=votes[slot].get)
+                chosen.append(best)
+                missed = sum(votes[slot].values()) - votes[slot][best]
+                if missed:
+                    square_conflict = True
+                    lost += missed
+            if square_conflict:
+                conflicts += 1
             share = (tile_col, tile_row, tuple(chosen))
             if share in shared:
                 new_grid[row_n, col_n] = shared[share]
@@ -183,9 +188,6 @@ def main() -> None:
             shared[share] = len(new_names) - 1
             new_grid[row_n, col_n] = shared[share]
 
-    for (tile_col, tile_row), mask in masks.items():
-        Image.fromarray(mask).save(layers_out / f"M_{tile_col:03d}_{tile_row:03d}_lco.png")
-
     out = bytearray(raw[:4])
     out += struct.pack("<4If", n, n, tx, ty, 25600 / n)
     out += raw[24:mat_at]
@@ -193,7 +195,7 @@ def main() -> None:
     out += write_names(new_names)
     out += raw[tail_at:]
     dst.write_bytes(out)
-    print(f"kept {kept}, mixed {mixed}, over 6 surfaces {over}, pixels that lost their surface {lost}")
+    print(f"kept {kept}, mixed {mixed}, squares with a slot conflict {conflicts}, pixels that lost their surface {lost}")
     print(f"materials {len(new_names)}, wrote {dst}")
 
 
