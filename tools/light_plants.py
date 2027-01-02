@@ -17,8 +17,8 @@ from pathlib import Path
 
 from build_models import py3d
 
-LEVELS = {"trees": (1500, 400, 90), "bushes": (700, 180, 45)}    # triangles in levels 3, 4 and 5
-GROW = 3.2                                                       # most a leaf card is enlarged
+LEVELS = {"trees": (1000, 180, 24), "bushes": (450, 70, 8)}    # triangles in levels 3, 4 and 5
+GROW = (2.0, 3.5, 8.0)                                                   # most a leaf card is enlarged, per level
 
 
 def parts(lod) -> list[list]:
@@ -72,7 +72,7 @@ def size(faces) -> tuple[list[float], list[float]]:
     return [min(p[k] for p in c) for k in range(3)], [max(p[k] for p in c) for k in range(3)]
 
 
-def lighten(lod, want: int, seed: str, box) -> None:
+def lighten(lod, want: int, seed: str, box, most: float) -> None:
     rng = random.Random(seed)
     lo, hi = size(lod.faces)
     tall = hi[1] - lo[1]
@@ -93,7 +93,7 @@ def lighten(lod, want: int, seed: str, box) -> None:
     for p, big in leaves:
         t = thin(p, 0)
         step = 0.15
-        while len(t) > (4 if want > 300 else 2) and step < 0.8:
+        while len(t) > (4 if want > 300 else 2 if want > 30 else 1) and step < 0.8:
             s = thin(p, big * step)
             if not s:
                 break
@@ -110,7 +110,7 @@ def lighten(lod, want: int, seed: str, box) -> None:
         room -= n
         got += a
         used.append(t)
-    grow = min(math.sqrt(total / got), GROW) if got else 1
+    grow = min(math.sqrt(total / got), most) if got else 1
     for t in used:
         c = [v[0] for _, r in t for v in r]
         mid = [sum(p[k] for p in c) / len(c) for k in range(3)]
@@ -157,7 +157,7 @@ def main() -> None:
         new[1].resolution = 2.0
         for k, want in enumerate(LEVELS[kind]):
             l = next(q for q in read().lods if round(q.resolution) == (3 if k == 0 else 4))
-            lighten(l, want, rel.name.lower() + str(k), size(seen[1].faces))
+            lighten(l, want, rel.name.lower() + str(k), size(seen[1].faces), GROW[k])
             l.resolution = 3.0 + k
             new.append(l)
         m.lods = new + rest
