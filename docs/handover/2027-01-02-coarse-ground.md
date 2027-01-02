@@ -7,7 +7,9 @@
 - `tools/check_ground.py` compares every square metre: 655,359,895 of 655,360,000 show the same surface. Heights and objects are byte for byte the same.
 - `tools/pack_mod.py` makes the 25 m ground while packing. `world/aotearoa.wrp` stays at 6.25 m for editing.
 - The mission now has the loot spots of the town filler and has lost those on the false East Cape coast. Copies from before: `E:\aotearoa_backups\20270102_before_coarse`.
-- Still to do: a look in game (`E:\aotearoa_repair\dist_next`), pathing, then Harri's yes for the merge and the upload.
+- Seen in game at 10:20 pm on Harri's settings: 16 spots in towns, hills, snow and along tracks. No black, white or flooded ground, every small object shows, 154 to 240 fps. Pathing was built on that pack.
+- Harri said yes at 10:02 pm to the Workshop update and at 10:03 pm to merging the matching code, with a backup each time. 0.6.22 is saved in `E:\aotearoa_backups\20270102_live_0622`.
+- Steps left are at the end of `E:\aotearoa_repair\grok_ground\HANDOFF.md`.
 
 ## The first version, by Grok Build
 
