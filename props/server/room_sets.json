@@ -1,0 +1,340 @@
+{
+ "lounge": {
+  "room_width_x": 4.8,
+  "room_depth_z": 4.2,
+  "things": [
+   {
+    "class": "Land_nz_prop_log_burner",
+    "x": 0.15,
+    "y": 0,
+    "z": -1.56,
+    "heading": 0
+   },
+   {
+    "class": "Land_nz_prop_bookcase",
+    "x": -1.45,
+    "y": 0,
+    "z": -1.94,
+    "heading": 0
+   },
+   {
+    "class": "Land_nz_prop_sofa_floral",
+    "x": -1.84,
+    "y": 0,
+    "z": -0.3,
+    "heading": 90
+   },
+   {
+    "class": "Land_nz_prop_tv_old",
+    "x": 2.12,
+    "y": 0,
+    "z": 0.25,
+    "heading": 270
+   },
+   {
+    "class": "Land_nz_prop_armchair_floral",
+    "x": 1.55,
+    "y": 0,
+    "z": -1.25,
+    "heading": 318
+   },
+   {
+    "class": "Land_nz_prop_sheepskin",
+    "x": 0.1,
+    "y": 0,
+    "z": -0.35,
+    "heading": 352
+   },
+   {
+    "class": "Land_nz_prop_flying_ducks",
+    "x": 2.39,
+    "y": 0,
+    "z": 0.1,
+    "heading": 270
+   },
+   {
+    "class": "Land_nz_prop_picture_lake",
+    "x": -2.39,
+    "y": 0.1,
+    "z": -0.35,
+    "heading": 90
+   },
+   {
+    "class": "Land_nz_prop_antlers",
+    "x": 1.45,
+    "y": -0.05,
+    "z": -2.09,
+    "heading": 0
+   },
+   {
+    "class": "Land_nz_prop_toy_bee",
+    "x": -0.55,
+    "y": 0,
+    "z": 0.35,
+    "heading": 325
+   },
+   {
+    "class": "Land_nz_prop_heater",
+    "x": 2.15,
+    "y": 0,
+    "z": 1.25,
+    "heading": 270
+   }
+  ]
+ },
+ "kitchen": {
+  "room_width_x": 4.4,
+  "room_depth_z": 3.8,
+  "things": [
+   {
+    "class": "Land_nz_prop_kitchen_bench",
+    "x": 0.95,
+    "y": 0,
+    "z": -1.58,
+    "heading": 0
+   },
+   {
+    "class": "Land_nz_prop_stove",
+    "x": -0.28,
+    "y": 0,
+    "z": -1.55,
+    "heading": 0
+   },
+   {
+    "class": "Land_nz_prop_fridge",
+    "x": -0.97,
+    "y": 0,
+    "z": -1.52,
+    "heading": 0
+   },
+   {
+    "class": "Land_nz_prop_kitchen_wall_cupboard",
+    "x": 0.25,
+    "y": 0.02,
+    "z": -1.89,
+    "heading": 0
+   },
+   {
+    "class": "Land_nz_prop_formica_table",
+    "x": -0.25,
+    "y": 0,
+    "z": 0.35,
+    "heading": 356
+   },
+   {
+    "class": "Land_nz_prop_bench_clutter",
+    "x": -0.22,
+    "y": 0.76,
+    "z": 0.25,
+    "heading": 354
+   },
+   {
+    "class": "Land_nz_prop_kitchen_chair",
+    "x": 0.15,
+    "y": 0,
+    "z": -0.38,
+    "heading": 352
+   },
+   {
+    "class": "Land_nz_prop_kitchen_chair",
+    "x": -0.62,
+    "y": 0,
+    "z": -0.42,
+    "heading": 14
+   },
+   {
+    "class": "Land_nz_prop_kitchen_chair",
+    "x": -1.22,
+    "y": 0,
+    "z": 0.32,
+    "heading": 84
+   },
+   {
+    "class": "Land_nz_prop_kitchen_chair",
+    "x": 0.95,
+    "y": 0,
+    "z": 0.6,
+    "heading": 242
+   },
+   {
+    "class": "Land_nz_prop_wall_clock",
+    "x": 1.45,
+    "y": 0.05,
+    "z": -1.89,
+    "heading": 0
+   },
+   {
+    "class": "Land_nz_prop_wall_calendar",
+    "x": -2.19,
+    "y": 0,
+    "z": -0.55,
+    "heading": 90
+   },
+   {
+    "class": "Land_nz_prop_picture_paddock",
+    "x": 2.19,
+    "y": 0.1,
+    "z": -0.2,
+    "heading": 270
+   },
+   {
+    "class": "Land_nz_prop_sideboard",
+    "x": 1.95,
+    "y": 0,
+    "z": 0.45,
+    "heading": 270
+   }
+  ]
+ },
+ "bedroom": {
+  "room_width_x": 4.4,
+  "room_depth_z": 4.0,
+  "things": [
+   {
+    "class": "Land_nz_prop_double_bed",
+    "x": 0.1,
+    "y": 0,
+    "z": -0.93,
+    "heading": 0
+   },
+   {
+    "class": "Land_nz_prop_wardrobe",
+    "x": 1.85,
+    "y": 0,
+    "z": -0.95,
+    "heading": 270
+   },
+   {
+    "class": "Land_nz_prop_drawers",
+    "x": -1.25,
+    "y": 0,
+    "z": -1.74,
+    "heading": 0
+   },
+   {
+    "class": "Land_nz_prop_picture_coast",
+    "x": 0.1,
+    "y": 0.2,
+    "z": -1.99,
+    "heading": 0
+   },
+   {
+    "class": "Land_nz_prop_sheepskin",
+    "x": -1.25,
+    "y": 0,
+    "z": -0.1,
+    "heading": 282
+   },
+   {
+    "class": "Land_nz_prop_heater",
+    "x": -1.95,
+    "y": 0,
+    "z": -0.85,
+    "heading": 70
+   }
+  ]
+ },
+ "bathroom and laundry": {
+  "room_width_x": 4.6,
+  "room_depth_z": 3.4,
+  "things": [
+   {
+    "class": "Land_nz_prop_bath",
+    "x": 1.42,
+    "y": 0,
+    "z": -1.3,
+    "heading": 0
+   },
+   {
+    "class": "Land_nz_prop_vanity",
+    "x": 0.05,
+    "y": 0,
+    "z": -1.44,
+    "heading": 0
+   },
+   {
+    "class": "Land_nz_prop_toilet",
+    "x": -0.78,
+    "y": 0,
+    "z": -1.3,
+    "heading": 0
+   },
+   {
+    "class": "Land_nz_prop_water_cylinder",
+    "x": -1.85,
+    "y": 0,
+    "z": -1.35,
+    "heading": 0
+   },
+   {
+    "class": "Land_nz_prop_washing_machine",
+    "x": -1.98,
+    "y": 0,
+    "z": -0.45,
+    "heading": 90
+   },
+   {
+    "class": "Land_nz_prop_laundry_tub",
+    "x": -2.0,
+    "y": 0,
+    "z": 0.55,
+    "heading": 90
+   },
+   {
+    "class": "Land_nz_prop_braided_rug",
+    "x": 0.7,
+    "y": 0,
+    "z": -0.1,
+    "heading": 0
+   }
+  ]
+ },
+ "back porch": {
+  "room_width_x": 4.2,
+  "room_depth_z": 3.6,
+  "things": [
+   {
+    "class": "Land_nz_prop_bunk_bed",
+    "x": 1.45,
+    "y": 0,
+    "z": -0.65,
+    "heading": 0
+   },
+   {
+    "class": "Land_nz_prop_coat_hooks",
+    "x": -0.1,
+    "y": 0,
+    "z": -1.79,
+    "heading": 0
+   },
+   {
+    "class": "Land_nz_prop_gumboots",
+    "x": -0.1,
+    "y": 0,
+    "z": -1.45,
+    "heading": 0
+   },
+   {
+    "class": "Land_nz_prop_dart_board",
+    "x": -1.35,
+    "y": 0,
+    "z": -1.79,
+    "heading": 0
+   },
+   {
+    "class": "Land_nz_prop_armchair_floral",
+    "x": -1.35,
+    "y": 0,
+    "z": -0.25,
+    "heading": 62
+   },
+   {
+    "class": "Land_nz_prop_braided_rug",
+    "x": -0.15,
+    "y": 0,
+    "z": -0.1,
+    "heading": 270
+   }
+  ]
+ }
+}
