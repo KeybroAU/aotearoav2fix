@@ -6,7 +6,7 @@
         <zone name="InfectedCity" smin="0" smax="0" dmin="3" dmax="7" x="16983.4" z="20298.7" r="45" />
         <zone name="InfectedCity" smin="0" smax="0" dmin="3" dmax="7" x="17455.2" z="20118.6" r="45" />
         <zone name="InfectedCity" smin="0" smax="0" dmin="3" dmax="7" x="17352.4" z="20150.1" r="45" />
-        <zone name="InfectedCity" smin="0" smax="0" dmin="3" dmax="7" x="17266.6" z="20195.0" r="45" />
+        <zone name="InfectedCity" smin="0" smax="0" dmin="3" dmax="7" x="17258.6" z="20195.0" r="45" />
         <zone name="InfectedCity" smin="0" smax="0" dmin="3" dmax="7" x="17259.6" z="20139.9" r="45" />
         <zone name="InfectedCity" smin="0" smax="0" dmin="3" dmax="7" x="17013.3" z="20104.6" r="45" />
         <zone name="InfectedCity" smin="0" smax="0" dmin="3" dmax="7" x="17064.2" z="20352.6" r="45" />
@@ -132,7 +132,7 @@
         <zone name="InfectedVillage" smin="0" smax="0" dmin="2" dmax="5" x="19793.8" z="16644.3" r="45" />
         <zone name="InfectedVillage" smin="0" smax="0" dmin="2" dmax="5" x="19820.9" z="16648.2" r="45" />
         <zone name="InfectedVillage" smin="0" smax="0" dmin="2" dmax="5" x="19743.5" z="16774.6" r="45" />
-        <zone name="InfectedVillage" smin="0" smax="0" dmin="2" dmax="5" x="10316.0" z="6179.5" r="45" />
+        <zone name="InfectedVillage" smin="0" smax="0" dmin="2" dmax="5" x="10308.0" z="6179.5" r="45" />
         <zone name="InfectedVillage" smin="0" smax="0" dmin="2" dmax="5" x="10246.8" z="6154.7" r="45" />
         <zone name="InfectedVillage" smin="0" smax="0" dmin="2" dmax="5" x="10158.9" z="6153.7" r="45" />
         <zone name="InfectedVillage" smin="0" smax="0" dmin="2" dmax="5" x="10277.3" z="6328.5" r="45" />
