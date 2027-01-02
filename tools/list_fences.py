@@ -16,6 +16,7 @@ from smooth_roads import ROOT
 from wrp import World, stem
 
 DRAWN = ("wall_wood2_5_nolc", "wall_woodf_5", "wall_railing_1", "rail_tracke_8", "rail_tracke_4",
+         "wall_indfnc_9", "wall_indfnc_3_d", "wall_indfnc_pole",
          "nz_servo_sign", "nz_servo_sign_kp", "nz_servo_sign_zed", "nz_servo_sign_puk", "nz_servo_skip", "nz_mine_wheel")
 
 
