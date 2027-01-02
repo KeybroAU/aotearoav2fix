@@ -9,7 +9,10 @@
 - The mission now has the loot spots of the town filler and has lost those on the false East Cape coast. Copies from before: `E:\aotearoa_backups\20270102_before_coarse`.
 - Seen in game at 10:20 pm on Harri's settings: 16 spots in towns, hills, snow and along tracks. No black, white or flooded ground, every small object shows, 154 to 240 fps. Pathing was built on that pack.
 - Harri said yes at 10:02 pm to the Workshop update and at 10:03 pm to merging the matching code, with a backup each time. 0.6.22 is saved in `E:\aotearoa_backups\20270102_live_0622`.
-- Steps left are at the end of `E:\aotearoa_repair\grok_ground\HANDOFF.md`.
+- **0.6.23 went to the Workshop at 11:36 pm** with the new ground, the town filler, the townhouse stair fix and the reseated plane crashes and food stashes. The page shows the same size as the files sent (1,748,717,255 bytes).
+- Server files changed since 0.6.22: `mapgrouppos.xml`, `mapgroupcluster.xml`, `cfgeventspawns.xml`, `env/cattle_territories.xml`, `env/zombie_territories.xml`, `aotearoa/dynamic_events.json`, `aotearoa/foodstash_spawner.json`. Harri updates the hosted server.
+- To go back: the item and mission of 0.6.22 are in `E:\aotearoa_backups\20270102_live_0622`, and main before this merge is the branch `backup/2027-01-02-before-0623`.
+- Next: outdoor props and furniture from the props pack, the chippy, pub, clubrooms, goalposts and dam, the NZ events, fruit plants. Drafts of spots are in `E:\keybros_test\map_drafts_grok` and need checking in game.
 
 ## The first version, by Grok Build
 
