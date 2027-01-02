@@ -46,6 +46,7 @@ def object_names() -> None:
     """Every spawner class and Terrain Builder template is a DayZ object (tools/dayz_*.txt) or one of the mod's own."""
     classes, models = _names(MAP_DIR / "tools" / "dayz_classes.txt"), _names(MAP_DIR / "tools" / "dayz_models.txt")
     own = ("land_aotearoa_", "aotearoa_")
+    ours = {"bach", "doc_hut", "woolshed", "dairy", "hobbit_hole", "ferry", "sky_tower", "beehive", "chateau"}
     for path in sorted(list(SOURCE.glob("objects/*_spawner.json")) + list(MISSION.rglob("*_spawner.json"))):
         names = {o["name"] for o in json.loads(path.read_text(encoding="utf-8"))["Objects"]}
         bad = sorted(n for n in names if n.lower() not in classes and not n.lower().startswith(own))
@@ -71,7 +72,7 @@ def object_names() -> None:
           + (f" (unknown: {', '.join(bad[:5])})" if bad else ""))
     for path in sorted(SOURCE.glob("objects/*_tb.txt")):
         names = {line.split(";", 1)[0].strip('"').lower() for line in path.read_text(encoding="utf-8").splitlines() if line}
-        bad = sorted(n for n in names if n not in models and not n.startswith(own))
+        bad = sorted(n for n in names if n not in models and n not in ours and not n.startswith(own))
         check(not bad, f"{path.relative_to(MAP_DIR)}: {len(names)} templates exist in DayZ"
               + (f" (unknown: {', '.join(bad[:5])})" if bad else ""))
 
@@ -310,6 +311,7 @@ def main() -> None:
     check(all((MAP_DIR / "data" / "signs" / f"{n}.rvmat").exists() for n in ("sign_town", "sign_post"))
           and (MAP_DIR / "docs" / "models" / "SIGNS_BRIEF.md").exists(), "sign materials and modeller brief")
     check('#include "config\\structures.hpp"' in cfg, "config.cpp includes config\\structures.hpp")
+    import landmarks
     import make_models
 
     proto = MISSION / "mapgroupproto.aotearoa.xml"
@@ -320,7 +322,9 @@ def main() -> None:
         if g is None:
             bad.append(f"{cls}: no group")
             continue
-        v = np.array(make_models.MODELS[name]().verts)
+        makers = {**make_models.MODELS, "hobbit_hole": landmarks.hobbit_hole, "ferry": landmarks.ferry,
+                  "sky_tower": landmarks.sky_tower, "beehive": landmarks.beehive, "chateau": landmarks.chateau}
+        v = np.array(makers[name]().verts)
         lo, hi = v.min(0), v.max(0)
         for pt in g.iter("point"):
             x, y, z = map(float, pt.get("pos").split())

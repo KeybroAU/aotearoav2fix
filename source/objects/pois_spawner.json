@@ -10591,51 +10591,6 @@
    "enableCEPersistency": 0
   },
   {
-   "name": "Land_House_1W01",
-   "pos": [
-    24741.125,
-    2.721,
-    18481.875
-   ],
-   "ypr": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "scale": 1.0,
-   "enableCEPersistency": 0
-  },
-  {
-   "name": "Land_Farm_CowshedA",
-   "pos": [
-    24761.125,
-    3.49,
-    18506.875
-   ],
-   "ypr": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "scale": 1.0,
-   "enableCEPersistency": 0
-  },
-  {
-   "name": "Land_Shed_W4",
-   "pos": [
-    24767.125,
-    3.764,
-    18478.875
-   ],
-   "ypr": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "scale": 1.0,
-   "enableCEPersistency": 0
-  },
-  {
    "name": "Land_House_1W02",
    "pos": [
     14188.125,

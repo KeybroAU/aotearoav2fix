@@ -126,9 +126,10 @@ def main() -> None:
             military.append((x, z, n))
         if n in ("mil_guardtower", "mil_fortified_nest_watchtower", "mil_fortified_nest_big"):
             towers.append((x, z))
-        if n.startswith(("wall_", "stone", "rock_")) or "\\plants\\" in o["path"].lower():
+        path = o["path"].lower()
+        if n.startswith(("wall_", "stone", "rock_")) or "plant" in path or "nzbush" in path or "bush" in path:
             continue
-        if n.startswith(("lamp", "power_pole", "rail_")):
+        if n.startswith(("lamp", "power_pole", "rail_", "t_", "b_", "c_")):
             continue
         solids.append((x, z))
     t_house = cKDTree([(h[0], h[1]) for h in houses])
@@ -170,6 +171,13 @@ def main() -> None:
         name = path.split("\\")[-1][:-4]
         o = add(path, x, 0.0, z, heading)
         lean(w, o, along, half, LIFT[name])
+        # A dip in the middle of a panel must not bury it. Lift to the highest ground under the panel.
+        m = o["m"]
+        span = math.hypot(m[along], m[along + 2]) or 1.0
+        ux, uz = m[along] / span, m[along + 2] / span
+        high = max(w.ground(m[9] + k * half * ux, m[11] + k * half * uz) for k in (-1.0, -0.5, 0.0, 0.5, 1.0))
+        if m[10] < high + LIFT[name]:
+            m[10] = high + LIFT[name]
         return o
 
     # Military compounds: one fence around each group of buildings, a gate on the road, barriers inside.
@@ -340,6 +348,12 @@ def main() -> None:
         for px, pz, fence_h in ready:
             o = add(PALING, px, 0.0, pz, fence_h)
             lean(w, o, 0, 2.5, 0.01)
+            m = o["m"]
+            span = math.hypot(m[0], m[2]) or 1.0
+            ux, uz = m[0] / span, m[2] / span
+            high = max(w.ground(m[9] + k * 2.5 * ux, m[11] + k * 2.5 * uz) for k in (-1.0, -0.5, 0.0, 0.5, 1.0))
+            if m[10] < high + 0.01:
+                m[10] = high + 0.01
             fences.append((px, pz))
             count["town fence"] += 1
         t_fence = cKDTree(fences)
@@ -381,6 +395,12 @@ def main() -> None:
                     for rx, rz, rh in run:
                         o = add(RAIL, rx, 0.0, rz, rh)
                         lean(w, o, 6, 1.2, 0.41)
+                        m = o["m"]
+                        span = math.hypot(m[6], m[8]) or 1.0
+                        ux, uz = m[6] / span, m[8] / span
+                        high = max(w.ground(m[9] + k * 1.2 * ux, m[11] + k * 1.2 * uz) for k in (-1.0, 0.0, 1.0))
+                        if m[10] < high + 0.41:
+                            m[10] = high + 0.41
                         rail_pts.append((rx, rz))
                         count["guardrail"] += 1
                 run = []
@@ -388,6 +408,12 @@ def main() -> None:
                 for rx, rz, rh in run:
                     o = add(RAIL, rx, 0.0, rz, rh)
                     lean(w, o, 6, 1.2, 0.41)
+                    m = o["m"]
+                    span = math.hypot(m[6], m[8]) or 1.0
+                    ux, uz = m[6] / span, m[8] / span
+                    high = max(w.ground(m[9] + k * 1.2 * ux, m[11] + k * 1.2 * uz) for k in (-1.0, 0.0, 1.0))
+                    if m[10] < high + 0.41:
+                        m[10] = high + 0.41
                     rail_pts.append((rx, rz))
                     count["guardrail"] += 1
         t_guard = cKDTree(rail_pts) if rail_pts else t_guard
@@ -414,6 +440,8 @@ def main() -> None:
             px = float(x + rng.uniform(-7.0, 7.0))
             pz = float(z + rng.uniform(-7.0, 7.0))
             if not ground_ok(px, pz) or not road_clear(px, pz, 7.0):
+                continue
+            if t_fence is not None and t_fence.query((px, pz))[0] < 4.0:
                 continue
             if any((px - a) ** 2 + (pz - b) ** 2 < 16 for a, b in dead[-12:]):
                 continue
