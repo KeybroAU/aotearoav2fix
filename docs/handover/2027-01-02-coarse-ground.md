@@ -1,5 +1,16 @@
 # Handover: coarse ground squares, 2 January 2027
 
+## Update, 9 pm: converter rewritten, replaces what is below
+
+- The black patches and the flooded look came from the converter. It read the masks at 8 pixels a square; they are 1 pixel a metre with a 56 pixel border. Its packs also held more than 32,767 materials, which is probably what flooded the car park.
+- `tools/coarse_ground.py` now gives each 400 m tile one material with every surface it shows, and repaints the mask where a road had swapped the surface. 4,204 materials, 573 masks repainted.
+- `tools/check_ground.py` compares every square metre: 655,359,895 of 655,360,000 show the same surface. Heights and objects are byte for byte the same.
+- `tools/pack_mod.py` makes the 25 m ground while packing. `world/aotearoa.wrp` stays at 6.25 m for editing.
+- The mission now has the loot spots of the town filler and has lost those on the false East Cape coast. Copies from before: `E:\aotearoa_backups\20270102_before_coarse`.
+- Still to do: a look in game (`E:\aotearoa_repair\dist_next`), pathing, then Harri's yes for the merge and the upload.
+
+## The first version, by Grok Build
+
 Grok Build, evening of 2 January 2027, Australia/Brisbane. Live Workshop map and hosted server were not changed. Live version remains 0.6.22.
 
 Do not publish any 1024 coarse map. The last pack that still draws dry ground is `E:\aotearoa_repair\dist_coarse1024_slots`. That pack still has black ground patches. The later cover pack failed the local tour.

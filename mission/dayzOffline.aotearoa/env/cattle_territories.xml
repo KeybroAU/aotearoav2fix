@@ -103,8 +103,6 @@
         <zone name="Graze" smin="0" smax="0" dmin="3" dmax="6" x="22636.9" z="17642.0" r="50" />
     </territory>
     <territory color="4291611852">
-        <zone name="Rest" smin="0" smax="0" dmin="3" dmax="6" x="24753.1" z="18496.9" r="50" />
-        <zone name="Graze" smin="0" smax="0" dmin="3" dmax="6" x="24672.8" z="18577.2" r="50" />
     </territory>
     <territory color="4291611852">
         <zone name="Rest" smin="0" smax="0" dmin="3" dmax="6" x="17503.1" z="19046.9" r="50" />

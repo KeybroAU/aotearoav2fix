@@ -386,6 +386,7 @@ def stage_and_pack(tools: Path, out_addons: Path) -> Path:
             elif src.exists():
                 shutil.copy2(src, stage / name)
         copy_layer_tiles(stage / "data" / "layers")
+        coarsen_ground(tools, stage)
         copy_navmesh(stage / "navmesh")
         out_addons.mkdir(parents=True, exist_ok=True)
         (ADDON_ROOT / "include.txt").write_text(COPY_DIRECT)
@@ -424,6 +425,32 @@ def copy_layer_tiles(dest: Path) -> None:
     print(f"  layer tiles: {tiles} satellite, copied {copied}")
     if tiles < 4096:
         sys.exit(f"Only {tiles} satellite tiles in {dest}. The in-game map needs all 4096.")
+
+
+def coarsen_ground(tools: Path, stage: Path) -> None:
+    """Pack the world with 25 m ground squares. With the 6.25 m ones it is edited in, DayZ stops drawing small objects."""
+    work = ADDON_ROOT / "coarse"
+    layers = stage / "data" / "layers"
+    world = stage / "world" / "aotearoa.wrp"
+    (work / "layers").mkdir(parents=True, exist_ok=True)
+    run([sys.executable, MAP_DIR / "tools" / "coarse_ground.py", MAP_DIR / "world" / "aotearoa.wrp",
+         Path(r"P:\maps\aotearoa\data\layers"), work / "aotearoa.wrp", work / "layers", "1024"])
+    exe = tool(tools, "ImageToPAA", "ImageToPAA.exe")
+    for old in layers.glob("P_*.rvmat"):
+        old.unlink()
+    for new in (work / "layers").glob("P_*.rvmat"):
+        shutil.copy2(new, layers / new.name)
+    masks = sorted((work / "layers").glob("M_*.png"))
+    for png in masks:
+        paa = layers / f"{png.stem}.paa"
+        paa.unlink()
+        subprocess.run([str(exe), str(png), str(paa)], check=True, stdout=subprocess.DEVNULL)
+        if not paa.exists():
+            sys.exit(f"{png.name} did not convert")
+    world.unlink()  # a link to the file the map is edited in
+    shutil.move(work / "aotearoa.wrp", world)
+    shutil.rmtree(work)
+    print(f"  ground: 25 m squares, {len(list(layers.glob('P_*.rvmat')))} materials, {len(masks)} masks repainted")
 
 
 def _skipped(path: Path) -> bool:

@@ -1,75 +1,54 @@
-"""Compare the surface each sampled mask pixel shows before and after coarse_ground.py.
+"""Compare the surface the ground shows before and after coarse_ground.py, metre by metre.
 
     python check_ground.py IN.wrp LAYERS_IN OUT.wrp LAYERS_OUT
 """
 from __future__ import annotations
 
-import struct
 import sys
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
 
-from coarse_ground import read_names, slot_map, slots_of
-
-
-def load(wrp: Path):
-    raw = wrp.read_bytes()
-    lx, ly, tx, ty = struct.unpack_from("<4I", raw, 4)
-    mat_at = 24 + tx * ty * 4
-    grid = np.frombuffer(raw, "<u2", lx * ly, mat_at).reshape(ly, lx)
-    names, _ = read_names(raw, mat_at + 2 * lx * ly)
-    return lx, grid, names
+from coarse_ground import codes_of, load, shown, slots_of, squares
 
 
 def main() -> None:
-    src, layers_in, dst, layers_out = map(Path, sys.argv[1:5])
-    n0, grid0, names0 = load(src)
-    n1, grid1, names1 = load(dst)
-    rng = np.random.default_rng(1)
-    slots_cache: dict[tuple[str, int], list] = {}
-    mask_cache: dict[tuple[str, int, int], np.ndarray] = {}
+    a, la, b, lb = map(Path, sys.argv[1:5])
+    surfaces: dict[tuple[str, str], int] = {}
 
-    def slots(folder: Path, names: list[str], idx: int):
-        key = (str(folder), idx)
-        if key not in slots_cache:
-            path = folder / Path(names[idx]).name
-            if not path.exists():
-                path = layers_in / Path(names[idx]).name
-            slots_cache[key] = slots_of(path)
-        return slots_cache[key]
+    def world(path, folder):
+        raw, n, at, grid, names, tail = load(path)
+        table = np.full((len(names), 4), -1, np.int32)
+        for i, name in enumerate(names):
+            if name:
+                for k, pair in enumerate(slots_of(folder / name.split("\\")[-1])):
+                    if any(pair):
+                        table[i, k] = surfaces.setdefault(pair, len(surfaces))
+        return raw, n, at, grid, names, tail, table
 
-    def mask(folder: Path, col: int, row: int) -> np.ndarray:
-        key = (str(folder), col, row)
-        if key not in mask_cache:
-            path = folder / f"M_{col:03d}_{row:03d}_lco.png"
-            if not path.exists():
-                path = layers_in / path.name
-            mask_cache[key] = slot_map(np.array(Image.open(path).convert("RGB")))
-        return mask_cache[key]
-
-    match = 0
-    empty = 0
-    total = 200000
-    k = n0 // n1
-    for _ in range(total):
-        z = int(rng.integers(0, n0))
-        x = int(rng.integers(0, n0))
-        tile_col, tile_row = x // 64, 63 - (z // 64)
-        y, xx = (63 - (z % 64)) * 8 + int(rng.integers(0, 8)), (x % 64) * 8 + int(rng.integers(0, 8))
-        old_slots = slots(layers_in, names0, int(grid0[z, x]))
-        old = old_slots[int(mask(layers_in, tile_col, tile_row)[y, xx])]
-        if not old[0] and not old[1]:
-            old = next((s for s in old_slots if s[0] or s[1]), ("", ""))
-        new_idx = int(grid1[z // k, x // k])
-        new_slots = slots(layers_out, names1, new_idx)
-        new = new_slots[int(mask(layers_out, tile_col, tile_row)[y, xx])]
-        if not new[0] and not new[1]:
-            empty += 1
-        match += old == new
-    print(f"{match} of {total} sampled pixels keep their surface ({match / total:.4f})")
-    print(f"{empty} of {total} sampled pixels land on an empty material slot")
+    A, B = world(a, la), world(b, lb)
+    print("heights same:", A[0][24:A[2]] == B[0][24:B[2]], " objects same:", A[0][A[5]:] == B[0][B[5]:])
+    print("materials", len(A[4]), "->", len(B[4]), " squares", A[1], "->", B[1])
+    wrong, empty, total, bad = 0, 0, 0, Counter()
+    for col in range(64):
+        for row in range(64):
+            name = f"M_{col:03d}_{row:03d}_lco.png"
+            got = []
+            for w, folder in ((A, la), (B, lb)):
+                mats = w[3][squares(row, w[1], True)[:, None], squares(col, w[1])[None, :]][56:-56, 56:-56]
+                if not all(w[4][m].split("\\")[-1].startswith(f"P_{col:03d}-{row:03d}_") for m in np.unique(mats)):
+                    raise SystemExit(f"tile {col}-{row} uses another tile's material")
+                path = folder / name if (folder / name).exists() else la / name
+                got.append(shown(codes_of(path)[56:-56, 56:-56], mats, w[6]))
+            diff = (got[0] != got[1]) & (got[0] != -1)
+            wrong += int(diff.sum())
+            empty += int((got[1] == -1).sum())
+            total += diff.size
+            if diff.any():
+                bad[f"{col}-{row}"] = int(diff.sum())
+    print(f"{total - wrong} of {total} square metres show the same surface ({1 - wrong / total:.6f}), {empty} show an empty slot")
+    print("most changed tiles (of 160,000):", bad.most_common(8))
 
 
 if __name__ == "__main__":
