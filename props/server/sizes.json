@@ -1,0 +1,436 @@
+{
+ "nz_prop_antlers": {
+  "title": "Mounted deer antlers",
+  "size": [0.86,1.04,0.32],
+  "min": [-0.432,1.584,-0.0],
+  "max": [0.432,2.621,0.322],
+  "triangles": [1280,536,178,50]
+ },
+ "nz_prop_armchair_floral": {
+  "title": "Floral armchair",
+  "size": [0.99,1.01,0.9],
+  "min": [-0.494,0.0,-0.48],
+  "max": [0.494,1.011,0.421],
+  "triangles": [3240,1359,452,128]
+ },
+ "nz_prop_bath": {
+  "title": "Avocado bath",
+  "size": [1.68,0.6,0.74],
+  "min": [-0.84,0.0,-0.37],
+  "max": [0.84,0.596,0.37],
+  "triangles": [1668,699,232,66]
+ },
+ "nz_prop_beehives": {
+  "title": "Manuka honey hives",
+  "size": [2.3,1.11,1.15],
+  "min": [-1.15,0.005,-0.575],
+  "max": [1.15,1.111,0.575],
+  "triangles": [1152,482,160,58]
+ },
+ "nz_prop_bench_clutter": {
+  "title": "Kitchen bench bits",
+  "size": [0.9,0.23,0.26],
+  "min": [-0.407,0.0,-0.128],
+  "max": [0.491,0.229,0.136],
+  "triangles": [1944,815,272,77]
+ },
+ "nz_prop_bookcase": {
+  "title": "Bookcase",
+  "size": [0.95,2.05,0.3],
+  "min": [-0.475,0.0,-0.15],
+  "max": [0.475,2.052,0.15],
+  "triangles": [2720,1141,380,170]
+ },
+ "nz_prop_braided_rug": {
+  "title": "Braided rag rug",
+  "size": [1.6,0.07,1.04],
+  "min": [-0.799,-0.026,-0.519],
+  "max": [0.8,0.04,0.52],
+  "triangles": [4752,1994,664,234]
+ },
+ "nz_prop_bunk_bed": {
+  "title": "Hut bunks",
+  "size": [0.99,1.72,2.05],
+  "min": [-0.492,0.0,-1.023],
+  "max": [0.498,1.72,1.023],
+  "triangles": [6800,2500,700,180]
+ },
+ "nz_prop_cattle_stop": {
+  "title": "Cattle stop",
+  "size": [4.31,1.75,2.4],
+  "min": [-2.155,-0.5,-1.2],
+  "max": [2.155,1.25,1.2],
+  "triangles": [972,408,136,58,58]
+ },
+ "nz_prop_clothesline": {
+  "title": "Rotary clothesline",
+  "size": [2.7,2.6,2.7],
+  "min": [-1.349,-0.3,-1.349],
+  "max": [1.349,2.3,1.349],
+  "triangles": [2588,1086,362,102,66]
+ },
+ "nz_prop_coat_hooks": {
+  "title": "Coat hooks with a bush shirt and raincoat",
+  "size": [1.04,1.16,0.26],
+  "min": [-0.525,0.72,-0.097],
+  "max": [0.515,1.882,0.167],
+  "triangles": [4556,1912,636,180]
+ },
+ "nz_prop_dart_board": {
+  "title": "Dartboard",
+  "size": [0.56,0.62,0.18],
+  "min": [-0.28,1.42,0.001],
+  "max": [0.28,2.04,0.181],
+  "triangles": [500,210,70,29]
+ },
+ "nz_prop_double_bed": {
+  "title": "Double bed with crochet blanket",
+  "size": [1.48,1.05,2.03],
+  "min": [-0.742,0.0,-0.998],
+  "max": [0.742,1.05,1.028],
+  "triangles": [6300,2500,700,180]
+ },
+ "nz_prop_drawers": {
+  "title": "Chest of drawers",
+  "size": [0.87,1.3,0.54],
+  "min": [-0.435,0.0,-0.225],
+  "max": [0.435,1.3,0.319],
+  "triangles": [1488,624,208,59]
+ },
+ "nz_prop_farm_gate": {
+  "title": "Steel farm gate, 3.6 m",
+  "size": [4.12,1.9,0.23],
+  "min": [-2.059,-0.5,-0.109],
+  "max": [2.059,1.4,0.12],
+  "triangles": [1002,420,140,40,32]
+ },
+ "nz_prop_fence_strainer": {
+  "title": "Strainer post with stay",
+  "size": [2.18,1.85,0.26],
+  "min": [-2.051,-0.501,-0.124],
+  "max": [0.124,1.35,0.133],
+  "triangles": [1076,450,314,300]
+ },
+ "nz_prop_fence_wire": {
+  "title": "Number 8 wire fence, 5 m",
+  "size": [5.08,1.68,0.18],
+  "min": [-2.5,-0.5,-0.073],
+  "max": [2.579,1.18,0.112],
+  "triangles": [1564,656,218,62,30]
+ },
+ "nz_prop_flying_ducks": {
+  "title": "Three flying ducks",
+  "size": [1.16,0.44,0.07],
+  "min": [-0.494,1.408,-0.011],
+  "max": [0.665,1.848,0.054],
+  "triangles": [2940,1234,410,116]
+ },
+ "nz_prop_formica_table": {
+  "title": "Formica kitchen table",
+  "size": [1.21,0.76,0.77],
+  "min": [-0.606,0.0,-0.386],
+  "max": [0.607,0.759,0.386],
+  "triangles": [1240,520,172,118]
+ },
+ "nz_prop_fridge": {
+  "title": "Old round-shouldered fridge",
+  "size": [0.62,1.72,0.64],
+  "min": [-0.31,0.0,-0.3],
+  "max": [0.31,1.72,0.343],
+  "triangles": [1068,447,148,42]
+ },
+ "nz_prop_gumboots": {
+  "title": "Gumboots and jandals on a mat",
+  "size": [0.78,0.38,0.57],
+  "min": [-0.39,0.0,-0.277],
+  "max": [0.39,0.377,0.292],
+  "triangles": [4332,1818,606,172]
+ },
+ "nz_prop_heater": {
+  "title": "Two-bar heater",
+  "size": [0.61,0.37,0.41],
+  "min": [-0.309,0.0,-0.343],
+  "max": [0.302,0.37,0.067],
+  "triangles": [978,410,136,50]
+ },
+ "nz_prop_honesty_stall": {
+  "title": "Roadside honesty stall",
+  "size": [2.05,2.2,1.2],
+  "min": [-1.027,0.0,-0.547],
+  "max": [1.025,2.201,0.649],
+  "triangles": [7208,2499,699,180]
+ },
+ "nz_prop_kayak_rack": {
+  "title": "Kayak rack",
+  "size": [4.07,2.57,1.1],
+  "min": [-2.033,-0.4,-0.55],
+  "max": [2.033,2.174,0.55],
+  "triangles": [4744,1992,664,180,94]
+ },
+ "nz_prop_kitchen_bench": {
+  "title": "Kitchen bench with sink, 1.8 m",
+  "size": [1.8,1.14,0.73],
+  "min": [-0.9,0.0,-0.295],
+  "max": [0.9,1.142,0.435],
+  "triangles": [2668,1120,372,106]
+ },
+ "nz_prop_kitchen_chair": {
+  "title": "Chrome and vinyl kitchen chair",
+  "size": [0.41,0.89,0.53],
+  "min": [-0.207,0.0,-0.304],
+  "max": [0.208,0.892,0.228],
+  "triangles": [2160,907,302,86]
+ },
+ "nz_prop_kitchen_wall_cupboard": {
+  "title": "Kitchen wall cupboards, 1.2 m",
+  "size": [1.2,0.62,0.6],
+  "min": [-0.6,1.45,-0.0],
+  "max": [0.6,2.07,0.604],
+  "triangles": [1704,714,238,68]
+ },
+ "nz_prop_laundry_tub": {
+  "title": "Double concrete laundry tub",
+  "size": [1.14,1.1,0.56],
+  "min": [-0.57,-0.001,-0.29],
+  "max": [0.57,1.101,0.27],
+  "triangles": [2256,946,314,90]
+ },
+ "nz_prop_letterbox_can": {
+  "title": "Milk can letterbox",
+  "size": [0.48,1.81,0.8],
+  "min": [-0.242,-0.5,-0.34],
+  "max": [0.242,1.313,0.457],
+  "triangles": [1512,634,210,59]
+ },
+ "nz_prop_letterbox_microwave": {
+  "title": "Microwave letterbox",
+  "size": [0.52,1.78,0.73],
+  "min": [-0.262,-0.502,-0.195],
+  "max": [0.262,1.275,0.538],
+  "triangles": [924,388,128,36]
+ },
+ "nz_prop_letterbox_row": {
+  "title": "Row of rural letterboxes",
+  "size": [2.5,1.85,0.48],
+  "min": [-1.25,-0.5,-0.236],
+  "max": [1.25,1.351,0.246],
+  "triangles": [1072,450,150,42]
+ },
+ "nz_prop_log_burner": {
+  "title": "Log burner on a hearth",
+  "size": [1.15,2.5,1.03],
+  "min": [-0.601,0.0,-0.515],
+  "max": [0.545,2.5,0.515],
+  "triangles": [3188,1338,446,126]
+ },
+ "nz_prop_long_drop": {
+  "title": "Long drop toilet",
+  "size": [1.55,3.29,1.92],
+  "min": [-0.777,-0.43,-0.91],
+  "max": [0.775,2.86,1.011],
+  "triangles": [2052,861,287,105,96]
+ },
+ "nz_prop_picnic_table": {
+  "title": "Campsite picnic table",
+  "size": [1.91,0.8,1.75],
+  "min": [-0.958,-0.04,-0.873],
+  "max": [0.95,0.761,0.873],
+  "triangles": [836,350,116,38]
+ },
+ "nz_prop_picture_coast": {
+  "title": "Painting: pohutukawa coast",
+  "size": [0.67,0.47,0.02],
+  "min": [-0.335,1.265,0.001],
+  "max": [0.335,1.735,0.025],
+  "triangles": [188,78,30,30]
+ },
+ "nz_prop_picture_lake": {
+  "title": "Painting: lake and lupins",
+  "size": [0.81,0.56,0.02],
+  "min": [-0.405,1.22,0.001],
+  "max": [0.405,1.78,0.025],
+  "triangles": [188,78,30,30]
+ },
+ "nz_prop_picture_paddock": {
+  "title": "Painting: sheep paddock",
+  "size": [0.54,0.38,0.02],
+  "min": [-0.27,1.31,0.001],
+  "max": [0.27,1.69,0.025],
+  "triangles": [188,78,30,30]
+ },
+ "nz_prop_sheep_ramp": {
+  "title": "Sheep loading ramp",
+  "size": [3.19,2.5,1.08],
+  "min": [-1.594,-0.5,-0.541],
+  "max": [1.594,2.0,0.541],
+  "triangles": [1996,838,278,82,66]
+ },
+ "nz_prop_sheep_yard": {
+  "title": "Sheep yard rails, 3 m",
+  "size": [3.08,1.65,0.18],
+  "min": [-1.51,-0.5,-0.107],
+  "max": [1.573,1.15,0.071],
+  "triangles": [1092,372,152,42,30]
+ },
+ "nz_prop_sheepskin": {
+  "title": "Sheepskin rug",
+  "size": [1.02,0.04,0.71],
+  "min": [-0.51,0.001,-0.358],
+  "max": [0.51,0.041,0.35],
+  "triangles": [2560,1075,358,101]
+ },
+ "nz_prop_sideboard": {
+  "title": "Sideboard with record player",
+  "size": [1.5,1.25,0.57],
+  "min": [-0.75,-0.004,-0.295],
+  "max": [0.75,1.245,0.276],
+  "triangles": [1918,805,268,76]
+ },
+ "nz_prop_sign_aa": {
+  "title": "Yellow finger signpost",
+  "size": [1.27,3.42,2.06],
+  "min": [-1.035,-0.4,-1.028],
+  "max": [0.236,3.02,1.037],
+  "triangles": [420,176,58,28,28]
+ },
+ "nz_prop_sign_doc": {
+  "title": "Green track sign",
+  "size": [1.35,2.1,0.16],
+  "min": [-0.675,-0.5,-0.105],
+  "max": [0.675,1.6,0.053],
+  "triangles": [228,95,30,30]
+ },
+ "nz_prop_sign_kiwi": {
+  "title": "Kiwi crossing sign",
+  "size": [0.94,3.12,0.09],
+  "min": [-0.472,-0.4,-0.038],
+  "max": [0.472,2.72,0.053],
+  "triangles": [100,42,30,30,30]
+ },
+ "nz_prop_sign_onelane": {
+  "title": "One lane bridge sign",
+  "size": [1.0,3.17,0.09],
+  "min": [-0.5,-0.4,-0.038],
+  "max": [0.5,2.775,0.053],
+  "triangles": [72,30,30,30,30]
+ },
+ "nz_prop_silage_bales": {
+  "title": "Wrapped silage bales",
+  "size": [4.28,2.44,2.44],
+  "min": [-2.984,-0.038,-1.758],
+  "max": [1.297,2.402,0.679],
+  "triangles": [5720,2401,700,179,60]
+ },
+ "nz_prop_sofa_floral": {
+  "title": "Floral sofa",
+  "size": [2.15,1.02,0.9],
+  "min": [-1.074,0.0,-0.481],
+  "max": [1.074,1.025,0.419],
+  "triangles": [6412,2500,699,180]
+ },
+ "nz_prop_stove": {
+  "title": "Old electric stove",
+  "size": [0.61,1.14,0.7],
+  "min": [-0.305,0.0,-0.3],
+  "max": [0.305,1.14,0.403],
+  "triangles": [4032,1692,563,161]
+ },
+ "nz_prop_tin_boat": {
+  "title": "Tinny on a trailer",
+  "size": [5.21,1.35,1.96],
+  "min": [-2.321,0.0,-0.98],
+  "max": [2.89,1.345,0.98],
+  "triangles": [6180,2499,699,180,63]
+ },
+ "nz_prop_toilet": {
+  "title": "Toilet",
+  "size": [0.43,0.9,0.71],
+  "min": [-0.215,0.0,-0.37],
+  "max": [0.215,0.898,0.34],
+  "triangles": [1568,658,218,61]
+ },
+ "nz_prop_toy_bee": {
+  "title": "Wooden pull-along bee",
+  "size": [0.49,0.16,0.15],
+  "min": [-0.4,0.0,-0.076],
+  "max": [0.085,0.163,0.076],
+  "triangles": [1016,426,142,40]
+ },
+ "nz_prop_trampoline": {
+  "title": "Trampoline",
+  "size": [3.73,0.95,3.68],
+  "min": [-1.863,0.001,-1.863],
+  "max": [1.863,0.952,1.821],
+  "triangles": [2876,1206,402,114,46]
+ },
+ "nz_prop_trough": {
+  "title": "Concrete water trough",
+  "size": [1.69,0.61,1.64],
+  "min": [-0.867,-0.003,-0.82],
+  "max": [0.82,0.611,0.82],
+  "triangles": [624,262,87,30]
+ },
+ "nz_prop_tv_old": {
+  "title": "Old television on a stand",
+  "size": [0.84,1.53,0.44],
+  "min": [-0.42,-0.001,-0.22],
+  "max": [0.42,1.524,0.22],
+  "triangles": [1200,503,168,48]
+ },
+ "nz_prop_vanity": {
+  "title": "Bathroom vanity and mirror cabinet",
+  "size": [0.78,1.74,0.59],
+  "min": [-0.39,0.0,-0.24],
+  "max": [0.39,1.74,0.346],
+  "triangles": [1784,748,248,70]
+ },
+ "nz_prop_wall_calendar": {
+  "title": "Farm supplies calendar",
+  "size": [0.3,0.5,0.03],
+  "min": [-0.15,1.35,0.001],
+  "max": [0.15,1.848,0.029],
+  "triangles": [334,140,46,30]
+ },
+ "nz_prop_wall_clock": {
+  "title": "Kitchen clock",
+  "size": [0.31,0.31,0.05],
+  "min": [-0.155,1.695,-0.0],
+  "max": [0.155,2.005,0.045],
+  "triangles": [388,161,54,29]
+ },
+ "nz_prop_wardrobe": {
+  "title": "Wardrobe",
+  "size": [1.17,1.82,1.06],
+  "min": [-0.585,0.04,-0.285],
+  "max": [0.585,1.855,0.774],
+  "triangles": [2432,1020,340,97]
+ },
+ "nz_prop_washing_machine": {
+  "title": "Top-loading washing machine",
+  "size": [0.6,1.28,0.62],
+  "min": [-0.3,0.0,-0.29],
+  "max": [0.3,1.285,0.328],
+  "triangles": [1200,504,168,48]
+ },
+ "nz_prop_water_cylinder": {
+  "title": "Copper hot water cylinder",
+  "size": [0.9,2.4,0.62],
+  "min": [-0.45,0.0,-0.31],
+  "max": [0.45,2.4,0.31],
+  "triangles": [3088,1296,432,122]
+ },
+ "nz_prop_water_tank": {
+  "title": "Farm water tank",
+  "size": [3.39,3.0,3.29],
+  "min": [-1.911,-0.001,-1.478],
+  "max": [1.478,3.0,1.816],
+  "triangles": [4136,1737,578,165,60]
+ },
+ "nz_prop_woodpile": {
+  "title": "Stacked firewood",
+  "size": [2.41,1.5,0.72],
+  "min": [-1.205,-0.2,-0.362],
+  "max": [1.205,1.3,0.36],
+  "triangles": [3468,1456,484,284]
+ }
+}

@@ -1,0 +1,5 @@
+tools/art_cache/
+pictures/single/
+__pycache__/
+build/
+pictures/*.png
