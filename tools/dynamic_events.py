@@ -58,7 +58,7 @@ LOOT = {
 
 
 def obj(cls, x, y, z, yaw) -> dict:
-    return {"cls": cls, "x": round(x, 2), "y": round(z, 2), "z": round(y, 2), "yaw": round(yaw % 360, 1)}
+    return {"cls": cls, "x": round(x, 2), "y": round(z + fs.LIFT.get(cls, 0.0), 2), "z": round(y, 2), "yaw": round(yaw % 360, 1)}
 
 
 def site(kind, label, x, y, objects) -> dict:

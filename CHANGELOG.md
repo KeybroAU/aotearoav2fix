@@ -17,6 +17,7 @@ Versions follow `MAJOR.MINOR.PATCH`. `VERSION` holds the current one, and `mod/m
 ### Fixed
 
 - Small objects no longer vanish on normal graphics settings. The ground is packed with 25 m squares instead of 6.25 m ones, which also raises the frame rate, and every square metre was checked against the old ground (`tools/coarse_ground.py`, `tools/check_ground.py`)
+- Plane crash and food stash pieces that were sunk in the ground or floating now sit on it (`tools/seat_events.py`)
 - A false second copy of the East Cape coast in the sea at the map's eastern edge is gone (`tools/sink_ghost_coast.py`), and so are 4,000 street lamps and power poles that stood twice in the same spot
 - Loot in the NZ buildings and the Sky Tower lands on its shelves and floors. It was a quarter turn off, and some fell outside the walls. `tools/pack_mod.py` now takes each building's loot list from its own pack
 - The ground picture is a natural green instead of blue-green on 914 tiles (`tools/green_ground.py`)

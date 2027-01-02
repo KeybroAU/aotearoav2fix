@@ -27,42 +27,42 @@
       {
        "cls": "StaticObj_Misc_TirePile",
        "x": 7660.51,
-       "y": 116.0,
+       "y": 120.28,
        "z": 3480.47,
        "yaw": 261.7
       },
       {
        "cls": "StaticObj_Misc_Tire_Big",
        "x": 7647.01,
-       "y": 116.07,
+       "y": 116.45,
        "z": 3476.42,
        "yaw": 56.0
       },
       {
        "cls": "StaticObj_Crates_Small",
        "x": 7637.08,
-       "y": 115.14,
+       "y": 115.46,
        "z": 3464.17,
        "yaw": 255.9
       },
       {
        "cls": "StaticObj_Misc_WoodenCrate",
        "x": 7621.58,
-       "y": 114.16,
+       "y": 114.95,
        "z": 3464.69,
        "yaw": 209.7
       },
       {
        "cls": "StaticObj_ShellCrater2_Debris",
        "x": 7607.92,
-       "y": 112.51,
+       "y": 113.15,
        "z": 3460.98,
        "yaw": 46.0
       },
       {
        "cls": "StaticObj_Misc_Pallets1",
        "x": 7592.19,
-       "y": 110.9,
+       "y": 111.97,
        "z": 3462.02,
        "yaw": 143.6
       }
@@ -138,49 +138,49 @@
       {
        "cls": "StaticObj_ShellCrater2_Debris",
        "x": 24070.76,
-       "y": 17.38,
+       "y": 16.74,
        "z": 17907.1,
        "yaw": 236.5
       },
       {
        "cls": "StaticObj_Misc_TirePile",
        "x": 24057.8,
-       "y": 19.55,
+       "y": 23.06,
        "z": 17914.58,
        "yaw": 201.2
       },
       {
        "cls": "StaticObj_Misc_Tire_Big",
        "x": 24042.05,
-       "y": 22.94,
+       "y": 22.55,
        "z": 17905.03,
        "yaw": 125.5
       },
       {
        "cls": "StaticObj_Crates_Small",
        "x": 24028.17,
-       "y": 25.98,
+       "y": 25.31,
        "z": 17906.86,
        "yaw": 101.4
       },
       {
        "cls": "StaticObj_Misc_WoodenCrate",
        "x": 24015.0,
-       "y": 29.09,
+       "y": 28.57,
        "z": 17913.08,
        "yaw": 229.7
       },
       {
        "cls": "StaticObj_ShellCrater2_Debris",
        "x": 23999.75,
-       "y": 32.73,
+       "y": 32.08,
        "z": 17906.6,
        "yaw": 340.5
       },
       {
        "cls": "StaticObj_Misc_Pallets1",
        "x": 23989.33,
-       "y": 34.97,
+       "y": 34.31,
        "z": 17929.66,
        "yaw": 117.0
       }
@@ -256,49 +256,49 @@
       {
        "cls": "StaticObj_ShellCrater2_Debris",
        "x": 12470.26,
-       "y": 323.23,
+       "y": 323.44,
        "z": 12311.56,
        "yaw": 219.7
       },
       {
        "cls": "StaticObj_Misc_TirePile",
        "x": 12461.15,
-       "y": 323.08,
+       "y": 327.71,
        "z": 12322.41,
        "yaw": 14.7
       },
       {
        "cls": "StaticObj_Misc_Tire_Big",
        "x": 12459.36,
-       "y": 322.54,
+       "y": 322.69,
        "z": 12341.64,
        "yaw": 274.3
       },
       {
        "cls": "StaticObj_Crates_Small",
        "x": 12440.93,
-       "y": 317.47,
+       "y": 319.18,
        "z": 12341.82,
        "yaw": 41.3
       },
       {
        "cls": "StaticObj_Misc_WoodenCrate",
        "x": 12435.8,
-       "y": 316.4,
+       "y": 317.92,
        "z": 12357.23,
        "yaw": 236.8
       },
       {
        "cls": "StaticObj_ShellCrater2_Debris",
        "x": 12422.73,
-       "y": 310.08,
+       "y": 312.51,
        "z": 12363.54,
        "yaw": 41.4
       },
       {
        "cls": "StaticObj_Misc_Pallets1",
        "x": 12416.3,
-       "y": 308.83,
+       "y": 311.26,
        "z": 12377.47,
        "yaw": 59.1
       }
@@ -374,49 +374,49 @@
       {
        "cls": "StaticObj_ShellCrater2_Debris",
        "x": 15892.86,
-       "y": 3.14,
+       "y": 2.98,
        "z": 21070.79,
        "yaw": 25.7
       },
       {
        "cls": "StaticObj_Misc_TirePile",
        "x": 15883.99,
-       "y": 2.93,
+       "y": 7.21,
        "z": 21058.12,
        "yaw": 161.3
       },
       {
        "cls": "StaticObj_Misc_Tire_Big",
        "x": 15900.43,
-       "y": 2.7,
+       "y": 3.08,
        "z": 21041.06,
        "yaw": 30.1
       },
       {
        "cls": "StaticObj_Crates_Small",
        "x": 15885.75,
-       "y": 2.45,
+       "y": 2.53,
        "z": 21029.4,
        "yaw": 297.5
       },
       {
        "cls": "StaticObj_Misc_WoodenCrate",
        "x": 15874.61,
-       "y": 2.04,
+       "y": 2.45,
        "z": 21017.12,
        "yaw": 56.7
       },
       {
        "cls": "StaticObj_ShellCrater2_Debris",
        "x": 15884.0,
-       "y": 1.53,
+       "y": 1.63,
        "z": 21001.28,
        "yaw": 328.6
       },
       {
        "cls": "StaticObj_Misc_Pallets1",
        "x": 15879.77,
-       "y": 1.06,
+       "y": 1.52,
        "z": 20987.81,
        "yaw": 261.2
       }
@@ -499,28 +499,28 @@
       {
        "cls": "StaticObj_Misc_TirePile",
        "x": 1078.5,
-       "y": 4.17,
+       "y": 8.45,
        "z": 3939.53,
        "yaw": 185.1
       },
       {
        "cls": "StaticObj_Misc_Tire_Big",
        "x": 1087.49,
-       "y": 3.53,
+       "y": 3.71,
        "z": 3956.78,
        "yaw": 290.5
       },
       {
        "cls": "StaticObj_Crates_Small",
        "x": 1076.7,
-       "y": 2.39,
+       "y": 2.34,
        "z": 3968.19,
        "yaw": 7.5
       },
       {
        "cls": "StaticObj_Misc_WoodenCrate",
        "x": 1085.08,
-       "y": 1.89,
+       "y": 2.19,
        "z": 3985.26,
        "yaw": 70.7
       },
@@ -534,7 +534,7 @@
       {
        "cls": "StaticObj_Misc_Pallets1",
        "x": 1065.08,
-       "y": -1.62,
+       "y": -0.51,
        "z": 4008.56,
        "yaw": 8.4
       }
@@ -610,49 +610,49 @@
       {
        "cls": "StaticObj_ShellCrater2_Debris",
        "x": 10868.62,
-       "y": 156.22,
+       "y": 155.21,
        "z": 8101.92,
        "yaw": 277.3
       },
       {
        "cls": "StaticObj_Misc_TirePile",
        "x": 10859.82,
-       "y": 160.22,
+       "y": 163.0,
        "z": 8079.22,
        "yaw": 129.7
       },
       {
        "cls": "StaticObj_Misc_Tire_Big",
        "x": 10841.13,
-       "y": 162.79,
+       "y": 162.03,
        "z": 8096.43,
        "yaw": 29.9
       },
       {
        "cls": "StaticObj_Crates_Small",
        "x": 10832.66,
-       "y": 175.55,
+       "y": 171.87,
        "z": 8072.4,
        "yaw": 74.7
       },
       {
        "cls": "StaticObj_Misc_WoodenCrate",
        "x": 10818.18,
-       "y": 182.46,
+       "y": 179.05,
        "z": 8072.62,
        "yaw": 55.4
       },
       {
        "cls": "StaticObj_ShellCrater2_Debris",
        "x": 10800.59,
-       "y": 183.13,
+       "y": 179.36,
        "z": 8085.4,
        "yaw": 139.0
       },
       {
        "cls": "StaticObj_Misc_Pallets1",
        "x": 10790.31,
-       "y": 199.48,
+       "y": 196.11,
        "z": 8068.69,
        "yaw": 236.8
       }
@@ -728,49 +728,49 @@
       {
        "cls": "StaticObj_ShellCrater2_Debris",
        "x": 4270.68,
-       "y": 293.38,
+       "y": 293.87,
        "z": 5709.48,
        "yaw": 221.7
       },
       {
        "cls": "StaticObj_Misc_TirePile",
        "x": 4259.95,
-       "y": 288.44,
+       "y": 293.52,
        "z": 5718.79,
        "yaw": 181.6
       },
       {
        "cls": "StaticObj_Misc_Tire_Big",
        "x": 4245.22,
-       "y": 280.96,
+       "y": 282.3,
        "z": 5721.49,
        "yaw": 289.5
       },
       {
        "cls": "StaticObj_Crates_Small",
        "x": 4239.7,
-       "y": 274.38,
+       "y": 275.35,
        "z": 5739.42,
        "yaw": 306.7
       },
       {
        "cls": "StaticObj_Misc_WoodenCrate",
        "x": 4226.69,
-       "y": 265.04,
+       "y": 266.35,
        "z": 5744.96,
        "yaw": 278.8
       },
       {
        "cls": "StaticObj_ShellCrater2_Debris",
        "x": 4211.49,
-       "y": 254.72,
+       "y": 255.8,
        "z": 5746.88,
        "yaw": 224.6
       },
       {
        "cls": "StaticObj_Misc_Pallets1",
        "x": 4201.92,
-       "y": 244.69,
+       "y": 246.11,
        "z": 5758.11,
        "yaw": 264.3
       }
@@ -846,49 +846,49 @@
       {
        "cls": "StaticObj_ShellCrater2_Debris",
        "x": 15527.71,
-       "y": 2.54,
+       "y": 2.4,
        "z": 12887.02,
        "yaw": 281.2
       },
       {
        "cls": "StaticObj_Misc_TirePile",
        "x": 15540.64,
-       "y": 1.98,
+       "y": 6.13,
        "z": 12880.96,
        "yaw": 331.1
       },
       {
        "cls": "StaticObj_Misc_Tire_Big",
        "x": 15552.06,
-       "y": 1.57,
+       "y": 1.7,
        "z": 12872.85,
        "yaw": 276.6
       },
       {
        "cls": "StaticObj_Crates_Small",
        "x": 15559.9,
-       "y": 1.3,
+       "y": 1.24,
        "z": 12859.91,
        "yaw": 349.9
       },
       {
        "cls": "StaticObj_Misc_WoodenCrate",
        "x": 15566.93,
-       "y": 0.79,
+       "y": 1.31,
        "z": 12845.86,
        "yaw": 136.2
       },
       {
        "cls": "StaticObj_ShellCrater2_Debris",
        "x": 15582.33,
-       "y": -1.81,
+       "y": -2.17,
        "z": 12843.14,
        "yaw": 216.1
       },
       {
        "cls": "StaticObj_Misc_Pallets1",
        "x": 15592.9,
-       "y": -4.36,
+       "y": -4.15,
        "z": 12833.9,
        "yaw": 229.5
       }
@@ -971,14 +971,14 @@
       {
        "cls": "StaticObj_Misc_TirePile",
        "x": 18543.42,
-       "y": 3.84,
+       "y": 8.55,
        "z": 20708.05,
        "yaw": 3.1
       },
       {
        "cls": "StaticObj_Misc_Tire_Big",
        "x": 18556.87,
-       "y": 3.36,
+       "y": 4.27,
        "z": 20714.43,
        "yaw": 247.7
       },
@@ -992,21 +992,21 @@
       {
        "cls": "StaticObj_Misc_WoodenCrate",
        "x": 18584.78,
-       "y": 3.17,
+       "y": 3.34,
        "z": 20716.68,
        "yaw": 259.5
       },
       {
        "cls": "StaticObj_ShellCrater2_Debris",
        "x": 18599.6,
-       "y": 3.12,
+       "y": 2.96,
        "z": 20708.93,
        "yaw": 271.2
       },
       {
        "cls": "StaticObj_Misc_Pallets1",
        "x": 18614.35,
-       "y": 2.81,
+       "y": 2.97,
        "z": 20701.91,
        "yaw": 329.1
       }
@@ -1082,49 +1082,49 @@
       {
        "cls": "StaticObj_ShellCrater2_Debris",
        "x": 6722.2,
-       "y": 339.75,
+       "y": 340.62,
        "z": 6720.85,
        "yaw": 178.2
       },
       {
        "cls": "StaticObj_Misc_TirePile",
        "x": 6734.08,
-       "y": 342.88,
+       "y": 347.99,
        "z": 6729.43,
        "yaw": 342.2
       },
       {
        "cls": "StaticObj_Misc_Tire_Big",
        "x": 6738.18,
-       "y": 344.94,
+       "y": 346.0,
        "z": 6743.86,
        "yaw": 52.0
       },
       {
        "cls": "StaticObj_Crates_Small",
        "x": 6736.47,
-       "y": 346.67,
+       "y": 347.43,
        "z": 6762.65,
        "yaw": 331.8
       },
       {
        "cls": "StaticObj_Misc_WoodenCrate",
        "x": 6758.4,
-       "y": 347.99,
+       "y": 348.11,
        "z": 6763.69,
        "yaw": 167.3
       },
       {
        "cls": "StaticObj_ShellCrater2_Debris",
        "x": 6766.92,
-       "y": 347.02,
+       "y": 346.37,
        "z": 6774.81,
        "yaw": 163.7
       },
       {
        "cls": "StaticObj_Misc_Pallets1",
        "x": 6776.77,
-       "y": 344.7,
+       "y": 344.21,
        "z": 6784.92,
        "yaw": 117.6
       }
@@ -1242,7 +1242,7 @@
       {
        "cls": "StaticObj_Misc_WoodenCrate",
        "x": 17843.52,
-       "y": 2.41,
+       "y": 2.71,
        "z": 20216.9,
        "yaw": 250.1
       },
@@ -1256,7 +1256,7 @@
       {
        "cls": "StaticObj_Misc_Pallet",
        "x": 17834.58,
-       "y": 2.24,
+       "y": 2.34,
        "z": 20211.67,
        "yaw": 127.8
       }
@@ -1355,7 +1355,7 @@
       {
        "cls": "StaticObj_Misc_WoodenCrate",
        "x": 3679.92,
-       "y": 2.1,
+       "y": 2.4,
        "z": 1166.53,
        "yaw": 173.6
       },
@@ -1369,7 +1369,7 @@
       {
        "cls": "StaticObj_Misc_Pallet",
        "x": 3670.98,
-       "y": 2.28,
+       "y": 2.38,
        "z": 1161.3,
        "yaw": 351.4
       }
@@ -1468,7 +1468,7 @@
       {
        "cls": "StaticObj_Misc_WoodenCrate",
        "x": 13761.36,
-       "y": 2.01,
+       "y": 2.31,
        "z": 8723.77,
        "yaw": 258.8
       },
@@ -1482,7 +1482,7 @@
       {
        "cls": "StaticObj_Misc_Pallet",
        "x": 13752.42,
-       "y": 1.73,
+       "y": 1.83,
        "z": 8718.54,
        "yaw": 271.2
       }
@@ -1581,7 +1581,7 @@
       {
        "cls": "StaticObj_Misc_WoodenCrate",
        "x": 24741.31,
-       "y": 1.27,
+       "y": 1.57,
        "z": 17023.57,
        "yaw": 121.4
       },
@@ -1595,7 +1595,7 @@
       {
        "cls": "StaticObj_Misc_Pallet",
        "x": 24732.37,
-       "y": 1.13,
+       "y": 1.23,
        "z": 17018.34,
        "yaw": 146.7
       }
@@ -1694,7 +1694,7 @@
       {
        "cls": "StaticObj_Misc_WoodenCrate",
        "x": 10110.11,
-       "y": 1.34,
+       "y": 1.64,
        "z": 5383.44,
        "yaw": 18.4
       },
@@ -1708,7 +1708,7 @@
       {
        "cls": "StaticObj_Misc_Pallet",
        "x": 10101.17,
-       "y": 1.62,
+       "y": 1.72,
        "z": 5378.21,
        "yaw": 95.7
       }
@@ -1807,7 +1807,7 @@
       {
        "cls": "StaticObj_Misc_WoodenCrate",
        "x": 9840.23,
-       "y": 2.2,
+       "y": 2.5,
        "z": 9415.87,
        "yaw": 22.9
       },
@@ -1821,7 +1821,7 @@
       {
        "cls": "StaticObj_Misc_Pallet",
        "x": 9831.29,
-       "y": 2.43,
+       "y": 2.53,
        "z": 9410.64,
        "yaw": 340.8
       }
@@ -1920,7 +1920,7 @@
       {
        "cls": "StaticObj_Misc_WoodenCrate",
        "x": 1314.13,
-       "y": 1.94,
+       "y": 2.24,
        "z": 4167.37,
        "yaw": 322.8
       },
@@ -1934,7 +1934,7 @@
       {
        "cls": "StaticObj_Misc_Pallet",
        "x": 1305.18,
-       "y": 1.58,
+       "y": 1.68,
        "z": 4162.14,
        "yaw": 322.6
       }
@@ -2033,7 +2033,7 @@
       {
        "cls": "StaticObj_Misc_WoodenCrate",
        "x": 7887.43,
-       "y": 2.17,
+       "y": 2.47,
        "z": 2881.58,
        "yaw": 230.0
       },
@@ -2047,7 +2047,7 @@
       {
        "cls": "StaticObj_Misc_Pallet",
        "x": 7878.49,
-       "y": 2.17,
+       "y": 2.27,
        "z": 2876.35,
        "yaw": 80.8
       }
@@ -2146,7 +2146,7 @@
       {
        "cls": "StaticObj_Misc_WoodenCrate",
        "x": 21851.78,
-       "y": 2.01,
+       "y": 2.31,
        "z": 15933.6,
        "yaw": 64.9
       },
@@ -2160,7 +2160,7 @@
       {
        "cls": "StaticObj_Misc_Pallet",
        "x": 21842.84,
-       "y": 2.11,
+       "y": 2.21,
        "z": 15928.37,
        "yaw": 309.7
       }
@@ -2224,7 +2224,7 @@
       {
        "cls": "StaticObj_Misc_BoxWooden",
        "x": 12265.6,
-       "y": 288.76,
+       "y": 289.25,
        "z": 9442.4,
        "yaw": 0.0
       }
@@ -2280,7 +2280,7 @@
       {
        "cls": "StaticObj_Misc_BoxWooden",
        "x": 13578.1,
-       "y": 363.91,
+       "y": 364.4,
        "z": 10379.9,
        "yaw": 0.0
       }
@@ -2336,7 +2336,7 @@
       {
        "cls": "StaticObj_Misc_BoxWooden",
        "x": 10203.1,
-       "y": 331.22,
+       "y": 331.71,
        "z": 8654.9,
        "yaw": 0.0
       }
@@ -2392,7 +2392,7 @@
       {
        "cls": "StaticObj_Misc_BoxWooden",
        "x": 8853.1,
-       "y": 264.72,
+       "y": 265.21,
        "z": 6217.4,
        "yaw": 0.0
       }
@@ -2448,7 +2448,7 @@
       {
        "cls": "StaticObj_Misc_BoxWooden",
        "x": 5965.6,
-       "y": 348.69,
+       "y": 349.18,
        "z": 4492.4,
        "yaw": 0.0
       }
@@ -2504,7 +2504,7 @@
       {
        "cls": "StaticObj_Misc_BoxWooden",
        "x": 12603.1,
-       "y": 290.17,
+       "y": 290.66,
        "z": 11767.4,
        "yaw": 0.0
       }
@@ -2560,7 +2560,7 @@
       {
        "cls": "StaticObj_Misc_BoxWooden",
        "x": 7578.1,
-       "y": 302.04,
+       "y": 302.53,
        "z": 5692.4,
        "yaw": 0.0
       }
@@ -2616,7 +2616,7 @@
       {
        "cls": "StaticObj_Misc_BoxWooden",
        "x": 14853.1,
-       "y": 254.26,
+       "y": 254.75,
        "z": 10942.4,
        "yaw": 0.0
       }
@@ -2672,7 +2672,7 @@
       {
        "cls": "StaticObj_Misc_BoxWooden",
        "x": 11928.1,
-       "y": 277.4,
+       "y": 277.89,
        "z": 10642.4,
        "yaw": 0.0
       }
@@ -2728,7 +2728,7 @@
       {
        "cls": "StaticObj_Misc_BoxWooden",
        "x": 4090.6,
-       "y": 358.98,
+       "y": 359.47,
        "z": 4979.9,
        "yaw": 0.0
       }
@@ -2784,7 +2784,7 @@
       {
        "cls": "StaticObj_Misc_BoxWooden",
        "x": 20140.6,
-       "y": 320.16,
+       "y": 320.65,
        "z": 15779.9,
        "yaw": 0.0
       }
@@ -2840,7 +2840,7 @@
       {
        "cls": "StaticObj_Misc_BoxWooden",
        "x": 18490.6,
-       "y": 261.02,
+       "y": 261.51,
        "z": 12929.9,
        "yaw": 0.0
       }
@@ -2896,7 +2896,7 @@
       {
        "cls": "StaticObj_Misc_BoxWooden",
        "x": 5928.1,
-       "y": 263.6,
+       "y": 264.09,
        "z": 6517.4,
        "yaw": 0.0
       }
@@ -2952,7 +2952,7 @@
       {
        "cls": "StaticObj_Misc_BoxWooden",
        "x": 7990.6,
-       "y": 260.58,
+       "y": 261.07,
        "z": 4454.9,
        "yaw": 0.0
       }
@@ -3008,7 +3008,7 @@
       {
        "cls": "StaticObj_Misc_BoxWooden",
        "x": 2553.1,
-       "y": 253.57,
+       "y": 254.06,
        "z": 4642.4,
        "yaw": 0.0
       }
@@ -3064,7 +3064,7 @@
       {
        "cls": "StaticObj_Misc_BoxWooden",
        "x": 11365.6,
-       "y": 251.86,
+       "y": 252.35,
        "z": 8354.9,
        "yaw": 0.0
       }

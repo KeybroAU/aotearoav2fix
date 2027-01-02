@@ -4,7 +4,7 @@
    "name": "Land_wreck_truck01_aban1_green_DE",
    "pos": [
     15112.144,
-    3.108,
+    3.041,
     23504.464
    ],
    "ypr": [
@@ -19,7 +19,7 @@
    "name": "Land_Wreck_Trailer_Closed_DE",
    "pos": [
     15102.71,
-    3.185,
+    4.13,
     23513.409
    ],
    "ypr": [
@@ -34,7 +34,7 @@
    "name": "StaticObj_Wreck_Decal_Small1_DE",
    "pos": [
     15106.848,
-    3.15,
+    3.088,
     23510.227
    ],
    "ypr": [
@@ -49,7 +49,7 @@
    "name": "StaticObj_Misc_WoodenCrate",
    "pos": [
     15093.162,
-    3.308,
+    3.523,
     23515.438
    ],
    "ypr": [
@@ -64,7 +64,7 @@
    "name": "StaticObj_Crates_Small",
    "pos": [
     15093.519,
-    3.296,
+    3.234,
     23519.843
    ],
    "ypr": [
@@ -79,7 +79,7 @@
    "name": "StaticObj_Misc_Pallets1",
    "pos": [
     15090.157,
-    3.337,
+    3.608,
     23520.436
    ],
    "ypr": [
@@ -94,7 +94,7 @@
    "name": "StaticObj_Misc_Pallet",
    "pos": [
     15088.264,
-    3.374,
+    3.385,
     23520.033
    ],
    "ypr": [
@@ -109,7 +109,7 @@
    "name": "StaticObj_Crates_Small_Stack",
    "pos": [
     15083.528,
-    3.415,
+    3.33,
     23515.489
    ],
    "ypr": [
@@ -124,7 +124,7 @@
    "name": "StaticObj_Misc_BoxWooden",
    "pos": [
     15081.265,
-    3.451,
+    3.845,
     23517.513
    ],
    "ypr": [
@@ -139,7 +139,7 @@
    "name": "StaticObj_Misc_WoodenCrate",
    "pos": [
     15079.063,
-    3.475,
+    3.682,
     23521.224
    ],
    "ypr": [
@@ -154,7 +154,7 @@
    "name": "Land_wreck_truck01_aban1_green_DE",
    "pos": [
     4365.36,
-    88.611,
+    88.935,
     3845.082
    ],
    "ypr": [
@@ -169,7 +169,7 @@
    "name": "Land_Wreck_Trailer_Closed_DE",
    "pos": [
     4353.34,
-    88.038,
+    89.386,
     3840.132
    ],
    "ypr": [
@@ -184,7 +184,7 @@
    "name": "StaticObj_Wreck_Decal_Small1_DE",
    "pos": [
     4357.936,
-    88.222,
+    88.617,
     3842.607
    ],
    "ypr": [
@@ -199,7 +199,7 @@
    "name": "StaticObj_Misc_WoodenCrate",
    "pos": [
     4346.099,
-    87.396,
+    88.312,
     3834.645
    ],
    "ypr": [
@@ -214,7 +214,7 @@
    "name": "StaticObj_Crates_Small",
    "pos": [
     4345.719,
-    87.12,
+    87.895,
     3830.86
    ],
    "ypr": [
@@ -229,7 +229,7 @@
    "name": "StaticObj_Misc_Pallets1",
    "pos": [
     4344.67,
-    87.008,
+    88.166,
     3829.457
    ],
    "ypr": [
@@ -244,7 +244,7 @@
    "name": "StaticObj_Misc_Pallet",
    "pos": [
     4341.622,
-    86.924,
+    87.773,
     3828.54
    ],
    "ypr": [
@@ -259,7 +259,7 @@
    "name": "StaticObj_Crates_Small_Stack",
    "pos": [
     4343.396,
-    86.978,
+    87.601,
     3823.571
    ],
    "ypr": [
@@ -274,7 +274,7 @@
    "name": "StaticObj_Misc_BoxWooden",
    "pos": [
     4338.391,
-    86.761,
+    87.916,
     3823.906
    ],
    "ypr": [
@@ -289,7 +289,7 @@
    "name": "StaticObj_Misc_WoodenCrate",
    "pos": [
     4340.223,
-    86.92,
+    87.709,
     3820.206
    ],
    "ypr": [
@@ -304,7 +304,7 @@
    "name": "Land_wreck_truck01_aban1_green_DE",
    "pos": [
     18410.804,
-    6.414,
+    6.725,
     12214.452
    ],
    "ypr": [
@@ -319,7 +319,7 @@
    "name": "Land_Wreck_Trailer_Closed_DE",
    "pos": [
     18423.309,
-    6.967,
+    8.315,
     12210.898
    ],
    "ypr": [
@@ -334,7 +334,7 @@
    "name": "StaticObj_Wreck_Decal_Small1_DE",
    "pos": [
     18418.167,
-    6.734,
+    7.076,
     12211.8
    ],
    "ypr": [
@@ -349,7 +349,7 @@
    "name": "StaticObj_Misc_WoodenCrate",
    "pos": [
     18432.513,
-    7.177,
+    7.992,
     12207.742
    ],
    "ypr": [
@@ -364,7 +364,7 @@
    "name": "StaticObj_Crates_Small",
    "pos": [
     18435.068,
-    7.443,
+    7.909,
     12213.517
    ],
    "ypr": [
@@ -379,7 +379,7 @@
    "name": "StaticObj_Misc_Pallets1",
    "pos": [
     18436.475,
-    7.608,
+    8.364,
     12215.997
    ],
    "ypr": [
@@ -394,7 +394,7 @@
    "name": "StaticObj_Misc_Pallet",
    "pos": [
     18440.198,
-    7.768,
+    8.242,
     12211.296
    ],
    "ypr": [
@@ -409,7 +409,7 @@
    "name": "StaticObj_Crates_Small_Stack",
    "pos": [
     18441.545,
-    7.866,
+    8.278,
     12214.96
    ],
    "ypr": [
@@ -424,7 +424,7 @@
    "name": "StaticObj_Misc_BoxWooden",
    "pos": [
     18444.417,
-    8.006,
+    8.87,
     12212.297
    ],
    "ypr": [
@@ -439,7 +439,7 @@
    "name": "StaticObj_Misc_WoodenCrate",
    "pos": [
     18447.827,
-    8.194,
+    8.904,
     12214.464
    ],
    "ypr": [
@@ -454,7 +454,7 @@
    "name": "Land_wreck_truck01_aban1_green_DE",
    "pos": [
     24242.174,
-    4.367,
+    4.261,
     18154.948
    ],
    "ypr": [
@@ -469,7 +469,7 @@
    "name": "Land_Wreck_Trailer_Closed_DE",
    "pos": [
     24246.008,
-    4.578,
+    5.688,
     18167.37
    ],
    "ypr": [
@@ -484,7 +484,7 @@
    "name": "StaticObj_Wreck_Decal_Small1_DE",
    "pos": [
     24244.991,
-    4.491,
+    4.556,
     18162.25
    ],
    "ypr": [
@@ -499,7 +499,7 @@
    "name": "StaticObj_Misc_WoodenCrate",
    "pos": [
     24245.227,
-    4.763,
+    5.226,
     18176.986
    ],
    "ypr": [
@@ -514,7 +514,7 @@
    "name": "StaticObj_Crates_Small",
    "pos": [
     24249.357,
-    4.793,
+    4.973,
     18179.052
    ],
    "ypr": [
@@ -529,7 +529,7 @@
    "name": "StaticObj_Misc_Pallets1",
    "pos": [
     24247.862,
-    4.843,
+    5.361,
     18181.199
    ],
    "ypr": [
@@ -544,7 +544,7 @@
    "name": "StaticObj_Misc_Pallet",
    "pos": [
     24242.417,
-    4.878,
+    5.158,
     18182.738
    ],
    "ypr": [
@@ -559,7 +559,7 @@
    "name": "StaticObj_Crates_Small_Stack",
    "pos": [
     24243.435,
-    4.968,
+    5.137,
     18185.805
    ],
    "ypr": [
@@ -574,7 +574,7 @@
    "name": "StaticObj_Misc_BoxWooden",
    "pos": [
     24241.875,
-    5.133,
+    5.705,
     18188.922
    ],
    "ypr": [
@@ -589,7 +589,7 @@
    "name": "StaticObj_Misc_WoodenCrate",
    "pos": [
     24239.553,
-    5.247,
+    5.545,
     18190.325
    ],
    "ypr": [
@@ -604,7 +604,7 @@
    "name": "Land_wreck_truck01_aban1_green_DE",
    "pos": [
     10982.982,
-    4.181,
+    4.249,
     6872.01
    ],
    "ypr": [
@@ -619,7 +619,7 @@
    "name": "Land_Wreck_Trailer_Closed_DE",
    "pos": [
     10995.0,
-    4.347,
+    5.423,
     6876.967
    ],
    "ypr": [
@@ -634,7 +634,7 @@
    "name": "StaticObj_Wreck_Decal_Small1_DE",
    "pos": [
     10990.405,
-    4.277,
+    4.346,
     6874.489
    ],
    "ypr": [
@@ -649,7 +649,7 @@
    "name": "StaticObj_Misc_WoodenCrate",
    "pos": [
     11001.719,
-    4.466,
+    4.856,
     6881.755
    ],
    "ypr": [
@@ -664,7 +664,7 @@
    "name": "StaticObj_Crates_Small",
    "pos": [
     11005.673,
-    4.471,
+    4.594,
     6881.15
    ],
    "ypr": [
@@ -679,7 +679,7 @@
    "name": "StaticObj_Misc_Pallets1",
    "pos": [
     11007.964,
-    4.535,
+    4.996,
     6884.285
    ],
    "ypr": [
@@ -694,7 +694,7 @@
    "name": "StaticObj_Misc_Pallet",
    "pos": [
     11008.704,
-    4.576,
+    4.805,
     6887.285
    ],
    "ypr": [
@@ -709,7 +709,7 @@
    "name": "StaticObj_Crates_Small_Stack",
    "pos": [
     11012.306,
-    4.57,
+    4.752,
     6886.81
    ],
    "ypr": [
@@ -724,7 +724,7 @@
    "name": "StaticObj_Misc_BoxWooden",
    "pos": [
     11011.739,
-    4.629,
+    5.28,
     6890.394
    ],
    "ypr": [
@@ -739,7 +739,7 @@
    "name": "StaticObj_Misc_WoodenCrate",
    "pos": [
     11011.486,
-    4.657,
+    5.122,
     6893.088
    ],
    "ypr": [
@@ -754,7 +754,7 @@
    "name": "Land_wreck_truck01_aban1_green_DE",
    "pos": [
     18762.207,
-    2.458,
+    2.537,
     19289.101
    ],
    "ypr": [
@@ -769,7 +769,7 @@
    "name": "Land_Wreck_Trailer_Closed_DE",
    "pos": [
     18765.203,
-    2.57,
+    3.64,
     19301.751
    ],
    "ypr": [
@@ -784,7 +784,7 @@
    "name": "StaticObj_Wreck_Decal_Small1_DE",
    "pos": [
     18764.53,
-    2.524,
+    2.594,
     19296.574
    ],
    "ypr": [
@@ -799,7 +799,7 @@
    "name": "StaticObj_Misc_WoodenCrate",
    "pos": [
     18759.051,
-    2.67,
+    3.028,
     19310.635
    ],
    "ypr": [
@@ -829,7 +829,7 @@
    "name": "StaticObj_Misc_Pallets1",
    "pos": [
     18767.499,
-    2.712,
+    3.121,
     19316.696
    ],
    "ypr": [
@@ -844,7 +844,7 @@
    "name": "StaticObj_Misc_Pallet",
    "pos": [
     18764.306,
-    2.743,
+    2.903,
     19318.863
    ],
    "ypr": [
@@ -859,7 +859,7 @@
    "name": "StaticObj_Crates_Small_Stack",
    "pos": [
     18765.404,
-    2.753,
+    2.821,
     19320.988
    ],
    "ypr": [
@@ -874,7 +874,7 @@
    "name": "StaticObj_Misc_BoxWooden",
    "pos": [
     18758.118,
-    2.791,
+    3.331,
     19322.569
    ],
    "ypr": [
@@ -889,7 +889,7 @@
    "name": "StaticObj_Misc_WoodenCrate",
    "pos": [
     18762.457,
-    2.795,
+    3.155,
     19324.74
    ],
    "ypr": [
@@ -919,7 +919,7 @@
    "name": "Land_Wreck_Trailer_Closed_DE",
    "pos": [
     13569.94,
-    1.877,
+    2.7,
     12839.644
    ],
    "ypr": [
@@ -934,7 +934,7 @@
    "name": "StaticObj_Wreck_Decal_Small1_DE",
    "pos": [
     13564.803,
-    1.81,
+    1.7,
     12840.571
    ],
    "ypr": [
@@ -949,7 +949,7 @@
    "name": "StaticObj_Misc_WoodenCrate",
    "pos": [
     13579.526,
-    2.004,
+    1.998,
     12842.054
    ],
    "ypr": [
@@ -964,7 +964,7 @@
    "name": "StaticObj_Crates_Small",
    "pos": [
     13580.069,
-    1.997,
+    1.7,
     12845.642
    ],
    "ypr": [
@@ -979,7 +979,7 @@
    "name": "StaticObj_Misc_Pallets1",
    "pos": [
     13585.082,
-    2.095,
+    2.041,
     12838.516
    ],
    "ypr": [
@@ -994,7 +994,7 @@
    "name": "StaticObj_Misc_Pallet",
    "pos": [
     13585.974,
-    2.091,
+    1.799,
     12844.126
    ],
    "ypr": [
@@ -1009,7 +1009,7 @@
    "name": "StaticObj_Crates_Small_Stack",
    "pos": [
     13589.453,
-    2.168,
+    1.7,
     12839.787
    ],
    "ypr": [
@@ -1024,7 +1024,7 @@
    "name": "StaticObj_Misc_BoxWooden",
    "pos": [
     13590.736,
-    2.168,
+    2.187,
     12844.388
    ],
    "ypr": [
@@ -1039,7 +1039,7 @@
    "name": "StaticObj_Misc_WoodenCrate",
    "pos": [
     13594.084,
-    2.171,
+    1.998,
     12847.158
    ],
    "ypr": [
@@ -1054,7 +1054,7 @@
    "name": "Land_wreck_truck01_aban1_green_DE",
    "pos": [
     6793.714,
-    1.538,
+    1.7,
     7652.294
    ],
    "ypr": [
@@ -1069,7 +1069,7 @@
    "name": "Land_Wreck_Trailer_Closed_DE",
    "pos": [
     6805.613,
-    1.487,
+    2.7,
     7647.059
    ],
    "ypr": [
@@ -1084,7 +1084,7 @@
    "name": "StaticObj_Wreck_Decal_Small1_DE",
    "pos": [
     6800.643,
-    1.509,
+    1.7,
     7648.657
    ],
    "ypr": [
@@ -1099,7 +1099,7 @@
    "name": "StaticObj_Misc_WoodenCrate",
    "pos": [
     6815.451,
-    1.446,
+    1.998,
     7645.894
    ],
    "ypr": [
@@ -1114,7 +1114,7 @@
    "name": "StaticObj_Crates_Small",
    "pos": [
     6816.616,
-    1.435,
+    1.7,
     7649.601
    ],
    "ypr": [
@@ -1129,7 +1129,7 @@
    "name": "StaticObj_Misc_Pallets1",
    "pos": [
     6819.126,
-    1.432,
+    2.041,
     7641.925
    ],
    "ypr": [
@@ -1144,7 +1144,7 @@
    "name": "StaticObj_Misc_Pallet",
    "pos": [
     6822.341,
-    1.401,
+    1.799,
     7651.638
    ],
    "ypr": [
@@ -1159,7 +1159,7 @@
    "name": "StaticObj_Crates_Small_Stack",
    "pos": [
     6823.808,
-    1.404,
+    1.7,
     7647.792
    ],
    "ypr": [
@@ -1174,7 +1174,7 @@
    "name": "StaticObj_Misc_BoxWooden",
    "pos": [
     6826.197,
-    1.39,
+    2.187,
     7647.729
    ],
    "ypr": [
@@ -1189,7 +1189,7 @@
    "name": "StaticObj_Misc_WoodenCrate",
    "pos": [
     6829.065,
-    1.141,
+    1.998,
     7649.779
    ],
    "ypr": [

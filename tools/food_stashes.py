@@ -135,6 +135,12 @@ def spread(points, k, min_gap, rng):
         d = np.minimum(d, np.hypot(*(arr - arr[i]).T))
     return [points[i] for i in chosen]
 
+# DayZ places an object by its model's origin, and in these models that is the middle. Metres from the middle
+# down to the ground (measured in game), so they don't spawn sunk in. Everything else here has its origin at the bottom.
+LIFT = {"Land_Wreck_C130J_Cargo": 5.184, "StaticObj_Misc_TirePile": 4.281, "Land_Wreck_Trailer_Closed_DE": 1.0,
+        "StaticObj_Misc_BoxWooden": 0.487, "StaticObj_Misc_Pallets1": 0.341, "StaticObj_Misc_WoodenCrate": 0.298,
+        "StaticObj_Misc_Tire_Big": 0.238, "StaticObj_Misc_Pallet": 0.099}
+
 
 def truck_crash(x, y, hd, ground, rng) -> list[dict]:
     """The cab slewed into the ditch, the trailer jack-knifed across the lane, crates spilled behind."""
@@ -143,7 +149,7 @@ def truck_crash(x, y, hd, ground, rng) -> list[dict]:
     def put(cls, along, across, yaw):
         dx, dy = _local(hd, along, across)
         px, py = x + dx, y + dy
-        objs.append({"name": cls, "pos": [round(px, 3), round(ground.z(px, py), 3), round(py, 3)],
+        objs.append({"name": cls, "pos": [round(px, 3), round(ground.z(px, py) + LIFT.get(cls, 0.0), 3), round(py, 3)],
                      "ypr": [round(yaw % 360, 3), 0.0, 0.0], "scale": 1.0, "enableCEPersistency": 0})
 
     put(TRUCK, 9.0, 5.5, hd + 35.0)
