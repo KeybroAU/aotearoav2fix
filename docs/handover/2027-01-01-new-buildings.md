@@ -1,6 +1,6 @@
 # Handover: new NZ buildings, green ground and railway bends
 
-1 January 2027, 9 pm, Brisbane time. Harri asked for the tidy-up to go on, and for the new buildings to go on the map once done. In Harri's local copy (`E:\Aotearoa_Play`). Harri has said yes to uploading this build as 0.6.22 after the walk through the new buildings.
+1 January 2027, 9 pm, Brisbane time. Harri asked for the tidy-up to go on, and for the new buildings to go on the map once done. In Harri's local copy (`E:\Aotearoa_Play`). Uploaded to Aotearoa Fix as 0.6.22 on 2 January 2027, 4:06 pm, with the walked building pack from `E:\aotearoa_models\release\2027-01-02` (new A380). The live 0.6.21 is kept in `E:\aotearoa_backups\20270102_live_0621`. The pathing was not rebuilt for the plane's small shape changes, and the townhouse stair rail can catch players; both belong in the next build.
 
 ## What changed
 
