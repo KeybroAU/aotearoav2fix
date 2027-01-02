@@ -6,7 +6,7 @@ Nothing was packed, signed, uploaded, or merged. DayZ was not started, stopped, 
 
 ## What changed
 
-Branch `claude/project-thread-x555jp` on `KeybroAU/aotearoav2fix`. The last source fix is `4370c4f`. This handover is `42caa60`. The world file is not in git.
+Branch `claude/project-thread-x555jp` on `KeybroAU/aotearoav2fix`. The last source fix is `4370c4f`. The handover commits are `42caa60` and `42ae427`. The world file is not in git.
 
 Earlier in the window:
 
@@ -62,7 +62,7 @@ Later in the window, after 1:30 am:
 - Lamps, poles, bus stops and signs more than 0.3 m into a highway or street: 0. Bus stops: 126, none in the water.
 - Traders: 165, none wet, none more than 1.2 m off the ground, none in a highway or street.
 - Food stash objects: 80, none on ground below 0.3 m. Four trailer stashes sit 1.0 m above the ground, which is the trailer lift.
-- Claude hand-off files at 1:38 am: `E:\aotearoa_grok\HANDOFF.md` last written 2 January 11:31 pm, `E:\aotearoa_repair\grok_ground\HANDOFF.md` last written 3 January 12:05 am before this note was appended. `sheets_next2` is still missing. `night.log` still ends with the 2 January 10:46 pm pack and "DayZ open, no second look".
+- Claude hand-off files at 1:46 am: `E:\aotearoa_grok\HANDOFF.md` last written 2 January 11:31 pm. `E:\aotearoa_repair\grok_ground\HANDOFF.md` was last written at 1:41 am by this pass, when the handover note was appended. Claude had not changed it. `sheets_next2` is still missing. `night.log` still ends with the 2 January 10:46 pm pack and "DayZ open, no second look".
 
 ## Still undone
 
