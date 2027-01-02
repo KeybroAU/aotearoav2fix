@@ -6,7 +6,7 @@ Nothing was packed, signed, uploaded, or merged. DayZ was not started, stopped, 
 
 ## What changed
 
-Branch `claude/project-thread-x555jp` on `KeybroAU/aotearoav2fix`. The last source fix is `4370c4f`. The handover commits are `42caa60` and `42ae427`. The world file is not in git.
+Branch `claude/project-thread-x555jp` on `KeybroAU/aotearoav2fix`. The last source fix is `4370c4f`. The handover is in `42caa60`, `42ae427` and the commit that records the 1:46 am check. The world file is not in git.
 
 Earlier in the window:
 
