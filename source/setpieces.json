@@ -2,8 +2,8 @@
  {
   "label": "Sky Tower",
   "kind": "landmark",
-  "x": 17225.3,
-  "y": 20206.5,
+  "x": 17398.1,
+  "y": 20242.9,
   "objects": 3
  },
  {
@@ -16,15 +16,15 @@
  {
   "label": "Parliament Buildings",
   "kind": "landmark",
-  "x": 17329.9,
-  "y": 12016.9,
+  "x": 17254.6,
+  "y": 11912.8,
   "objects": 2
  },
  {
   "label": "ChristChurch Cathedral",
   "kind": "landmark",
-  "x": 13137.3,
-  "y": 7908.9,
+  "x": 13025.4,
+  "y": 7856.6,
   "objects": 1
  },
  {

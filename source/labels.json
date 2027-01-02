@@ -890,8 +890,8 @@
   "kind": "place",
   "type": "Local",
   "xy": [
-   17225.3,
-   20206.5
+   17398.1,
+   20242.9
   ],
   "class": "LabelSkyTower"
  },
@@ -920,8 +920,8 @@
   "kind": "place",
   "type": "Local",
   "xy": [
-   13137.3,
-   7908.9
+   13025.4,
+   7856.6
   ],
   "class": "LabelChristChurchCathedral"
  },
